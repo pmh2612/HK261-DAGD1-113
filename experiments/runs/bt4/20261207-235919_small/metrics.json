@@ -1,0 +1,276 @@
+{
+  "level": "small",
+  "labeller": "Qwen/Qwen3-14B (8bit)",
+  "pairs": 400,
+  "same": 131,
+  "pairs_by_type": {
+    "Method": 160,
+    "Dataset": 70,
+    "Task": 120,
+    "Metric": 50
+  },
+  "methods": {
+    "rule": {
+      "threshold": null,
+      "dev": {
+        "precision": 0.894,
+        "recall": 0.894,
+        "f1": 0.894
+      },
+      "test": {
+        "precision": 0.935,
+        "recall": 0.892,
+        "f1": 0.913
+      },
+      "test_without_acronym_pairs": {
+        "precision": 1.0,
+        "recall": 0.222,
+        "f1": 0.364
+      },
+      "test_by_type": {
+        "Method": {
+          "precision": 0.92,
+          "recall": 0.852,
+          "f1": 0.885
+        },
+        "Task": {
+          "precision": 0.947,
+          "recall": 0.857,
+          "f1": 0.9
+        },
+        "Dataset": {
+          "precision": 0.917,
+          "recall": 1.0,
+          "f1": 0.957
+        },
+        "Metric": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "fuzzy": {
+      "threshold": 70,
+      "dev": {
+        "precision": 0.087,
+        "recall": 0.106,
+        "f1": 0.096
+      },
+      "test": {
+        "precision": 0.068,
+        "recall": 0.077,
+        "f1": 0.072
+      },
+      "test_without_acronym_pairs": {
+        "precision": 0.055,
+        "recall": 0.444,
+        "f1": 0.098
+      },
+      "test_by_type": {
+        "Method": {
+          "precision": 0.097,
+          "recall": 0.111,
+          "f1": 0.103
+        },
+        "Task": {
+          "precision": 0.1,
+          "recall": 0.095,
+          "f1": 0.098
+        },
+        "Dataset": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Metric": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "embedding": {
+      "threshold": 0.84,
+      "dev": {
+        "precision": 0.418,
+        "recall": 0.348,
+        "f1": 0.38
+      },
+      "test": {
+        "precision": 0.317,
+        "recall": 0.2,
+        "f1": 0.245
+      },
+      "test_without_acronym_pairs": {
+        "precision": 0.182,
+        "recall": 0.667,
+        "f1": 0.286
+      },
+      "test_by_type": {
+        "Method": {
+          "precision": 0.3,
+          "recall": 0.222,
+          "f1": 0.255
+        },
+        "Task": {
+          "precision": 0.375,
+          "recall": 0.143,
+          "f1": 0.207
+        },
+        "Dataset": {
+          "precision": 0.444,
+          "recall": 0.364,
+          "f1": 0.4
+        },
+        "Metric": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "rule_or_embedding": {
+      "threshold": 0.98,
+      "dev": {
+        "precision": 0.894,
+        "recall": 0.894,
+        "f1": 0.894
+      },
+      "test": {
+        "precision": 0.935,
+        "recall": 0.892,
+        "f1": 0.913
+      },
+      "test_without_acronym_pairs": {
+        "precision": 1.0,
+        "recall": 0.222,
+        "f1": 0.364
+      },
+      "test_by_type": {
+        "Method": {
+          "precision": 0.92,
+          "recall": 0.852,
+          "f1": 0.885
+        },
+        "Task": {
+          "precision": 0.947,
+          "recall": 0.857,
+          "f1": 0.9
+        },
+        "Dataset": {
+          "precision": 0.917,
+          "recall": 1.0,
+          "f1": 0.957
+        },
+        "Metric": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "rule_or_fuzzy": {
+      "threshold": 100,
+      "dev": {
+        "precision": 0.894,
+        "recall": 0.894,
+        "f1": 0.894
+      },
+      "test": {
+        "precision": 0.935,
+        "recall": 0.892,
+        "f1": 0.913
+      },
+      "test_without_acronym_pairs": {
+        "precision": 1.0,
+        "recall": 0.222,
+        "f1": 0.364
+      },
+      "test_by_type": {
+        "Method": {
+          "precision": 0.92,
+          "recall": 0.852,
+          "f1": 0.885
+        },
+        "Task": {
+          "precision": 0.947,
+          "recall": 0.857,
+          "f1": 0.9
+        },
+        "Dataset": {
+          "precision": 0.917,
+          "recall": 1.0,
+          "f1": 0.957
+        },
+        "Metric": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "nodes_after": {
+    "Method": {
+      "names": 9614,
+      "rule": {
+        "nodes": 8150,
+        "largest": 15
+      },
+      "fuzzy@70": {
+        "nodes": 2417,
+        "largest": 6664
+      },
+      "embedding@0.84": {
+        "nodes": 2677,
+        "largest": 6223
+      }
+    },
+    "Dataset": {
+      "names": 2718,
+      "rule": {
+        "nodes": 2456,
+        "largest": 8
+      },
+      "fuzzy@70": {
+        "nodes": 1010,
+        "largest": 1502
+      },
+      "embedding@0.84": {
+        "nodes": 1080,
+        "largest": 1443
+      }
+    },
+    "Task": {
+      "names": 5699,
+      "rule": {
+        "nodes": 5206,
+        "largest": 12
+      },
+      "fuzzy@70": {
+        "nodes": 1542,
+        "largest": 3831
+      },
+      "embedding@0.84": {
+        "nodes": 1742,
+        "largest": 3365
+      }
+    },
+    "Metric": {
+      "names": 1276,
+      "rule": {
+        "nodes": 1206,
+        "largest": 4
+      },
+      "fuzzy@70": {
+        "nodes": 471,
+        "largest": 660
+      },
+      "embedding@0.84": {
+        "nodes": 548,
+        "largest": 536
+      }
+    }
+  }
+}

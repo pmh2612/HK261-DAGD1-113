@@ -1,0 +1,22 @@
+{
+  "months": "2019-01 to 2026-11",
+  "frame": 239379,
+  "order_sha": "b92e354c8fd1",
+  "written": 238073,
+  "text_from": {
+    "semantic_scholar": 235963,
+    "both": 2110
+  },
+  "dropped": {
+    "not_in_s2": 1111,
+    "too_short_or_markup": 193,
+    "missing": 2
+  },
+  "s2_seconds": 7621,
+  "coverage": {
+    "venue": 0.542,
+    "doi": 0.91,
+    "authors": 1.0,
+    "fields_of_study": 1.0
+  }
+}

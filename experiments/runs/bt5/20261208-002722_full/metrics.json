@@ -1,0 +1,359 @@
+{
+  "level": "full",
+  "papers": 238073,
+  "external_papers": 304919,
+  "extractor": "scibert-scierc",
+  "extract_seconds": 2.3,
+  "load_seconds": 425.3,
+  "store_counts_seconds": 16.8,
+  "nodes": {
+    "Author": 816669,
+    "Dataset": 146747,
+    "External": 304919,
+    "FieldOfStudy": 24,
+    "Method": 593047,
+    "Metric": 75781,
+    "Paper": 542992,
+    "Task": 325529,
+    "Venue": 18547
+  },
+  "relationships": {
+    "ADDRESSES": 854765,
+    "AUTHORED": 2491672,
+    "CITES": 7930680,
+    "EVALUATES_ON": 372878,
+    "HAS_FIELD": 995405,
+    "PUBLISHED_IN": 369425,
+    "REPORTS": 315242,
+    "USES": 1468121
+  },
+  "bt4_rule_normalization": {
+    "Method": {
+      "surface_forms": 750452,
+      "after_normalize": 603488,
+      "after_aliases": 593047
+    },
+    "Dataset": {
+      "surface_forms": 173786,
+      "after_normalize": 147417,
+      "after_aliases": 146747
+    },
+    "Task": {
+      "surface_forms": 379926,
+      "after_normalize": 327343,
+      "after_aliases": 325529
+    },
+    "Metric": {
+      "surface_forms": 87778,
+      "after_normalize": 76226,
+      "after_aliases": 75781
+    }
+  },
+  "acronym_aliases": 21394,
+  "queries": {
+    "most-used datasets": {
+      "params": {},
+      "ms": 1.8,
+      "rows": [
+        [
+          "English",
+          "3391"
+        ],
+        [
+          "CIFAR-10",
+          "2306"
+        ],
+        [
+          "social media",
+          "1735"
+        ],
+        [
+          "low-resource languages",
+          "1633"
+        ],
+        [
+          "labeled data",
+          "1465"
+        ]
+      ]
+    },
+    "most-used methods": {
+      "params": {},
+      "ms": 2.0,
+      "rows": [
+        [
+          "neural networks",
+          "10579"
+        ],
+        [
+          "reinforcement learning",
+          "7803"
+        ],
+        [
+          "machine learning",
+          "7352"
+        ],
+        [
+          "deep neural networks",
+          "6740"
+        ],
+        [
+          "deep learning",
+          "6277"
+        ]
+      ]
+    },
+    "most-studied tasks": {
+      "params": {},
+      "ms": 1.0,
+      "rows": [
+        [
+          "natural language processing",
+          "8240"
+        ],
+        [
+          "inference",
+          "7548"
+        ],
+        [
+          "learning",
+          "7131"
+        ],
+        [
+          "machine learning",
+          "5662"
+        ],
+        [
+          "classification",
+          "5492"
+        ]
+      ]
+    },
+    "datasets used for task X": {
+      "params": {
+        "task": "naturallanguageprocessing"
+      },
+      "ms": 15.4,
+      "rows": [
+        [
+          "English",
+          "347"
+        ],
+        [
+          "low-resource languages",
+          "243"
+        ],
+        [
+          "social media",
+          "112"
+        ],
+        [
+          "languages",
+          "88"
+        ],
+        [
+          "labeled data",
+          "85"
+        ]
+      ]
+    },
+    "methods used with dataset Y": {
+      "params": {
+        "dataset": "english"
+      },
+      "ms": 14.9,
+      "rows": [
+        [
+          "multilingual models",
+          "126"
+        ],
+        [
+          "pre-trained language models",
+          "96"
+        ],
+        [
+          "fine-tuning",
+          "82"
+        ],
+        [
+          "GPT-4",
+          "65"
+        ],
+        [
+          "ChatGPT",
+          "59"
+        ]
+      ]
+    },
+    "papers on task X evaluated on dataset Y": {
+      "params": {
+        "task": "naturallanguageprocessing",
+        "dataset": "english"
+      },
+      "ms": 1.3,
+      "rows": [
+        [
+          "SemRel2024: A Collection of Semantic Textual Relatedness Datasets for 14 Languages",
+          "2024"
+        ],
+        [
+          "Low Resource Summarization using Pre-trained Language Models",
+          "2023"
+        ],
+        [
+          "MariNER: A Dataset for Historical Brazilian Portuguese Named Entity Recognition",
+          "2025"
+        ],
+        [
+          "Cross-lingual hate speech detection based on multilingual domain-specific word embeddings",
+          "2021"
+        ],
+        [
+          "An Empirical Comparison of Vocabulary Expansion and Initialization Approaches for Language Models",
+          "2024"
+        ]
+      ]
+    },
+    "metrics reported for task X": {
+      "params": {
+        "task": "naturallanguageprocessing"
+      },
+      "ms": 10.9,
+      "rows": [
+        [
+          "accuracy",
+          "755"
+        ],
+        [
+          "F1 score",
+          "283"
+        ],
+        [
+          "robustness",
+          "250"
+        ],
+        [
+          "complexity",
+          "127"
+        ],
+        [
+          "evaluation metrics",
+          "123"
+        ]
+      ]
+    },
+    "authors with most papers on task X": {
+      "params": {
+        "task": "naturallanguageprocessing"
+      },
+      "ms": 39.4,
+      "rows": [
+        [
+          "Maosong Sun",
+          "35"
+        ],
+        [
+          "Iryna Gurevych",
+          "30"
+        ],
+        [
+          "Noah A. Smith",
+          "27"
+        ],
+        [
+          "Barbara Plank",
+          "26"
+        ],
+        [
+          "Philip S. Yu",
+          "25"
+        ]
+      ]
+    },
+    "papers the corpus cites most": {
+      "params": {},
+      "ms": 1.1,
+      "rows": [
+        [
+          "Attention is All you Need",
+          "True",
+          "34291"
+        ],
+        [
+          "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "True",
+          "33569"
+        ],
+        [
+          "Adam: A Method for Stochastic Optimization",
+          "True",
+          "21840"
+        ],
+        [
+          "Language Models are Few-Shot Learners",
+          "False",
+          "21249"
+        ],
+        [
+          "Deep Residual Learning for Image Recognition",
+          "True",
+          "18313"
+        ]
+      ]
+    },
+    "related papers via shared entities": {
+      "params": {
+        "paper_id": "2402.08638"
+      },
+      "ms": 21.0,
+      "rows": [
+        [
+          "SemEval-2024 Task 1: Semantic Textual Relatedness for African and Asian Languages",
+          "6"
+        ],
+        [
+          "Topic Modeling in Marathi",
+          "4"
+        ],
+        [
+          "Mukhyansh: A Headline Generation Dataset for Indic Languages",
+          "4"
+        ],
+        [
+          "Survey of Pseudonymization, Abstractive Summarization & Spell Checker for Hindi and Marathi",
+          "4"
+        ],
+        [
+          "CAILMD-23 at SemEval-2024 Task 1: Multilingual Evaluation of Semantic Textual Relatedness",
+          "4"
+        ]
+      ]
+    },
+    "fields of study": {
+      "params": {},
+      "ms": 1.3,
+      "rows": [
+        [
+          "Computer Science",
+          "238068"
+        ],
+        [
+          "Mathematics",
+          "55809"
+        ],
+        [
+          "Engineering",
+          "29034"
+        ],
+        [
+          "Linguistics",
+          "25996"
+        ],
+        [
+          "Medicine",
+          "18277"
+        ]
+      ]
+    }
+  }
+}
