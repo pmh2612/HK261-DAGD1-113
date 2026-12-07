@@ -189,28 +189,33 @@ def decode_bio(tags: list[str]) -> list[tuple[int, int, str]]:
     return spans
 
 
-def tag_docs(model, tokenizer, docs: list[dict]) -> dict[str, list[Span]]:
-    """Run a token-classification model sentence by sentence; first sub-token decides."""
+def tag_docs(model, tokenizer, docs: list[dict], batch: int = 64) -> dict[str, list[Span]]:
+    """Run a token-classification model on padded batches of sentences; first sub-token decides."""
     import torch
 
-    out = {}
-    for d in docs:
-        spans = []
-        for i, j in d["sentences"]:
-            enc = tokenizer(
-                d["words"][i:j], is_split_into_words=True, truncation=True, return_tensors="pt"
-            )
-            with torch.no_grad():
-                ids = model(**enc.to(model.device)).logits[0].argmax(-1).tolist()
+    out: dict[str, list[Span]] = {d["doc_id"]: [] for d in docs}
+    sents = [(d, i, j) for d in docs for i, j in d["sentences"] if j > i]
+    for k in range(0, len(sents), batch):
+        chunk = sents[k : k + batch]
+        enc = tokenizer(
+            [d["words"][i:j] for d, i, j in chunk],
+            is_split_into_words=True,
+            truncation=True,
+            max_length=512,  # the saved tokenizer sets no limit; one 644-token sentence crashed
+            padding=True,
+            return_tensors="pt",
+        )
+        with torch.no_grad():
+            ids = model(**enc.to(model.device)).logits.argmax(-1).tolist()
+        for n, (d, i, j) in enumerate(chunk):
             tags, seen = ["O"] * (j - i), set()
-            for pos, w in enumerate(enc.word_ids()):
+            for pos, w in enumerate(enc.word_ids(n)):
                 if w is not None and w not in seen:
                     seen.add(w)
-                    tags[w] = model.config.id2label[ids[pos]]
-            spans += [
+                    tags[w] = model.config.id2label[ids[n][pos]]
+            out[d["doc_id"]] += [
                 word_span(d["starts"], d["words"], i + a, i + b, t) for a, b, t in decode_bio(tags)
             ]
-        out[d["doc_id"]] = spans
     return out
 
 
