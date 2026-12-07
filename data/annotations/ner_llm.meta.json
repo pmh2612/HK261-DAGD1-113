@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "guideline_sha256": "e8c642ba9483ef27768fc46bb965ea6df69a939ad41e1b9774a58e6e9b0ac47a",
+  "prompt_sha256": "92fb51c38ad0ee212cc0377ab5adb3ffb2e1e75723d5514a8d7638890b2d7910",
+  "gliner": {
+    "model": "urchade/gliner_medium-v2.1",
+    "labels": {
+      "task": "Task",
+      "method": "Method",
+      "evaluation metric": "Metric",
+      "dataset": "Material"
+    },
+    "threshold": 0.3
+  },
+  "sources": [
+    "scibert",
+    "gliner",
+    "hieu_file",
+    "my_hand"
+  ],
+  "compute": "bf16 weights; fp32 arithmetic on cpu, bf16 on gpu",
+  "started": "2026-12-04T20:25:55"
+}
