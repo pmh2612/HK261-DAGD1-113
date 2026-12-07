@@ -2,7 +2,8 @@
 
     add "query text"        append a query to queries.jsonl
     queries                 judge each unjudged query's pool, one candidate at a time
-    entities [--file F]     annotate abstracts with Method / Dataset / Task
+    entities [--file F]     annotate abstracts with Method / Dataset / Task / Metric,
+                            or correct a model's draft (rows with a `draft` field)
     agree A B               compare two annotators' entity files (the 10-abstract round)
 
 Progress is saved after every finished query or abstract, so quitting (q) loses at most
@@ -19,7 +20,7 @@ import textwrap
 from pathlib import Path
 
 EVAL_DIR = Path(__file__).resolve().parents[1] / "data" / "eval"
-TYPES = {"m": "Method", "d": "Dataset", "t": "Task"}
+TYPES = {"m": "Method", "d": "Dataset", "t": "Task", "e": "Metric"}
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -85,36 +86,75 @@ def judge_queries() -> None:
     print("all queries with a pool are judged")
 
 
+def show_entities(entities: list[dict | None]) -> None:
+    """Numbered list, so drafts can be dropped or retyped by number.
+
+    Dropped entries stay as None, so numbers never shift while an abstract is open.
+    """
+    for k, e in enumerate(entities, 1):
+        if e:
+            print(f"  {k:>3}. {e['type']:<8} {e['text']}")
+
+
 def annotate_entities(path: Path) -> None:
-    """Type one entity per line as `m: BERT`, `d: HotpotQA` or `t: question answering`."""
+    """Add entities one per line (`m: BERT`); on drafted rows, also correct the draft."""
     rows = read_jsonl(path)
     todo = [r for r in rows if r["entities"] is None]
+    keys = ", ".join(f"{k} = {t}" for k, t in TYPES.items())
     print(f"{len(todo)} of {len(rows)} abstracts left in {path.name}")
-    print("one entity per line: m: <method> / d: <dataset> / t: <task>")
+    print(f"add one entity per line as `<key>: <name>` ({keys})")
+    print("on a draft: -N drops entity N, `N <key>` retypes it, `?` lists again")
     print("empty line = done with this abstract, `none` = it has no entities, q = quit")
     for n, row in enumerate(todo, 1):
-        print(f"\n--- {n}/{len(todo)}  {row['paper_id']}")
+        print(f"\n--- {n}/{len(todo)}  {row['paper_id']}  {row.get('title', '')}")
         show(row["abstract"])
-        entities: list[dict] = []
+        drafted = "draft" in row
+        entities: list[dict | None] = [dict(e) for e in row.get("draft", [])]
+        if drafted:
+            print(f"  draft ({len(entities)}):")
+            show_entities(entities)
         while True:
             line = input("  > ").strip()
             if line == "q":
                 print("stopped; this abstract was not saved")
                 return
-            if line in {"", "none"}:
-                if line == "" and not entities:
+            if line == "none":
+                entities = []
+                break
+            if line == "":
+                if not any(entities) and not drafted:
                     print("  nothing entered - type `none` if the abstract has no entities")
                     continue
                 break
+            if line == "?":
+                show_entities(entities)
+                continue
+            num, _, key = line.lstrip("-").partition(" ")
+            if num.isdigit():
+                k = int(num) - 1
+                if not 0 <= k < len(entities) or entities[k] is None:
+                    print(f"  no entity {num}; `?` lists them")
+                elif line.startswith("-") and not key:
+                    print(f"  - {entities[k]['text']}")
+                    entities[k] = None
+                elif not line.startswith("-") and key.strip().lower() in TYPES:
+                    entities[k]["type"] = TYPES[key.strip().lower()]
+                    print(f"  ~ {entities[k]['type']}: {entities[k]['text']}")
+                else:
+                    print(f"  -{num} drops it, `{num} <key>` retypes it ({keys})")
+                continue
             kind, _, text = line.partition(":")
-            text = text.strip()
-            if kind.strip().lower() not in TYPES or not text:
-                print("  format: m: <name>, d: <name> or t: <name>")
+            kind, text = kind.strip().lower(), text.strip()
+            if kind not in TYPES or not text:
+                print(f"  format: <key>: <name> ({keys})")
             elif text not in row["abstract"]:
                 print(f"  {text!r} is not in the abstract verbatim - copy it exactly")
+            elif {"text": text, "type": TYPES[kind]} in entities:
+                print("  already listed")
             else:
-                entities.append({"text": text, "type": TYPES[kind.strip().lower()]})
+                entities.append({"text": text, "type": TYPES[kind]})
                 print(f"  + {entities[-1]['type']}: {text}")
+        entities = [e for e in entities if e]
         row["entities"] = entities
         write_jsonl(path, rows)
         print(f"  saved {len(entities)} entities")
@@ -123,8 +163,13 @@ def annotate_entities(path: Path) -> None:
 
 def agree(a: Path, b: Path) -> None:
     """Entity-level F1 between two annotators on the abstracts both have annotated."""
-    from exp_extraction import TYPES as ENTITY_TYPES  # same normalization as the scorer
-    from exp_extraction import as_set, prf
+    from exp_extraction import normalize, prf  # same normalization as the scorer
+
+    # Every type this tool writes, Metric included: the scorer's own list predates it.
+    ENTITY_TYPES = tuple(TYPES.values())
+
+    def as_set(entities: list[dict]) -> set[tuple[str, str]]:
+        return {(e["type"], normalize(e["text"])) for e in entities}
 
     rows_a = {r["paper_id"]: r["entities"] for r in read_jsonl(a) if r["entities"] is not None}
     rows_b = {r["paper_id"]: r["entities"] for r in read_jsonl(b) if r["entities"] is not None}

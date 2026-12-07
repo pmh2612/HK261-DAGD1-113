@@ -63,10 +63,38 @@ Label only what the abstract **names**, copied exactly as written:
 | `Method` | named models, systems, algorithms, techniques: *BERT*, *DPR*, *Self-RAG*, *BM25*, *retrieval-augmented generation* | generic phrases: *our method*, *a novel framework*, *large language models* |
 | `Dataset` | named datasets and benchmarks: *Natural Questions*, *HotpotQA*, *MS MARCO* | *a new dataset*, *several benchmarks* |
 | `Task` | research tasks: *open-domain question answering*, *fact verification*, *summarization* | goals and properties: *efficiency*, *factuality* |
+| `Metric` | named evaluation measures: *F1*, *nDCG@10*, *BLEU*, *exact match* | vague qualities: *performance*, *effectiveness* |
 
 - An entity mentioned several times is listed once.
 - Long form and acronym (*Retrieval-Augmented Generation (RAG)*) → two entries, one each.
 - The paper's own new system counts as a `Method`.
+- Leave out a trailing type word that is not part of the name: *the summarization task* →
+  *summarization*, *our ranking method* → *ranking*. Keep it when it is part of a proper
+  name (*Natural Questions dataset* → *Natural Questions*, but *Penn Treebank* stays whole).
+- The same name can be a `Task` in one sentence and a `Method` in another: label it by its
+  role where it appears (*we address speaker diarization* → Task; *transcripts produced
+  by ASR* → Method).
+- Research fields are not tasks: *natural language processing*, *machine learning*,
+  *computer vision*, *information retrieval* are not labelled.
 
 Both members should annotate the same 10 abstracts first and compare; disagreements there
 are guideline gaps, so fix this table before splitting the rest.
+
+### BT2 gold on the arXiv corpus (`data/annotations/ner_gold.jsonl`)
+
+The supervisor allowed LLM labels in place of hand labels, so the gold is made in four
+steps, all recorded in `data/annotations/`:
+
+1. `scripts/ner_draft.py` samples 80 abstracts from the current `tiny` (seed in
+   `ner_gold.meta.json`) and fills each row's `draft` with SciBERT's entities.
+2. `scripts/ner_llm_label.py label` pools candidate names from SciBERT's draft, GLiNER
+   and earlier annotation files, and a local LLM types each one under the guideline above
+   (Method / Dataset / Task / Metric / none) → `ner_llm.jsonl`.
+3. `sheet` draws a blind sample (10 per LLM answer) for a person to label without seeing
+   the LLM's answers → `spot_check_ner.csv`; `score` gives Cohen's kappa →
+   `experiments/runs/bt2/<timestamp>_ner_llm_check/`.
+4. `gold` writes the LLM's labels as each row's `entities`, and the kappa into the meta.
+
+An entity that no source proposed cannot be in the gold (the same pooling assumption as
+the search judgments). The guideline section above is the LLM's prompt: changing it
+changes the labels, and `gold` refuses to run if it changed since `label`.

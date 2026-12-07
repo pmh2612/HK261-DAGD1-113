@@ -88,32 +88,9 @@ def extract(papers: list[Paper], cache) -> dict[str, list[list[str]]]:
     """paper_id -> [[SciERC type, surface form], ...], cached."""
     if cache.exists():
         return json.loads(cache.read_text())
-    import spacy
-    from spacy.lang.char_classes import ALPHA, HYPHENS
-    from spacy.util import compile_infix_regex
+    from paper_search.extraction.ner import abstract_docs, scibert
 
-    from paper_search.extraction.ner import scibert
-
-    nlp = spacy.blank("en")
-    # Keep hyphenated words whole, as SciERC's tokens are: split, "pre-training" gave
-    # the entity "pre" (2026-11-27).
-    hyphen = rf"(?<=[{ALPHA}0-9])(?:{HYPHENS})(?=[{ALPHA}])"
-    infixes = [x for x in nlp.Defaults.infixes if x != hyphen]
-    nlp.tokenizer.infix_finditer = compile_infix_regex(infixes).finditer
-    nlp.add_pipe("sentencizer")
-    docs = []
-    for p in papers:
-        text = " ".join((p.abstract or "").split())  # no whitespace tokens
-        d = nlp(text)
-        docs.append(
-            {
-                "doc_id": p.paper_id,
-                "text": text,
-                "words": [t.text for t in d],
-                "starts": [t.idx for t in d],
-                "sentences": [(s.start, s.end) for s in d.sents],
-            }
-        )
+    docs = abstract_docs([(p.paper_id, p.abstract) for p in papers])
     spans = scibert(settings.processed_dir / "models" / "scibert_scierc")(docs)
     text = {d["doc_id"]: d["text"] for d in docs}
     out = {pid: sorted({(t, text[pid][a:b]) for a, b, t in s}) for pid, s in spans.items()}
