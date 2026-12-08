@@ -113,3 +113,105 @@ def stratified(items: list[dict], key: str, per_class: int, seed: int) -> list[d
         picked += rng.sample(group, min(per_class, len(group)))
     rng.shuffle(picked)
     return picked
+
+
+# --- scoring extractors against the gold (name-level) -------------------------------------
+
+#: One labelled name in one abstract: (lower-cased, whitespace-collapsed name, type).
+Name = tuple[str, str]
+
+
+def name_key(name: str) -> str:
+    """How names are compared: case and runs of whitespace ignored, as in pool_candidates."""
+    return " ".join(name.split()).lower()
+
+
+def span_names(text: str, spans: list[tuple[int, int, str]], clean: bool = False) -> set[Name]:
+    """An extractor's character spans (SciERC types) -> the names it labels, gold-style.
+
+    `clean` applies the guideline's cleanup the gold candidates went through
+    (clean_candidate: acronym split, leading determiner and trailing type word removed).
+    """
+    out = set()
+    for a, b, t in spans:
+        typ = FROM_SCIERC.get(t)
+        if not typ:
+            continue
+        for name in clean_candidate(text[a:b]) if clean else [text[a:b]]:
+            if name.strip():
+                out.add((name_key(name), typ))
+    return out
+
+
+def _prf(tp_pred: int, n_pred: int, tp_gold: int, n_gold: int) -> dict:
+    p = tp_pred / n_pred if n_pred else 0.0
+    r = tp_gold / n_gold if n_gold else 0.0
+    return {
+        "p": round(p, 4),
+        "r": round(r, 4),
+        "f1": round(2 * p * r / (p + r) if p + r else 0.0, 4),
+    }
+
+
+def _touches(a: str, b: str) -> bool:
+    return a in b or b in a
+
+
+def score_names(gold: dict[str, set[Name]], pred: dict[str, set[Name]]) -> dict:
+    """Micro P / R / F1 of names per abstract, by type, over all types, and untyped.
+
+    exact: same name (case-insensitive) and type. partial: same type and one name contains
+    the other ("speaker diarization" vs "diarization"), counted from each side as in
+    eval.ner.score. untyped: names only, types ignored - "did it find the entity at all".
+    """
+    out = {}
+    for t in (*GOLD_TYPES, "all", "untyped"):
+        n_pred = n_gold = tp = part_pred = part_gold = 0
+        for doc_id, gold_names in gold.items():
+            g, p = gold_names, pred.get(doc_id, set())
+            if t == "untyped":
+                g, p = {(n, "") for n, _ in g}, {(n, "") for n, _ in p}
+            elif t != "all":
+                g, p = {x for x in g if x[1] == t}, {x for x in p if x[1] == t}
+            n_pred, n_gold, tp = n_pred + len(p), n_gold + len(g), tp + len(g & p)
+            part_pred += sum(any(x[1] == y[1] and _touches(x[0], y[0]) for y in g) for x in p)
+            part_gold += sum(any(x[1] == y[1] and _touches(x[0], y[0]) for x in p) for y in g)
+        out[t] = {
+            "gold": n_gold,
+            "pred": n_pred,
+            "exact": _prf(tp, n_pred, tp, n_gold),
+            "partial": _prf(part_pred, n_pred, part_gold, n_gold),
+        }
+    return out
+
+
+def bootstrap_names(
+    gold: dict[str, set[Name]],
+    pred_a: dict[str, set[Name]],
+    pred_b: dict[str, set[Name]],
+    rounds: int = 10_000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Exact F1 difference (a - b) and a two-sided paired bootstrap p over abstracts.
+
+    The same test as eval.ner.bootstrap_p, on names instead of spans.
+    """
+
+    def counts(pred: dict[str, set[Name]]) -> list[tuple[int, int, int]]:
+        return [
+            (len(g & pred.get(d, set())), len(pred.get(d, set())), len(g)) for d, g in gold.items()
+        ]
+
+    def f1(rows: list[tuple[int, int, int]], idx: list[int]) -> float:
+        tp, n_p, n_g = (sum(rows[i][k] for i in idx) for k in range(3))
+        return 2 * tp / (n_p + n_g) if n_p + n_g else 0.0
+
+    a, b = counts(pred_a), counts(pred_b)
+    every = list(range(len(a)))
+    observed = f1(a, every) - f1(b, every)
+    rng = random.Random(seed)
+    flips = 0
+    for _ in range(rounds):
+        idx = [rng.randrange(len(a)) for _ in every]
+        flips += (f1(a, idx) - f1(b, idx)) * observed <= 0
+    return round(observed, 4), round(min(1.0, 2 * flips / rounds), 4)

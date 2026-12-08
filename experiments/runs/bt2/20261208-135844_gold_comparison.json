@@ -1,0 +1,73 @@
+{
+  "runs": "20261208-135844",
+  "gold_names": 992,
+  "gold_sources": {
+    "scibert": 676,
+    "gliner": 691,
+    "not_gliner": 301,
+    "not_scibert": 316,
+    "neither": 44
+  },
+  "bootstrap_exact_f1": {
+    "scibert_raw vs scibert_clean": {
+      "delta": -0.1226,
+      "p": 0.0
+    },
+    "scibert_raw vs gliner_0.5_raw": {
+      "delta": 0.082,
+      "p": 0.0002
+    },
+    "scibert_raw vs gliner_0.5_clean": {
+      "delta": 0.0307,
+      "p": 0.1272
+    },
+    "scibert_raw vs gliner_0.3_raw": {
+      "delta": 0.0745,
+      "p": 0.0002
+    },
+    "scibert_raw vs gliner_0.3_clean": {
+      "delta": 0.0214,
+      "p": 0.2606
+    },
+    "scibert_clean vs gliner_0.5_raw": {
+      "delta": 0.2046,
+      "p": 0.0
+    },
+    "scibert_clean vs gliner_0.5_clean": {
+      "delta": 0.1533,
+      "p": 0.0
+    },
+    "scibert_clean vs gliner_0.3_raw": {
+      "delta": 0.1971,
+      "p": 0.0
+    },
+    "scibert_clean vs gliner_0.3_clean": {
+      "delta": 0.144,
+      "p": 0.0
+    },
+    "gliner_0.5_raw vs gliner_0.5_clean": {
+      "delta": -0.0512,
+      "p": 0.0
+    },
+    "gliner_0.5_raw vs gliner_0.3_raw": {
+      "delta": -0.0074,
+      "p": 0.349
+    },
+    "gliner_0.5_raw vs gliner_0.3_clean": {
+      "delta": -0.0605,
+      "p": 0.0
+    },
+    "gliner_0.5_clean vs gliner_0.3_raw": {
+      "delta": 0.0438,
+      "p": 0.0
+    },
+    "gliner_0.5_clean vs gliner_0.3_clean": {
+      "delta": -0.0093,
+      "p": 0.2804
+    },
+    "gliner_0.3_raw vs gliner_0.3_clean": {
+      "delta": -0.0531,
+      "p": 0.0
+    }
+  }
+}

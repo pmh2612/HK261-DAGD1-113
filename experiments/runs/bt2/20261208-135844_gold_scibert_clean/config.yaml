@@ -1,0 +1,5 @@
+clean: true
+dataset: data/annotations/ner_gold.jsonl
+kind: scibert
+model_dir: data/processed/models/scibert_scierc
+name: scibert

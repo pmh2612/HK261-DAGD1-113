@@ -1,0 +1,6915 @@
+{
+ "wrong_type": [
+  [
+   "2406.13842",
+   "speaker diarization",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.13842",
+   "srd",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.03923",
+   "offline reinforcement learning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.03923",
+   "self-attention",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "htvgnn",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "predefined graphs",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "real-time and precise traffic flow prediction",
+   "Method",
+   "Task"
+  ],
+  [
+   "2401.10155",
+   "time-varying graphs",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "marl",
+   "Method",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "multi-agent reinforcement learning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.04442",
+   "collaborative optimization",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.01136",
+   "inference",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.01136",
+   "llm",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "llm-pq",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "classifier",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.07352",
+   "curriculum",
+   "Task",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "density",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "evaluation",
+   "Method",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "point",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "point",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2402.03365",
+   "heterophily feature weighting",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2402.03365",
+   "hetrofair",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.01804",
+   "dcom",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.01804",
+   "deep active learning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.01969",
+   "label--state mutual information",
+   "Method",
+   "Metric"
+  ],
+  [
+   "2406.01969",
+   "linear probes",
+   "Method",
+   "Metric"
+  ],
+  [
+   "2406.01969",
+   "mm-phate",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "rnn",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "rnns",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "time-resolved geometric and entropy-based summaries",
+   "Method",
+   "Metric"
+  ],
+  [
+   "2406.01969",
+   "visualizing the internal dynamics of rnns",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.02399",
+   "https://github.com/master-plc/fredf",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.02399",
+   "multi-step forecasts",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.06125",
+   "generation of sentence-level citations",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.06125",
+   "verifiable generation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2401.11742",
+   "multi-step analogy inferences",
+   "Method",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "d-tsn",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "learned world model",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "online search",
+   "Method",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "world model",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "latent space",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "lgd",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "regression",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.00368",
+   "attention",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2403.00368",
+   "models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.00368",
+   "target action",
+   "Task",
+   "Method"
+  ],
+  [
+   "2403.01983",
+   "automatic speech recognition",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.01983",
+   "language identification",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.01983",
+   "machine translation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.17484",
+   "conditional image generators",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.17484",
+   "hrs",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "orthogonal matrix",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "bert",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "pubmedbert",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "augmented knowledge base",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.03125",
+   "determining sentence pair similarity",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.03125",
+   "mixture of specialized projectors",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.03125",
+   "sts",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2406.03125",
+   "zero-shot benchmarks",
+   "Task",
+   "Metric"
+  ],
+  [
+   "2402.17834",
+   "mt benchmark",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.17834",
+   "multilingual benchmarks",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2402.17834",
+   "original model",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.17834",
+   "stablelm 2 1.6b",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.17834",
+   "zero- and few-shot benchmarks",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "goal",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "specialized baselines",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "gpt-4-turbo-2024-04-09",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "llama3-70b-base",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "llama3-chatqa-2-70b",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "llama3.1-70b-instruct",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "qwen2-72b-instruct",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2405.01587",
+   "single-query answering solutions",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "38k+",
+   "Task",
+   "Dataset"
+  ],
+  [
+   "2405.10542",
+   "answer prediction",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "application assessment",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "application assessment",
+   "Metric",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "cflue",
+   "Metric",
+   "Dataset"
+  ],
+  [
+   "2405.10542",
+   "chinese financial language understanding evaluation benchmark",
+   "Metric",
+   "Dataset"
+  ],
+  [
+   "2405.10542",
+   "gpt-4",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2405.10542",
+   "in application assessment",
+   "Metric",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "knowledge assessment",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "knowledge assessment",
+   "Metric",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "multiple-choice questions",
+   "Task",
+   "Dataset"
+  ],
+  [
+   "2405.10542",
+   "question reasoning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.05346",
+   "how to evaluate the quality of graph prompts",
+   "Method",
+   "Metric"
+  ],
+  [
+   "2403.14541",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.02256",
+   "automatic response evaluation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2401.02256",
+   "interlocutor awareness",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2401.02256",
+   "massive conversations",
+   "Task",
+   "Dataset"
+  ],
+  [
+   "2404.06153",
+   "scrna-seq",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "case studies",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.11177",
+   "qa",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.11177",
+   "question answering",
+   "Method",
+   "Task"
+  ],
+  [
+   "2407.08967",
+   "dsare",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "few-shot relation extraction",
+   "Method",
+   "Task"
+  ],
+  [
+   "2407.08967",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "pre-trained language models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "relation extraction",
+   "Method",
+   "Task"
+  ],
+  [
+   "2407.08967",
+   "traditional re models",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2407.08967",
+   "traditional re models",
+   "Method",
+   "Task"
+  ],
+  [
+   "2407.14342",
+   "structural health monitoring",
+   "Method",
+   "Task"
+  ],
+  [
+   "2407.11638",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "temporal event forecasting",
+   "Method",
+   "Task"
+  ],
+  [
+   "2407.11638",
+   "zero-shot extrapolation performance",
+   "Method",
+   "Metric"
+  ],
+  [
+   "2404.10997",
+   "multidimensional mean estimation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2404.10997",
+   "retention",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2404.10997",
+   "statistical query",
+   "Metric",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "dsl",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "context-based question answering",
+   "Method",
+   "Task"
+  ],
+  [
+   "2404.06283",
+   "rc",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.10220",
+   "state-of-the-art model",
+   "Method",
+   "Metric"
+  ],
+  [
+   "2403.10220",
+   "unsupervised anomaly detection",
+   "Method",
+   "Task"
+  ],
+  [
+   "2401.14400",
+   "several existing multilingual encoders",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.14400",
+   "standard german queries",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2405.12715",
+   "rating prediction",
+   "Metric",
+   "Task"
+  ],
+  [
+   "2405.12715",
+   "recgpt",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2405.12715",
+   "text-based recommendation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.01175",
+   "nonepisodic reinforcement learning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.01175",
+   "nonlinear dynamical systems",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2406.01175",
+   "rl",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.04915",
+   "heatmap",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "maximum independent set",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "biomedical claims",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "evidence retrieval",
+   "Task",
+   "Metric"
+  ],
+  [
+   "2402.01360",
+   "fact-checking verdicts",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.02959",
+   "kd of llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "student policy",
+   "Task",
+   "Method"
+  ],
+  [
+   "2404.08681",
+   "coarse-grained and fine-grained event categories",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "financial sentiment analysis~(fsa",
+   "Method",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "industry",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "sentiment",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "task",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.17377",
+   "kodialogbench",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.17377",
+   "language models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.17377",
+   "models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.17377",
+   "proposed benchmark",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.17377",
+   "various language models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.00351",
+   "classification models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.00351",
+   "generative models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.00351",
+   "machine unlearning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.00351",
+   "retain samples",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2406.06561",
+   "brainstorming",
+   "Task",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "prompt",
+   "Task",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "two small-parameter models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.01147",
+   "baseline model",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "agieval",
+   "Dataset",
+   "Metric"
+  ],
+  [
+   "2403.17919",
+   "gsm8k",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2403.17919",
+   "large language models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "llms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "lora",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "mmlu",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2403.17919",
+   "mt-bench",
+   "Dataset",
+   "Metric"
+  ],
+  [
+   "2403.17919",
+   "pubmedqa",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2403.17919",
+   "winogrande",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2406.04512",
+   "automatic speech recognition",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.04512",
+   "large teacher models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2407.08947",
+   "cbms",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "register transfer level code generation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.09618",
+   "language models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "large language models",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "retrieval",
+   "Task",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "significant wave height",
+   "Metric",
+   "Task"
+  ],
+  [
+   "2407.20053",
+   "swh estimation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "ada-001",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "ada-002",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "post embeddings",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "zero-shot learning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2404.09445",
+   "text-to-motion generation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.12770",
+   "users' emotional state identification",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.12770",
+   "validation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2404.10642",
+   "https://github.com/linear95/spag",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "few-shot classification",
+   "Method",
+   "Task"
+  ],
+  [
+   "2404.07696",
+   "fsc",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2404.07696",
+   "fsc",
+   "Method",
+   "Task"
+  ],
+  [
+   "2404.07696",
+   "multi-domain fsc",
+   "Dataset",
+   "Task"
+  ],
+  [
+   "2404.07696",
+   "task-specific adaptation",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "in-context learning",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "multi-task linear regression",
+   "Method",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "set of ordinary differential equations",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2403.10610",
+   "amortized variational inference",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.14470",
+   "multi-document summarization",
+   "Method",
+   "Task"
+  ],
+  [
+   "2405.14470",
+   "mutual information",
+   "Dataset",
+   "Metric"
+  ],
+  [
+   "2406.14324",
+   "atom",
+   "Dataset",
+   "Metric"
+  ],
+  [
+   "2406.14324",
+   "atoms",
+   "Dataset",
+   "Metric"
+  ],
+  [
+   "2406.14324",
+   "behavioural assessment",
+   "Method",
+   "Task"
+  ],
+  [
+   "2406.14324",
+   "pong game",
+   "Task",
+   "Dataset"
+  ],
+  [
+   "2404.01667",
+   "gpt-3.5-turbo",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "gpt-4",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "llm-based evaluators",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "meta-evaluation",
+   "Metric",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "metal",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "native speaker judgments",
+   "Metric",
+   "Dataset"
+  ],
+  [
+   "2404.01667",
+   "palm2",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "kgs",
+   "Dataset",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "step-by-step thinking",
+   "Method",
+   "Task"
+  ],
+  [
+   "2403.19135",
+   "large language models",
+   "Dataset",
+   "Method"
+  ]
+ ],
+ "rejected": [
+  [
+   "2406.13842",
+   "data",
+   "Dataset"
+  ],
+  [
+   "2406.13842",
+   "preprocessing steps",
+   "Task"
+  ],
+  [
+   "2406.13842",
+   "traditional approaches",
+   "Method"
+  ],
+  [
+   "2406.13842",
+   "transcription",
+   "Task"
+  ],
+  [
+   "2406.13842",
+   "transcripts",
+   "Dataset"
+  ],
+  [
+   "2406.13842",
+   "two traditional approaches",
+   "Method"
+  ],
+  [
+   "2402.03923",
+   "action generation",
+   "Method"
+  ],
+  [
+   "2402.03923",
+   "action generation",
+   "Task"
+  ],
+  [
+   "2402.03923",
+   "actual return",
+   "Metric"
+  ],
+  [
+   "2402.03923",
+   "attention scores",
+   "Metric"
+  ],
+  [
+   "2402.03923",
+   "features",
+   "Dataset"
+  ],
+  [
+   "2402.03923",
+   "human requirements",
+   "Task"
+  ],
+  [
+   "2402.03923",
+   "return",
+   "Metric"
+  ],
+  [
+   "2402.03923",
+   "return tokens",
+   "Dataset"
+  ],
+  [
+   "2402.03923",
+   "target return",
+   "Metric"
+  ],
+  [
+   "2402.03923",
+   "traditional approaches",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "ablation experiment",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "data-driven learning",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "existing knowledge and graph generation methodologies",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "long-term prediction performance",
+   "Metric"
+  ],
+  [
+   "2401.10155",
+   "simulation results",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "spatial correlations",
+   "Dataset"
+  ],
+  [
+   "2401.10155",
+   "traffic data",
+   "Dataset"
+  ],
+  [
+   "2401.10155",
+   "unified calculation scheme",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "comprehension strategies",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "current goal",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "execution",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "intention sharing",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "relevant goals",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "sub-task dependencies",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "sub-tasks",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "dataset",
+   "Dataset"
+  ],
+  [
+   "2403.14252",
+   "expensive",
+   "Metric"
+  ],
+  [
+   "2403.14252",
+   "imaged documents",
+   "Dataset"
+  ],
+  [
+   "2403.14252",
+   "importance",
+   "Metric"
+  ],
+  [
+   "2403.14252",
+   "models",
+   "Method"
+  ],
+  [
+   "2403.14252",
+   "significant attention",
+   "Metric"
+  ],
+  [
+   "2403.04442",
+   "excessive exploration",
+   "Task"
+  ],
+  [
+   "2403.04442",
+   "global maximum",
+   "Metric"
+  ],
+  [
+   "2403.04442",
+   "problem",
+   "Task"
+  ],
+  [
+   "2403.04442",
+   "solution",
+   "Task"
+  ],
+  [
+   "2403.04442",
+   "two variables",
+   "Dataset"
+  ],
+  [
+   "2403.01136",
+   "cost",
+   "Metric"
+  ],
+  [
+   "2403.01136",
+   "distributed llm",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "efficient algorithm",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "models",
+   "Dataset"
+  ],
+  [
+   "2403.01136",
+   "resource demand",
+   "Metric"
+  ],
+  [
+   "2403.01136",
+   "serving cost",
+   "Metric"
+  ],
+  [
+   "2403.01136",
+   "state-of-the-art works",
+   "Dataset"
+  ],
+  [
+   "2403.01136",
+   "uniform compression",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "user-specified model quality targets",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "convergence",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "data distribution",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "easy to hard",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "experiments",
+   "Task"
+  ],
+  [
+   "2402.07352",
+   "order of samples",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "standard evaluation",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "training samples",
+   "Dataset"
+  ],
+  [
+   "2407.12259",
+   "computationally expensive",
+   "Metric"
+  ],
+  [
+   "2407.12259",
+   "data selection",
+   "Task"
+  ],
+  [
+   "2407.12259",
+   "data similarity",
+   "Metric"
+  ],
+  [
+   "2407.12259",
+   "downstream performance",
+   "Metric"
+  ],
+  [
+   "2407.12259",
+   "fine-tuning models",
+   "Method"
+  ],
+  [
+   "2407.12259",
+   "influential data",
+   "Dataset"
+  ],
+  [
+   "2407.12259",
+   "model interpretability",
+   "Task"
+  ],
+  [
+   "2407.12259",
+   "training data",
+   "Dataset"
+  ],
+  [
+   "2402.03365",
+   "aggregation process",
+   "Task"
+  ],
+  [
+   "2402.03365",
+   "different features",
+   "Dataset"
+  ],
+  [
+   "2402.03365",
+   "extensive experiments",
+   "Metric"
+  ],
+  [
+   "2402.03365",
+   "ii",
+   "Method"
+  ],
+  [
+   "2402.03365",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2402.03365",
+   "popularity bias",
+   "Metric"
+  ],
+  [
+   "2402.03365",
+   "to evaluate the effectiveness of hetrofair",
+   "Method"
+  ],
+  [
+   "2402.03365",
+   "unfairness",
+   "Metric"
+  ],
+  [
+   "2407.01804",
+   "annotation costs",
+   "Metric"
+  ],
+  [
+   "2407.01804",
+   "competence of the current model",
+   "Metric"
+  ],
+  [
+   "2407.01804",
+   "different strategies",
+   "Method"
+  ],
+  [
+   "2407.01804",
+   "empirical evaluations",
+   "Method"
+  ],
+  [
+   "2407.01804",
+   "state-of-the-art performance",
+   "Metric"
+  ],
+  [
+   "2407.01804",
+   "theoretical analysis",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "learning",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "multiple bifurcation families",
+   "Dataset"
+  ],
+  [
+   "2406.01969",
+   "network representations",
+   "Dataset"
+  ],
+  [
+   "2406.01969",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2406.01969",
+   "rnn hidden states",
+   "Dataset"
+  ],
+  [
+   "2406.01969",
+   "sequential data analysis",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "smooth state-space warps",
+   "Dataset"
+  ],
+  [
+   "2406.01969",
+   "time",
+   "Metric"
+  ],
+  [
+   "2406.01969",
+   "time-step ablations",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "training",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "training",
+   "Task"
+  ],
+  [
+   "2406.01969",
+   "training epoch",
+   "Metric"
+  ],
+  [
+   "2406.01969",
+   "units",
+   "Metric"
+  ],
+  [
+   "2402.02399",
+   "current research",
+   "Method"
+  ],
+  [
+   "2402.02399",
+   "forecast models",
+   "Method"
+  ],
+  [
+   "2402.02399",
+   "future labels",
+   "Dataset"
+  ],
+  [
+   "2402.02399",
+   "future sequences",
+   "Dataset"
+  ],
+  [
+   "2402.02399",
+   "historical data",
+   "Dataset"
+  ],
+  [
+   "2402.02399",
+   "label autocorrelation",
+   "Method"
+  ],
+  [
+   "2402.02399",
+   "learning objective",
+   "Metric"
+  ],
+  [
+   "2402.02399",
+   "time series modeling",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "long documents",
+   "Dataset"
+  ],
+  [
+   "2406.06125",
+   "outputs",
+   "Dataset"
+  ],
+  [
+   "2406.06125",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2406.06125",
+   "quality of citations",
+   "Metric"
+  ],
+  [
+   "2406.06125",
+   "query",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "set of candidate source documents",
+   "Dataset"
+  ],
+  [
+   "2406.06125",
+   "source documents",
+   "Dataset"
+  ],
+  [
+   "2406.06125",
+   "strategies",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "subsentence-level fine-grained citations",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "trustworthiness",
+   "Metric"
+  ],
+  [
+   "2401.11742",
+   "analyzing",
+   "Method"
+  ],
+  [
+   "2401.11742",
+   "global knowledge network",
+   "Dataset"
+  ],
+  [
+   "2401.11742",
+   "high-dimensional knowledge network structure",
+   "Dataset"
+  ],
+  [
+   "2401.11742",
+   "knowledge space",
+   "Dataset"
+  ],
+  [
+   "2401.11742",
+   "mining knowledge inheritance pathways",
+   "Method"
+  ],
+  [
+   "2401.11742",
+   "novel approach",
+   "Method"
+  ],
+  [
+   "2401.11742",
+   "scientific literature",
+   "Dataset"
+  ],
+  [
+   "2401.11660",
+   "deep neural networks",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "discontinuous loss function",
+   "Metric"
+  ],
+  [
+   "2401.11660",
+   "effective variance reduction technique",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "gradient computation",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "inductive bias",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "learning",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "limited data",
+   "Dataset"
+  ],
+  [
+   "2401.11660",
+   "model-free",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "parameter space",
+   "Dataset"
+  ],
+  [
+   "2401.11660",
+   "policy functions",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "prediction inaccuracies",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "suboptimal performance",
+   "Metric"
+  ],
+  [
+   "2401.11660",
+   "training data",
+   "Dataset"
+  ],
+  [
+   "2402.02518",
+   "all categories",
+   "Dataset"
+  ],
+  [
+   "2402.02518",
+   "graph",
+   "Dataset"
+  ],
+  [
+   "2402.02518",
+   "leveraging a powerful encoder and decoder",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "state-of-the-art or highly competitive results",
+   "Metric"
+  ],
+  [
+   "2403.00368",
+   "age",
+   "Metric"
+  ],
+  [
+   "2403.00368",
+   "analysis",
+   "Method"
+  ],
+  [
+   "2403.00368",
+   "ca",
+   "Metric"
+  ],
+  [
+   "2403.00368",
+   "combining our models",
+   "Method"
+  ],
+  [
+   "2403.00368",
+   "demographic data",
+   "Dataset"
+  ],
+  [
+   "2403.00368",
+   "gender",
+   "Metric"
+  ],
+  [
+   "2403.00368",
+   "income",
+   "Metric"
+  ],
+  [
+   "2403.00368",
+   "learning from multiple sessions",
+   "Method"
+  ],
+  [
+   "2403.00368",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2403.00368",
+   "several types of actions",
+   "Task"
+  ],
+  [
+   "2403.00368",
+   "state-of-the-art baselines",
+   "Method"
+  ],
+  [
+   "2403.00368",
+   "user feedback",
+   "Dataset"
+  ],
+  [
+   "2403.01983",
+   "central kurdish varieties",
+   "Dataset"
+  ],
+  [
+   "2403.01983",
+   "fieldwork",
+   "Method"
+  ],
+  [
+   "2403.01983",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2405.17484",
+   "large language models",
+   "Dataset"
+  ],
+  [
+   "2405.17484",
+   "large-scale pre-training models",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "low-rank",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "model capacity",
+   "Metric"
+  ],
+  [
+   "2405.17484",
+   "regularity",
+   "Metric"
+  ],
+  [
+   "2405.17484",
+   "small piece of trainable parameters",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "close performance",
+   "Metric"
+  ],
+  [
+   "2406.06723",
+   "consistently dominant performance",
+   "Metric"
+  ],
+  [
+   "2406.06723",
+   "deep learning-based natural language processing systems",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "fully fine-tuned systems",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "gold standard data",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "gold-standard data",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "inferencing",
+   "Task"
+  ],
+  [
+   "2406.06723",
+   "labeled training data",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2406.06723",
+   "weakly supervised",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "weakly-labeled data",
+   "Dataset"
+  ],
+  [
+   "2407.18483",
+   "by leveraging large pre-trained language models",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "doctor-patient role differentiation",
+   "Task"
+  ],
+  [
+   "2407.18483",
+   "dynamic knowledge base expansion",
+   "Task"
+  ],
+  [
+   "2407.18483",
+   "experimental results",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "external disease information",
+   "Dataset"
+  ],
+  [
+   "2407.18483",
+   "intelligent medical consultations",
+   "Task"
+  ],
+  [
+   "2407.18483",
+   "specific scenarios",
+   "Task"
+  ],
+  [
+   "2407.18483",
+   "traditional fine-tuning strategies",
+   "Method"
+  ],
+  [
+   "2406.03125",
+   "continuous semantic textual similarity scale",
+   "Metric"
+  ],
+  [
+   "2406.03125",
+   "new approach",
+   "Method"
+  ],
+  [
+   "2402.17834",
+   "2b parameters",
+   "Dataset"
+  ],
+  [
+   "2402.17834",
+   "several quantized checkpoints",
+   "Dataset"
+  ],
+  [
+   "2402.17834",
+   "throughput measurements",
+   "Metric"
+  ],
+  [
+   "2402.17834",
+   "training procedure",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "adjustment of its model",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "cops",
+   "Dataset"
+  ],
+  [
+   "2406.15079",
+   "cops",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "input and output processing",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "instance-level features",
+   "Dataset"
+  ],
+  [
+   "2406.15079",
+   "machine learning-based heuristics",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "problem",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "problems",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "re-training",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "specialized and trained",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "direct long-context",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "direct long-context solution",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "evaluation setup",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "large volumes of information",
+   "Dataset"
+  ],
+  [
+   "2407.14482",
+   "model weights",
+   "Dataset"
+  ],
+  [
+   "2407.14482",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2407.14482",
+   "rag solutions",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "state-of-the-art long-context llms",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "top-k chunks",
+   "Dataset"
+  ],
+  [
+   "2405.01587",
+   "extracting questions",
+   "Task"
+  ],
+  [
+   "2405.01587",
+   "images",
+   "Dataset"
+  ],
+  [
+   "2405.01587",
+   "images",
+   "Method"
+  ],
+  [
+   "2405.01587",
+   "multiple questions",
+   "Task"
+  ],
+  [
+   "2405.01587",
+   "providing fast and accurate resolution",
+   "Method"
+  ],
+  [
+   "2405.01587",
+   "query",
+   "Task"
+  ],
+  [
+   "2405.01587",
+   "text or images",
+   "Dataset"
+  ],
+  [
+   "2403.00574",
+   "comparing stationary distributions",
+   "Metric"
+  ],
+  [
+   "2403.00574",
+   "comprehensive benchmarking",
+   "Metric"
+  ],
+  [
+   "2403.00574",
+   "deep learning optimization",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "enhanced optimization",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "ensemble of trajectories",
+   "Dataset"
+  ],
+  [
+   "2403.00574",
+   "establishing statistical significance",
+   "Metric"
+  ],
+  [
+   "2403.00574",
+   "evaluation",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "fair benchmarking",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "gradient evaluations",
+   "Metric"
+  ],
+  [
+   "2403.00574",
+   "improved generalizability",
+   "Metric"
+  ],
+  [
+   "2403.00574",
+   "known minima",
+   "Dataset"
+  ],
+  [
+   "2403.00574",
+   "methodologies",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "single-model approaches",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "statistical framework",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "statistical performance",
+   "Metric"
+  ],
+  [
+   "2403.00574",
+   "synthetic functions",
+   "Dataset"
+  ],
+  [
+   "2405.10542",
+   "associated solution explanations",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "current llms",
+   "Dataset"
+  ],
+  [
+   "2405.10542",
+   "natural language processing",
+   "Method"
+  ],
+  [
+   "2405.10542",
+   "new benchmarks",
+   "Metric"
+  ],
+  [
+   "2406.05346",
+   "challenges",
+   "Task"
+  ],
+  [
+   "2406.05346",
+   "data",
+   "Dataset"
+  ],
+  [
+   "2406.05346",
+   "efficiency",
+   "Metric"
+  ],
+  [
+   "2406.05346",
+   "flexibility",
+   "Metric"
+  ],
+  [
+   "2406.05346",
+   "how to unify diverse graph prompt models",
+   "Metric"
+  ],
+  [
+   "2406.05346",
+   "objective evaluations",
+   "Metric"
+  ],
+  [
+   "2406.05346",
+   "practical comparisons and selection",
+   "Task"
+  ],
+  [
+   "2406.05346",
+   "pre-train & fine-tune",
+   "Method"
+  ],
+  [
+   "2406.05346",
+   "pretext",
+   "Method"
+  ],
+  [
+   "2406.05346",
+   "task gap",
+   "Task"
+  ],
+  [
+   "2403.14541",
+   "comprehensive analyses",
+   "Method"
+  ],
+  [
+   "2403.14541",
+   "diversity",
+   "Metric"
+  ],
+  [
+   "2403.14541",
+   "existing strategies",
+   "Method"
+  ],
+  [
+   "2403.14541",
+   "generation quality",
+   "Metric"
+  ],
+  [
+   "2403.14541",
+   "model performance",
+   "Metric"
+  ],
+  [
+   "2401.02256",
+   "continuous conversations",
+   "Task"
+  ],
+  [
+   "2401.02256",
+   "evaluated in terms of their perspective",
+   "Metric"
+  ],
+  [
+   "2401.02256",
+   "judgments",
+   "Task"
+  ],
+  [
+   "2401.02256",
+   "those dialogue systems",
+   "Dataset"
+  ],
+  [
+   "2402.11532",
+   "collection of large and diverse instructions",
+   "Dataset"
+  ],
+  [
+   "2402.11532",
+   "consistent generalization",
+   "Method"
+  ],
+  [
+   "2402.11532",
+   "fine-tuning",
+   "Method"
+  ],
+  [
+   "2402.11532",
+   "longer chains of instructions",
+   "Task"
+  ],
+  [
+   "2402.11532",
+   "multiple subtasks",
+   "Task"
+  ],
+  [
+   "2402.11532",
+   "unseen",
+   "Task"
+  ],
+  [
+   "2407.12070",
+   "efficient inference",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "existing approaches",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "global trade-off",
+   "Metric"
+  ],
+  [
+   "2407.12070",
+   "robustness",
+   "Metric"
+  ],
+  [
+   "2404.06153",
+   "actual scrna-seq samples",
+   "Dataset"
+  ],
+  [
+   "2404.06153",
+   "challenge",
+   "Task"
+  ],
+  [
+   "2404.06153",
+   "data features",
+   "Dataset"
+  ],
+  [
+   "2404.06153",
+   "iterative noise-adding steps",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "model sampling process",
+   "Task"
+  ],
+  [
+   "2404.06153",
+   "model training",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "scrna-seq data analysis",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "scrna-seq samples",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "single-cell rna sequencing",
+   "Method"
+  ],
+  [
+   "2406.17537",
+   "data",
+   "Dataset"
+  ],
+  [
+   "2406.17537",
+   "data not containing seizures",
+   "Dataset"
+  ],
+  [
+   "2406.17537",
+   "eeg data",
+   "Dataset"
+  ],
+  [
+   "2406.17537",
+   "epileptic eeg waveforms",
+   "Dataset"
+  ],
+  [
+   "2406.17537",
+   "poor prediction performance",
+   "Metric"
+  ],
+  [
+   "2406.17537",
+   "supervised learning approaches",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "ablation studies",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "annotated data",
+   "Dataset"
+  ],
+  [
+   "2402.11177",
+   "cases",
+   "Dataset"
+  ],
+  [
+   "2402.11177",
+   "challenges",
+   "Task"
+  ],
+  [
+   "2402.11177",
+   "ehrs",
+   "Dataset"
+  ],
+  [
+   "2402.11177",
+   "electronic health records",
+   "Dataset"
+  ],
+  [
+   "2402.11177",
+   "extraction types",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "many-to-one relationships",
+   "Dataset"
+  ],
+  [
+   "2402.11177",
+   "research and applications",
+   "Task"
+  ],
+  [
+   "2402.11177",
+   "training data",
+   "Dataset"
+  ],
+  [
+   "2407.08967",
+   "limited training instances",
+   "Dataset"
+  ],
+  [
+   "2407.08967",
+   "methods",
+   "Method"
+  ],
+  [
+   "2404.05318",
+   "continuous state and action space",
+   "Dataset"
+  ],
+  [
+   "2404.05318",
+   "non-convex setting",
+   "Dataset"
+  ],
+  [
+   "2404.05318",
+   "real-world experiments",
+   "Task"
+  ],
+  [
+   "2404.05318",
+   "system dynamics",
+   "Dataset"
+  ],
+  [
+   "2407.14342",
+   "challenges",
+   "Task"
+  ],
+  [
+   "2407.14342",
+   "expected value of information transfer",
+   "Metric"
+  ],
+  [
+   "2407.14342",
+   "given population",
+   "Dataset"
+  ],
+  [
+   "2407.14342",
+   "labelled data",
+   "Dataset"
+  ],
+  [
+   "2407.14342",
+   "newly-acquired target domains",
+   "Dataset"
+  ],
+  [
+   "2407.14342",
+   "quantifying the value of information transfer",
+   "Metric"
+  ],
+  [
+   "2407.14342",
+   "traditional approaches",
+   "Method"
+  ],
+  [
+   "2407.14342",
+   "value of information transfer",
+   "Metric"
+  ],
+  [
+   "2407.11638",
+   "comprehensive evaluation",
+   "Metric"
+  ],
+  [
+   "2407.11638",
+   "historical events",
+   "Dataset"
+  ],
+  [
+   "2407.11638",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2407.11638",
+   "popularity bias",
+   "Metric"
+  ],
+  [
+   "2407.11638",
+   "raw texts",
+   "Dataset"
+  ],
+  [
+   "2407.11638",
+   "temporal relational patterns",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "\\textsc{poly}(d",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "\\textsc{poly}(d",
+   "Method"
+  ],
+  [
+   "2404.10997",
+   "all data",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "as long as possible",
+   "Metric"
+  ],
+  [
+   "2404.10997",
+   "d$-dimensional",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "d$-dimensional data points",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "data points",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "data retention",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "each data point",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "exponential improvement",
+   "Metric"
+  ],
+  [
+   "2404.10997",
+   "model of adversarial noise",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "one per round",
+   "Metric"
+  ],
+  [
+   "2404.10997",
+   "optimal",
+   "Method"
+  ],
+  [
+   "2404.10997",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2404.10997",
+   "stream of data points",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "what level of performance",
+   "Metric"
+  ],
+  [
+   "2402.02855",
+   "architecture design",
+   "Dataset"
+  ],
+  [
+   "2402.02855",
+   "effectiveness",
+   "Metric"
+  ],
+  [
+   "2402.02855",
+   "efficient recommendations",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "extensive search space",
+   "Dataset"
+  ],
+  [
+   "2402.02855",
+   "inference",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "managing complexity",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "model compression",
+   "Method"
+  ],
+  [
+   "2402.02855",
+   "periodically evaluating",
+   "Metric"
+  ],
+  [
+   "2402.02855",
+   "practical deployment",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "pre-training",
+   "Method"
+  ],
+  [
+   "2402.02855",
+   "prevalent approaches",
+   "Method"
+  ],
+  [
+   "2402.02855",
+   "re-training",
+   "Method"
+  ],
+  [
+   "2402.02855",
+   "reducing the model size",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "substantial additional computational costs",
+   "Metric"
+  ],
+  [
+   "2402.02855",
+   "training",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "training and inference costs",
+   "Metric"
+  ],
+  [
+   "2402.02855",
+   "user and item representations",
+   "Dataset"
+  ],
+  [
+   "2404.08671",
+   "definition of success",
+   "Metric"
+  ],
+  [
+   "2404.08671",
+   "efficient evaluation funnels",
+   "Method"
+  ],
+  [
+   "2404.08671",
+   "efficient evaluation process",
+   "Method"
+  ],
+  [
+   "2404.08671",
+   "evaluation process",
+   "Task"
+  ],
+  [
+   "2404.08671",
+   "rich field",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "all the models",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "challenge",
+   "Task"
+  ],
+  [
+   "2404.06283",
+   "context comprehension",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "conversely",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "data",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "fictitious facts and entities",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "high accuracy",
+   "Metric"
+  ],
+  [
+   "2404.06283",
+   "language models",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "llms",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "models",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "parametric knowledge",
+   "Dataset"
+  ],
+  [
+   "2404.06283",
+   "world knowledge",
+   "Dataset"
+  ],
+  [
+   "2403.10220",
+   "astronomical observations",
+   "Dataset"
+  ],
+  [
+   "2403.10220",
+   "characteristic of variate independence",
+   "Metric"
+  ],
+  [
+   "2403.10220",
+   "compared baselines",
+   "Dataset"
+  ],
+  [
+   "2403.10220",
+   "each variate",
+   "Dataset"
+  ],
+  [
+   "2403.10220",
+   "large-scale time series data",
+   "Dataset"
+  ],
+  [
+   "2403.10220",
+   "scientific research process",
+   "Task"
+  ],
+  [
+   "2403.10220",
+   "star",
+   "Dataset"
+  ],
+  [
+   "2401.14400",
+   "adaptation strategies",
+   "Method"
+  ],
+  [
+   "2401.14400",
+   "swiss german",
+   "Dataset"
+  ],
+  [
+   "2401.14400",
+   "training data",
+   "Dataset"
+  ],
+  [
+   "2405.12715",
+   "downstream applications",
+   "Task"
+  ],
+  [
+   "2405.12715",
+   "https://github.com/vinairesearch/recgpt",
+   "Dataset"
+  ],
+  [
+   "2405.12715",
+   "huggingface",
+   "Method"
+  ],
+  [
+   "2405.12715",
+   "previous strong baselines",
+   "Dataset"
+  ],
+  [
+   "2406.01175",
+   "baselines",
+   "Dataset"
+  ],
+  [
+   "2406.01175",
+   "optimal average cost",
+   "Metric"
+  ],
+  [
+   "2406.01175",
+   "several deep rl environments",
+   "Dataset"
+  ],
+  [
+   "2406.01175",
+   "without resets",
+   "Task"
+  ],
+  [
+   "2402.04915",
+   "cop",
+   "Dataset"
+  ],
+  [
+   "2402.04915",
+   "cops",
+   "Task"
+  ],
+  [
+   "2402.04915",
+   "current search state",
+   "Dataset"
+  ],
+  [
+   "2402.04915",
+   "data",
+   "Dataset"
+  ],
+  [
+   "2402.04915",
+   "many approaches",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "optimal solutions",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "overall best solution",
+   "Metric"
+  ],
+  [
+   "2402.04915",
+   "problem specific heuristics",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "single continuous vector",
+   "Dataset"
+  ],
+  [
+   "2402.04915",
+   "solution",
+   "Task"
+  ],
+  [
+   "2404.10922",
+   "139 languages",
+   "Dataset"
+  ],
+  [
+   "2404.10922",
+   "generating synthetic targets",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "multi-instructional style",
+   "Method"
+  ],
+  [
+   "2402.01360",
+   "analyze",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "biomedical claim",
+   "Dataset"
+  ],
+  [
+   "2402.01360",
+   "discovering evidence",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "domain expertise",
+   "Metric"
+  ],
+  [
+   "2402.01360",
+   "find evidence",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "normalizing entities to canonical names",
+   "Method"
+  ],
+  [
+   "2402.01360",
+   "queries",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "reliability of annotations",
+   "Metric"
+  ],
+  [
+   "2402.01360",
+   "search",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "to improve upon this",
+   "Task"
+  ],
+  [
+   "2406.02959",
+   "moment-matching goal",
+   "Task"
+  ],
+  [
+   "2406.02959",
+   "state-of-the-art performance",
+   "Metric"
+  ],
+  [
+   "2403.18506",
+   "small data sets",
+   "Dataset"
+  ],
+  [
+   "2403.18506",
+   "small training budgets",
+   "Metric"
+  ],
+  [
+   "2403.18506",
+   "transformer architecture",
+   "Dataset"
+  ],
+  [
+   "2403.18506",
+   "variety of datasets and architectures",
+   "Dataset"
+  ],
+  [
+   "2404.08681",
+   "accurate sentiment predictions",
+   "Method"
+  ],
+  [
+   "2404.08681",
+   "benchmarking scores",
+   "Metric"
+  ],
+  [
+   "2404.08681",
+   "company",
+   "Dataset"
+  ],
+  [
+   "2404.08681",
+   "empirical results",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "financial text",
+   "Dataset"
+  ],
+  [
+   "2404.08681",
+   "https://anonymous.4open.science/r/efsa-645e",
+   "Dataset"
+  ],
+  [
+   "2404.08681",
+   "specialized challenges",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "systematically investigations",
+   "Metric"
+  ],
+  [
+   "2402.17377",
+   "comprehensive evaluation",
+   "Metric"
+  ],
+  [
+   "2402.17377",
+   "conversation skills",
+   "Metric"
+  ],
+  [
+   "2402.17377",
+   "conversational proficiency",
+   "Task"
+  ],
+  [
+   "2402.17377",
+   "different language models",
+   "Dataset"
+  ],
+  [
+   "2402.17377",
+   "experimental results",
+   "Method"
+  ],
+  [
+   "2402.17377",
+   "extensive evaluations and analyses",
+   "Method"
+  ],
+  [
+   "2402.17377",
+   "in-depth comparisons",
+   "Metric"
+  ],
+  [
+   "2402.17377",
+   "public sources",
+   "Dataset"
+  ],
+  [
+   "2402.00351",
+   "data samples",
+   "Dataset"
+  ],
+  [
+   "2402.00351",
+   "forget samples",
+   "Dataset"
+  ],
+  [
+   "2402.00351",
+   "https://github.com/jpmorganchase/l2l-generator-unlearning",
+   "Method"
+  ],
+  [
+   "2402.00351",
+   "rigorous theoretical analysis",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "effectiveness",
+   "Metric"
+  ],
+  [
+   "2406.06561",
+   "re-inference",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "reasoning elaboration",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "recent studies",
+   "Dataset"
+  ],
+  [
+   "2406.06561",
+   "relying on a single perspective",
+   "Method"
+  ],
+  [
+   "2403.01147",
+   "addressing dataset imbalances",
+   "Task"
+  ],
+  [
+   "2403.01147",
+   "balanced ratio",
+   "Metric"
+  ],
+  [
+   "2403.01147",
+   "challenges",
+   "Task"
+  ],
+  [
+   "2403.01147",
+   "effectiveness of detection",
+   "Metric"
+  ],
+  [
+   "2403.01147",
+   "evaluated",
+   "Metric"
+  ],
+  [
+   "2403.01147",
+   "experiments",
+   "Method"
+  ],
+  [
+   "2403.01147",
+   "intelligent traffic control and management",
+   "Task"
+  ],
+  [
+   "2403.01147",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2403.01147",
+   "real-time traffic status information",
+   "Dataset"
+  ],
+  [
+   "2403.17919",
+   "7b model",
+   "Dataset"
+  ],
+  [
+   "2403.17919",
+   "full parameter training",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "full parameter tuning",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "large-scale training",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "llama-2-70b",
+   "Dataset"
+  ],
+  [
+   "2403.17919",
+   "low-rank subspace",
+   "Dataset"
+  ],
+  [
+   "2403.17919",
+   "memory costs",
+   "Metric"
+  ],
+  [
+   "2403.17919",
+   "parameter search",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2403.17919",
+   "weight norms",
+   "Metric"
+  ],
+  [
+   "2406.04512",
+   "challenges",
+   "Task"
+  ],
+  [
+   "2406.04512",
+   "comprehensive evaluations",
+   "Metric"
+  ],
+  [
+   "2406.04512",
+   "compute-intensive",
+   "Metric"
+  ],
+  [
+   "2406.04512",
+   "current multilingual asr models",
+   "Dataset"
+  ],
+  [
+   "2406.04512",
+   "development",
+   "Task"
+  ],
+  [
+   "2406.04512",
+   "error analysis",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "evaluation",
+   "Metric"
+  ],
+  [
+   "2406.04512",
+   "main types of errors",
+   "Metric"
+  ],
+  [
+   "2406.04512",
+   "poor performance",
+   "Metric"
+  ],
+  [
+   "2407.08947",
+   "data annotation",
+   "Task"
+  ],
+  [
+   "2407.08947",
+   "enhancing model interpretability",
+   "Method"
+  ],
+  [
+   "2407.08947",
+   "human efforts",
+   "Task"
+  ],
+  [
+   "2407.08947",
+   "nearly no human effort",
+   "Task"
+  ],
+  [
+   "2407.08947",
+   "predictions",
+   "Task"
+  ],
+  [
+   "2407.08947",
+   "principled way",
+   "Method"
+  ],
+  [
+   "2407.08947",
+   "refining the annotations",
+   "Task"
+  ],
+  [
+   "2407.08947",
+   "we evaluate",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "compilation failures",
+   "Task"
+  ],
+  [
+   "2402.03289",
+   "efficiency",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "empirical evaluation",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "ppa awareness",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "suboptimal power",
+   "Metric"
+  ],
+  [
+   "2406.09618",
+   "data types",
+   "Dataset"
+  ],
+  [
+   "2406.09618",
+   "empirically",
+   "Metric"
+  ],
+  [
+   "2406.09618",
+   "external information",
+   "Dataset"
+  ],
+  [
+   "2406.09618",
+   "retrieval approaches",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "state-of-the-art recognition results",
+   "Metric"
+  ],
+  [
+   "2407.20053",
+   "computational time",
+   "Metric"
+  ],
+  [
+   "2407.20053",
+   "designing prompt templates",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "limited buoy observational data",
+   "Dataset"
+  ],
+  [
+   "2407.20053",
+   "limited data",
+   "Dataset"
+  ],
+  [
+   "2407.20053",
+   "machine learning",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "machine learning models",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "real-world data",
+   "Dataset"
+  ],
+  [
+   "2407.20053",
+   "robust generalization ability",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "feed product surface",
+   "Dataset"
+  ],
+  [
+   "2405.11344",
+   "improved performance",
+   "Metric"
+  ],
+  [
+   "2405.11344",
+   "offline evaluation methodology",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2405.11344",
+   "positive transfer",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "posts",
+   "Dataset"
+  ],
+  [
+   "2405.11344",
+   "retrieval stages",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "training them independently",
+   "Method"
+  ],
+  [
+   "2404.09445",
+   "backflip",
+   "Task"
+  ],
+  [
+   "2404.09445",
+   "exploration",
+   "Task"
+  ],
+  [
+   "2404.09445",
+   "human preference data",
+   "Dataset"
+  ],
+  [
+   "2404.09445",
+   "labeler with no expertise",
+   "Method"
+  ],
+  [
+   "2404.09445",
+   "model",
+   "Dataset"
+  ],
+  [
+   "2404.09445",
+   "output",
+   "Dataset"
+  ],
+  [
+   "2404.09445",
+   "preference data",
+   "Dataset"
+  ],
+  [
+   "2404.09445",
+   "various algorithms",
+   "Method"
+  ],
+  [
+   "2402.12770",
+   "facilitation of empathetic responses",
+   "Method"
+  ],
+  [
+   "2402.12770",
+   "random baseline",
+   "Method"
+  ],
+  [
+   "2402.12770",
+   "random baseline",
+   "Metric"
+  ],
+  [
+   "2404.10642",
+   "extensive range of target words",
+   "Dataset"
+  ],
+  [
+   "2404.10642",
+   "game outcomes",
+   "Task"
+  ],
+  [
+   "2404.10642",
+   "with this goal",
+   "Task"
+  ],
+  [
+   "2404.07696",
+   "complex pipelines",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "deep neural networks",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "empirically",
+   "Metric"
+  ],
+  [
+   "2404.07696",
+   "information fusion",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "new classes",
+   "Dataset"
+  ],
+  [
+   "2404.07696",
+   "problem",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "attention weights",
+   "Metric"
+  ],
+  [
+   "2402.19442",
+   "convergence analysis",
+   "Method"
+  ],
+  [
+   "2402.19442",
+   "initialization",
+   "Method"
+  ],
+  [
+   "2403.10610",
+   "asymptotically unbiased",
+   "Metric"
+  ],
+  [
+   "2403.10610",
+   "experiments",
+   "Task"
+  ],
+  [
+   "2403.10610",
+   "gradient",
+   "Metric"
+  ],
+  [
+   "2404.06583",
+   "machine learning",
+   "Method"
+  ],
+  [
+   "2405.14470",
+   "source documents",
+   "Dataset"
+  ],
+  [
+   "2406.14324",
+   "continuous monitoring",
+   "Method"
+  ],
+  [
+   "2406.14324",
+   "game variation",
+   "Task"
+  ],
+  [
+   "2406.14324",
+   "game variations",
+   "Task"
+  ],
+  [
+   "2406.14324",
+   "reinforcement learning",
+   "Method"
+  ],
+  [
+   "2406.14324",
+   "training",
+   "Method"
+  ],
+  [
+   "2406.14324",
+   "training",
+   "Task"
+  ],
+  [
+   "2404.01667",
+   "analysis",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "covering 10 languages",
+   "Dataset"
+  ],
+  [
+   "2404.01667",
+   "end-to-end assessment",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "human evaluations",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "reasoning",
+   "Task"
+  ],
+  [
+   "2404.01667",
+   "reference-free evaluators",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "standard nlp benchmarks",
+   "Dataset"
+  ],
+  [
+   "2404.01667",
+   "subjective metrics",
+   "Metric"
+  ],
+  [
+   "2401.12863",
+   "cost-efficiency",
+   "Metric"
+  ],
+  [
+   "2401.12863",
+   "effectiveness",
+   "Metric"
+  ],
+  [
+   "2401.12863",
+   "quality of answers",
+   "Metric"
+  ],
+  [
+   "2401.12863",
+   "reasoning",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "trainable parameters",
+   "Dataset"
+  ],
+  [
+   "2403.19135",
+   "hidden states",
+   "Dataset"
+  ],
+  [
+   "2403.19135",
+   "identification of less important layers to be pruned",
+   "Task"
+  ],
+  [
+   "2403.19135",
+   "llms",
+   "Dataset"
+  ],
+  [
+   "2403.19135",
+   "model compression",
+   "Method"
+  ],
+  [
+   "2403.19135",
+   "performance",
+   "Metric"
+  ],
+  [
+   "2403.19135",
+   "performance loss",
+   "Metric"
+  ],
+  [
+   "2403.19135",
+   "target sparsity",
+   "Metric"
+  ],
+  [
+   "2403.19135",
+   "training efficiency",
+   "Metric"
+  ],
+  [
+   "2404.01466",
+   "computationally expensive",
+   "Metric"
+  ],
+  [
+   "2404.01466",
+   "data",
+   "Dataset"
+  ],
+  [
+   "2404.01466",
+   "domain understanding",
+   "Task"
+  ],
+  [
+   "2404.01466",
+   "empirical proficiency",
+   "Metric"
+  ],
+  [
+   "2404.01466",
+   "experiments",
+   "Metric"
+  ],
+  [
+   "2404.01466",
+   "real world data",
+   "Dataset"
+  ],
+  [
+   "2404.01466",
+   "simple parallel design",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "time series data",
+   "Dataset"
+  ],
+  [
+   "2404.01466",
+   "traditional causal structure learning approaches",
+   "Method"
+  ]
+ ],
+ "spurious": [
+  [
+   "2406.13842",
+   "atc datasets",
+   "Dataset"
+  ],
+  [
+   "2406.13842",
+   "automatic speech recognition (asr)",
+   "Method"
+  ],
+  [
+   "2406.13842",
+   "both tasks",
+   "Task"
+  ],
+  [
+   "2406.13842",
+   "downstream natural-language processing tasks",
+   "Task"
+  ],
+  [
+   "2406.13842",
+   "our study",
+   "Method"
+  ],
+  [
+   "2406.13842",
+   "speaker role detection (srd)",
+   "Method"
+  ],
+  [
+   "2402.03923",
+   "dt-based methods",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "most current methods",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "these pre-defined graphs",
+   "Dataset"
+  ],
+  [
+   "2401.10155",
+   "traditional methods",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "coordination tasks",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "document analysis tasks",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "document understanding tasks",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "existing methods",
+   "Method"
+  ],
+  [
+   "2403.14252",
+   "multimodal instruction datasets",
+   "Dataset"
+  ],
+  [
+   "2403.14252",
+   "our experiments",
+   "Method"
+  ],
+  [
+   "2403.14252",
+   "these methods",
+   "Method"
+  ],
+  [
+   "2403.04442",
+   "cooperative bayesian optimization problem",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "various tasks",
+   "Task"
+  ],
+  [
+   "2402.07352",
+   "all datasets",
+   "Dataset"
+  ],
+  [
+   "2402.07352",
+   "multiple datasets",
+   "Dataset"
+  ],
+  [
+   "2402.07352",
+   "no curriculum method",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "two types of scoring methods",
+   "Method"
+  ],
+  [
+   "2407.12259",
+   "both methods",
+   "Method"
+  ],
+  [
+   "2407.12259",
+   "data attribution methods",
+   "Method"
+  ],
+  [
+   "2407.12259",
+   "linear regression tasks",
+   "Task"
+  ],
+  [
+   "2407.12259",
+   "nlp tasks",
+   "Task"
+  ],
+  [
+   "2407.12259",
+   "our synthetic data experiments",
+   "Method"
+  ],
+  [
+   "2407.12259",
+   "standard nlp tasks",
+   "Task"
+  ],
+  [
+   "2402.03365",
+   "gnn-based recommendation methods",
+   "Method"
+  ],
+  [
+   "2402.03365",
+   "six real-world datasets",
+   "Dataset"
+  ],
+  [
+   "2407.01804",
+   "challenging computer vision tasks",
+   "Task"
+  ],
+  [
+   "2407.01804",
+   "diverse datasets",
+   "Dataset"
+  ],
+  [
+   "2402.02399",
+   "existing state-of-the-art methods",
+   "Method"
+  ],
+  [
+   "2401.11742",
+   "our framework",
+   "Method"
+  ],
+  [
+   "2401.11742",
+   "the utility of the inferred navigation space",
+   "Dataset"
+  ],
+  [
+   "2401.11660",
+   "an alternative approach",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "complex decision-making tasks",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "decision-making problems",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "decision-making task",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "grid navigation task",
+   "Task"
+  ],
+  [
+   "2402.02518",
+   "deterministic tasks",
+   "Task"
+  ],
+  [
+   "2402.02518",
+   "generation and regression tasks",
+   "Task"
+  ],
+  [
+   "2402.02518",
+   "graph learning tasks",
+   "Task"
+  ],
+  [
+   "2402.02518",
+   "graph tasks",
+   "Task"
+  ],
+  [
+   "2402.02518",
+   "prediction tasks",
+   "Task"
+  ],
+  [
+   "2403.00368",
+   "our models",
+   "Method"
+  ],
+  [
+   "2403.00368",
+   "real-world insurance dataset",
+   "Dataset"
+  ],
+  [
+   "2403.01983",
+   "downstream tasks",
+   "Task"
+  ],
+  [
+   "2405.17484",
+   "adaptation method",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "our method",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "specific tasks",
+   "Task"
+  ],
+  [
+   "2405.17484",
+   "state-of-the-art methods",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "the analysis",
+   "Task"
+  ],
+  [
+   "2405.17484",
+   "this hr-based orthogonal fine-tuning",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "n2c2 datasets",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "our models",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "the weakly supervised model",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "traditional supervised methods",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "multi-round datasets",
+   "Dataset"
+  ],
+  [
+   "2407.18483",
+   "question-answering tasks",
+   "Task"
+  ],
+  [
+   "2406.03125",
+   "a common technique",
+   "Method"
+  ],
+  [
+   "2406.03125",
+   "nlp tasks",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "classic graph problems",
+   "Dataset"
+  ],
+  [
+   "2406.15079",
+   "each single problem",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "hard combinatorial optimization problems",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "several new problems",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "the backbone",
+   "Dataset"
+  ],
+  [
+   "2407.14482",
+   "ultra-long tasks",
+   "Task"
+  ],
+  [
+   "2405.01587",
+   "layout-based methods",
+   "Method"
+  ],
+  [
+   "2405.01587",
+   "our method",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "real-world problems",
+   "Task"
+  ],
+  [
+   "2403.00574",
+   "these algorithms",
+   "Method"
+  ],
+  [
+   "2405.10542",
+   "nlp tasks",
+   "Task"
+  ],
+  [
+   "2405.10542",
+   "these questions",
+   "Task"
+  ],
+  [
+   "2406.05346",
+   "downstream tasks",
+   "Task"
+  ],
+  [
+   "2406.05346",
+   "fifteen diverse datasets",
+   "Dataset"
+  ],
+  [
+   "2406.05346",
+   "https://github.com/sheldonresearch/prog.",
+   "Dataset"
+  ],
+  [
+   "2406.05346",
+   "six pre-training methods",
+   "Method"
+  ],
+  [
+   "2403.14541",
+   "different tasks",
+   "Task"
+  ],
+  [
+   "2403.14541",
+   "downstream language tasks",
+   "Task"
+  ],
+  [
+   "2403.14541",
+   "entropy-based dynamic temperature (edt) sampling method",
+   "Method"
+  ],
+  [
+   "2403.14541",
+   "our experiments",
+   "Dataset"
+  ],
+  [
+   "2401.02256",
+   "automatic evaluation methods",
+   "Method"
+  ],
+  [
+   "2401.02256",
+   "hazumi dataset",
+   "Dataset"
+  ],
+  [
+   "2402.11532",
+   "different tasks",
+   "Task"
+  ],
+  [
+   "2402.11532",
+   "most existing instruction datasets",
+   "Dataset"
+  ],
+  [
+   "2402.11532",
+   "our proposed method",
+   "Method"
+  ],
+  [
+   "2402.11532",
+   "single instruction tasks",
+   "Task"
+  ],
+  [
+   "2402.11532",
+   "unseen composite tasks",
+   "Task"
+  ],
+  [
+   "2402.11532",
+   "unseen tasks",
+   "Task"
+  ],
+  [
+   "2407.12070",
+   "ai tasks",
+   "Task"
+  ],
+  [
+   "2407.12070",
+   "co-design method",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "real dataset",
+   "Dataset"
+  ],
+  [
+   "2404.06153",
+   "scrna-seq datasets",
+   "Dataset"
+  ],
+  [
+   "2404.06153",
+   "the method",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "this method",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "this scheme",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "virtual datasets",
+   "Dataset"
+  ],
+  [
+   "2406.17537",
+   "deep learning-based method",
+   "Method"
+  ],
+  [
+   "2406.17537",
+   "these approaches",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "conventional methods",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "proposed method",
+   "Method"
+  ],
+  [
+   "2404.05318",
+   "our problem formulation",
+   "Method"
+  ],
+  [
+   "2404.05318",
+   "quasi-newton methods",
+   "Method"
+  ],
+  [
+   "2404.05318",
+   "stochastic programming problems",
+   "Task"
+  ],
+  [
+   "2407.11638",
+   "baseline methods",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "llm-based event forecasting methods",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "llm-based methods",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "long-tail problem",
+   "Metric"
+  ],
+  [
+   "2407.11638",
+   "retrieval augmented generation (rag)",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "this dataset",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "an online learning algorithm",
+   "Method"
+  ],
+  [
+   "2404.10997",
+   "full dataset",
+   "Dataset"
+  ],
+  [
+   "2404.10997",
+   "linear regression problems",
+   "Method"
+  ],
+  [
+   "2404.10997",
+   "our approach",
+   "Method"
+  ],
+  [
+   "2402.02855",
+   "this approach",
+   "Method"
+  ],
+  [
+   "2402.02855",
+   "this challenge",
+   "Task"
+  ],
+  [
+   "2404.08671",
+   "different evaluation methods",
+   "Method"
+  ],
+  [
+   "2404.08671",
+   "evaluation methods",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "this method",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "this task",
+   "Task"
+  ],
+  [
+   "2403.10220",
+   "existing time series anomaly detection methods",
+   "Method"
+  ],
+  [
+   "2403.10220",
+   "real-world datasets",
+   "Dataset"
+  ],
+  [
+   "2403.10220",
+   "three real-world datasets",
+   "Dataset"
+  ],
+  [
+   "2403.10220",
+   "three synthetic datasets",
+   "Dataset"
+  ],
+  [
+   "2401.14400",
+   "three diverse downstream tasks",
+   "Task"
+  ],
+  [
+   "2405.12715",
+   "pre-training and fine-tuning datasets",
+   "Dataset"
+  ],
+  [
+   "2405.12715",
+   "sequential recommendation tasks",
+   "Task"
+  ],
+  [
+   "2402.04915",
+   "general methods",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "heatmap based methods",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "our approach",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "relevant combinatorial optimization problems",
+   "Task"
+  ],
+  [
+   "2402.04915",
+   "the training procedure",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "the update",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "traveling salesman problem",
+   "Task"
+  ],
+  [
+   "2404.10922",
+   "multiple tasks",
+   "Task"
+  ],
+  [
+   "2404.10922",
+   "natural language processing tasks",
+   "Task"
+  ],
+  [
+   "2404.10922",
+   "our approach",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "our experiments",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "text-based tasks",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   ".27\\f",
+   "Metric"
+  ],
+  [
+   "2406.02959",
+   "kd methods",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "our method",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "line search methods",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "our optimization method",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "traditional stochastic gradient descent methods",
+   "Method"
+  ],
+  [
+   "2404.08681",
+   "a large-scale chinese dataset",
+   "Dataset"
+  ],
+  [
+   "2404.08681",
+   "classification task",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "existing methods",
+   "Method"
+  ],
+  [
+   "2404.08681",
+   "our dataset",
+   "Dataset"
+  ],
+  [
+   "2404.08681",
+   "our proposed method",
+   "Method"
+  ],
+  [
+   "2404.08681",
+   "our task",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "this task",
+   "Task"
+  ],
+  [
+   "2402.17377",
+   "diverse test datasets",
+   "Dataset"
+  ],
+  [
+   "2402.17377",
+   "response selection tasks",
+   "Task"
+  ],
+  [
+   "2402.00351",
+   "existing machine unlearning methods",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "multiple tasks",
+   "Task"
+  ],
+  [
+   "2406.06561",
+   "three different types of datasets",
+   "Dataset"
+  ],
+  [
+   "2406.06561",
+   "wide range of tasks",
+   "Task"
+  ],
+  [
+   "2403.01147",
+   "four real datasets",
+   "Dataset"
+  ],
+  [
+   "2403.01147",
+   "large datasets",
+   "Dataset"
+  ],
+  [
+   "2403.17919",
+   "downstream fine-tuning tasks",
+   "Task"
+  ],
+  [
+   "2403.17919",
+   "fine-tuning tasks",
+   "Task"
+  ],
+  [
+   "2406.04512",
+   "human-annotated dataset",
+   "Dataset"
+  ],
+  [
+   "2407.08947",
+   "multiple datasets",
+   "Dataset"
+  ],
+  [
+   "2407.08947",
+   "our method",
+   "Method"
+  ],
+  [
+   "2407.08947",
+   "proposed method",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "area (ppa)",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "our technique",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "prompting-only methods",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "automatic speech recognition tasks",
+   "Task"
+  ],
+  [
+   "2406.09618",
+   "machine learning tasks",
+   "Task"
+  ],
+  [
+   "2406.09618",
+   "pure text based methods",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "spoken-squad question answering dataset",
+   "Dataset"
+  ],
+  [
+   "2407.20053",
+   "traditional swh estimation methods",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "all tasks",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "linkedin specific datasets",
+   "Dataset"
+  ],
+  [
+   "2405.11344",
+   "semantic labeling tasks",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "the generated post embeddings",
+   "Dataset"
+  ],
+  [
+   "2405.11344",
+   "these embeddings",
+   "Dataset"
+  ],
+  [
+   "2404.09445",
+   "desired task",
+   "Task"
+  ],
+  [
+   "2402.12770",
+   "japanese empatheticdialogues dataset",
+   "Dataset"
+  ],
+  [
+   "2402.12770",
+   "task adaptive pre-training (tapt)",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "adaptation methods",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "new tasks",
+   "Task"
+  ],
+  [
+   "2404.07696",
+   "our work",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "state-of-the-art methods",
+   "Method"
+  ],
+  [
+   "2402.19442",
+   "individual tasks",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "our analysis",
+   "Method"
+  ],
+  [
+   "2402.19442",
+   "our work",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "single task",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "the key technique",
+   "Method"
+  ],
+  [
+   "2403.10610",
+   "existing methods",
+   "Method"
+  ],
+  [
+   "2403.10610",
+   "our method",
+   "Method"
+  ],
+  [
+   "2403.10610",
+   "real datasets",
+   "Dataset"
+  ],
+  [
+   "2404.06583",
+   "signature-based kernel methods",
+   "Method"
+  ],
+  [
+   "2405.14470",
+   "mds datasets",
+   "Dataset"
+  ],
+  [
+   "2405.14470",
+   "our empirical analysis",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "carefully curated dataset",
+   "Dataset"
+  ],
+  [
+   "2404.01667",
+   "numerous tasks",
+   "Task"
+  ],
+  [
+   "2404.01667",
+   "test dataset",
+   "Dataset"
+  ],
+  [
+   "2404.01667",
+   "this dataset",
+   "Dataset"
+  ],
+  [
+   "2401.12863",
+   "multimodal tasks",
+   "Task"
+  ],
+  [
+   "2401.12863",
+   "natural language processing tasks",
+   "Task"
+  ],
+  [
+   "2401.12863",
+   "scienceqa dataset",
+   "Dataset"
+  ],
+  [
+   "2401.12863",
+   "state-of-the-art methods",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "this knowledge-augmented cot reasoning",
+   "Method"
+  ],
+  [
+   "2403.19135",
+   "state-of-the-art pruning methods",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "current time series causal discovery methods",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "deep learning-based methods",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "multiple synthetic and real world datasets",
+   "Dataset"
+  ],
+  [
+   "2404.01466",
+   "real world dataset",
+   "Dataset"
+  ],
+  [
+   "2404.01466",
+   "state-of-the-art methods",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "the inferred graphs",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "time-series causal discovery methods",
+   "Method"
+  ]
+ ],
+ "missed": [
+  [
+   "2406.13842",
+   "asr architecture",
+   "Method"
+  ],
+  [
+   "2406.13842",
+   "atc",
+   "Dataset"
+  ],
+  [
+   "2406.13842",
+   "automatic speech recognition",
+   "Method"
+  ],
+  [
+   "2406.13842",
+   "speaker role detection",
+   "Task"
+  ],
+  [
+   "2402.03923",
+   "decision transformer",
+   "Method"
+  ],
+  [
+   "2402.03923",
+   "dt",
+   "Method"
+  ],
+  [
+   "2402.03923",
+   "dt-based",
+   "Method"
+  ],
+  [
+   "2402.03923",
+   "education tools",
+   "Task"
+  ],
+  [
+   "2402.03923",
+   "video games",
+   "Task"
+  ],
+  [
+   "2401.10155",
+   "data sets",
+   "Dataset"
+  ],
+  [
+   "2401.10155",
+   "enhanced temporal perception multi-head self-attention mechanism",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "hybrid time-varying graph neural network",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "pre-defined graphs",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "spatio-temporal graph neural network",
+   "Method"
+  ],
+  [
+   "2401.10155",
+   "spatio-temporal graph neural network models",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "cooperative multi-agent rl",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "coordination",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "grounding module",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "planning module",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "propagation network",
+   "Method"
+  ],
+  [
+   "2407.12532",
+   "reinforcement learning (marl) policies",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "task coordination",
+   "Task"
+  ],
+  [
+   "2407.12532",
+   "tasks",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "document analysis",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "document image understanding",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "document understanding",
+   "Task"
+  ],
+  [
+   "2403.14252",
+   "large-scale language models",
+   "Method"
+  ],
+  [
+   "2403.14252",
+   "llms",
+   "Method"
+  ],
+  [
+   "2403.14252",
+   "visually rich document understanding",
+   "Task"
+  ],
+  [
+   "2403.04442",
+   "cooperative bayesian optimization",
+   "Method"
+  ],
+  [
+   "2403.04442",
+   "user model",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "distributed llm serving",
+   "Task"
+  ],
+  [
+   "2403.01136",
+   "inference throughput",
+   "Metric"
+  ],
+  [
+   "2403.01136",
+   "inference workloads",
+   "Task"
+  ],
+  [
+   "2403.01136",
+   "large-scale language models",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "partition",
+   "Method"
+  ],
+  [
+   "2403.01136",
+   "throughput",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "classification accuracy",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "curriculum learning approach",
+   "Method"
+  ],
+  [
+   "2402.07352",
+   "scoring",
+   "Metric"
+  ],
+  [
+   "2402.07352",
+   "two types of scoring",
+   "Metric"
+  ],
+  [
+   "2407.12259",
+   "data attribution",
+   "Method"
+  ],
+  [
+   "2407.12259",
+   "linear regression",
+   "Task"
+  ],
+  [
+   "2402.03365",
+   "fairness-aware embeddings",
+   "Method"
+  ],
+  [
+   "2402.03365",
+   "gnns",
+   "Method"
+  ],
+  [
+   "2407.01804",
+   "active learning approach",
+   "Method"
+  ],
+  [
+   "2407.01804",
+   "al",
+   "Task"
+  ],
+  [
+   "2407.01804",
+   "mix",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "graph-based embedding",
+   "Method"
+  ],
+  [
+   "2406.01969",
+   "synthetic benchmarks",
+   "Dataset"
+  ],
+  [
+   "2406.01969",
+   "task-trained rnns",
+   "Task"
+  ],
+  [
+   "2402.02399",
+   "direct forecast (df) paradigm",
+   "Method"
+  ],
+  [
+   "2402.02399",
+   "forecasting models",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "generation",
+   "Task"
+  ],
+  [
+   "2406.06125",
+   "language models (llms",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "llms",
+   "Method"
+  ],
+  [
+   "2406.06125",
+   "wikipedia paragraphs",
+   "Dataset"
+  ],
+  [
+   "2405.02609",
+   "equalizer",
+   "Method"
+  ],
+  [
+   "2405.02609",
+   "fourier convolution-based network (fconvnet) based equalizer",
+   "Method"
+  ],
+  [
+   "2405.02609",
+   "machine learning algorithms",
+   "Method"
+  ],
+  [
+   "2405.02609",
+   "receiver sensitivity",
+   "Metric"
+  ],
+  [
+   "2401.11742",
+   "analogy inferences",
+   "Task"
+  ],
+  [
+   "2401.11742",
+   "embedding-based navigation model",
+   "Method"
+  ],
+  [
+   "2401.11742",
+   "sciconnav",
+   "Method"
+  ],
+  [
+   "2401.11742",
+   "scientific concept navigator",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "decision-making",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "differentiable online search",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "differentiable tree search network",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "grid navigation",
+   "Task"
+  ],
+  [
+   "2401.11660",
+   "neural network architecture",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "online search algorithm",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "stochastic tree expansion policy",
+   "Method"
+  ],
+  [
+   "2401.11660",
+   "variance reduction technique",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "conditional) generation framework",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "cross-attention mechanism",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "decoder",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "diffusion models",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "encoder",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "generation and regression",
+   "Task"
+  ],
+  [
+   "2402.02518",
+   "generative model",
+   "Method"
+  ],
+  [
+   "2402.02518",
+   "graph learning",
+   "Task"
+  ],
+  [
+   "2402.02518",
+   "prediction",
+   "Task"
+  ],
+  [
+   "2403.00368",
+   "personalized recommendations for insurance products",
+   "Task"
+  ],
+  [
+   "2405.17484",
+   "adaptation",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "householder reflection adaptation",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "householder reflection adaptation (hra)",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "hr-based orthogonal fine-tuning",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "low-rank and orthogonal adaptation",
+   "Method"
+  ],
+  [
+   "2405.17484",
+   "low-rank and orthogonal adaptation techniques",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "bert models",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "downstream bert model",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "llama2-13b",
+   "Method"
+  ],
+  [
+   "2406.06723",
+   "n2c2",
+   "Dataset"
+  ],
+  [
+   "2406.06723",
+   "weakly supervised model",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "chatgpt",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "diagnosing",
+   "Task"
+  ],
+  [
+   "2407.18483",
+   "diagnosing, treating, and preventing eye diseases",
+   "Task"
+  ],
+  [
+   "2407.18483",
+   "eyedoc",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "eyedoctor",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "knowledge base",
+   "Metric"
+  ],
+  [
+   "2407.18483",
+   "language models",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "large pre-trained language models",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "multi-round",
+   "Task"
+  ],
+  [
+   "2407.18483",
+   "ophthalmic medical questioning large language model",
+   "Method"
+  ],
+  [
+   "2407.18483",
+   "question-answering",
+   "Task"
+  ],
+  [
+   "2406.03125",
+   "embedding space decomposition",
+   "Method"
+  ],
+  [
+   "2406.03125",
+   "semantic textual similarity",
+   "Task"
+  ],
+  [
+   "2406.03125",
+   "sts and zero-shot benchmarks",
+   "Metric"
+  ],
+  [
+   "2402.17834",
+   "language model",
+   "Method"
+  ],
+  [
+   "2402.17834",
+   "language model series",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "backbone",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "classic graph",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "generalist combinatorial optimization agent learner",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "generalist combinatorial optimization agent learner)",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "generalist model",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "goal (",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "hard combinatorial optimization",
+   "Task"
+  ],
+  [
+   "2406.15079",
+   "mixed-attention blocks",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "multi-type transformer architecture",
+   "Method"
+  ],
+  [
+   "2406.15079",
+   "routing, scheduling and classic graph",
+   "Task"
+  ],
+  [
+   "2407.14482",
+   "32k and 128k benchmarks",
+   "Metric"
+  ],
+  [
+   "2407.14482",
+   "chatqa 2",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "gpt-4-turbo-2024",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "instruction tuning process",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "llama 3.0-based model",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "llama3-chatqa-2-70b model",
+   "Method"
+  ],
+  [
+   "2407.14482",
+   "long context understanding and retrieval-augmented generation (rag) capabilities",
+   "Task"
+  ],
+  [
+   "2407.14482",
+   "retrieval-augmented generation",
+   "Method"
+  ],
+  [
+   "2405.01587",
+   "method",
+   "Method"
+  ],
+  [
+   "2405.01587",
+   "rule-based and layout-based",
+   "Method"
+  ],
+  [
+   "2403.00574",
+   "basin hopping framework",
+   "Method"
+  ],
+  [
+   "2405.10542",
+   "gpt-4-turbo",
+   "Method"
+  ],
+  [
+   "2405.10542",
+   "questions",
+   "Dataset"
+  ],
+  [
+   "2406.05346",
+   "graph prompt",
+   "Method"
+  ],
+  [
+   "2406.05346",
+   "graph prompt models",
+   "Method"
+  ],
+  [
+   "2406.05346",
+   "https://github.com/sheldonresearch/prog",
+   "Method"
+  ],
+  [
+   "2406.05346",
+   "prog",
+   "Method"
+  ],
+  [
+   "2406.05346",
+   "six pre-training",
+   "Method"
+  ],
+  [
+   "2403.14541",
+   "entropy-based dynamic temperature (edt) sampling",
+   "Method"
+  ],
+  [
+   "2403.14541",
+   "generation benchmarks",
+   "Dataset"
+  ],
+  [
+   "2403.14541",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2401.02256",
+   "dialogue systems",
+   "Method"
+  ],
+  [
+   "2401.02256",
+   "evaluation",
+   "Metric"
+  ],
+  [
+   "2401.02256",
+   "hazumi",
+   "Dataset"
+  ],
+  [
+   "2401.02256",
+   "response evaluator",
+   "Method"
+  ],
+  [
+   "2401.02256",
+   "twitter",
+   "Dataset"
+  ],
+  [
+   "2402.11532",
+   "coi tuning",
+   "Method"
+  ],
+  [
+   "2402.11532",
+   "instruction data",
+   "Dataset"
+  ],
+  [
+   "2402.11532",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2402.11532",
+   "llms",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "bat",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "binarized transformer",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "bmt",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "design space exploration",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "end-to-end edge deployment of transformers",
+   "Task"
+  ],
+  [
+   "2407.12070",
+   "streaming processor mixed binarized transformer accelerator",
+   "Method"
+  ],
+  [
+   "2407.12070",
+   "throughput",
+   "Metric"
+  ],
+  [
+   "2407.12070",
+   "transformer models",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "dits",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "generative approach",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "method",
+   "Method"
+  ],
+  [
+   "2404.06153",
+   "neural network",
+   "Method"
+  ],
+  [
+   "2406.17537",
+   "array of bandpass filter",
+   "Method"
+  ],
+  [
+   "2406.17537",
+   "bandpass filter",
+   "Method"
+  ],
+  [
+   "2406.17537",
+   "detecting epileptic seizures",
+   "Task"
+  ],
+  [
+   "2406.17537",
+   "detecting seizures",
+   "Task"
+  ],
+  [
+   "2406.17537",
+   "diagnosing neurological disorders",
+   "Task"
+  ],
+  [
+   "2406.17537",
+   "seizure detection",
+   "Task"
+  ],
+  [
+   "2406.17537",
+   "supervised machine learning (ml)",
+   "Method"
+  ],
+  [
+   "2406.17537",
+   "vae",
+   "Method"
+  ],
+  [
+   "2406.17537",
+   "variational autoencoder",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "information extraction in ehrs",
+   "Task"
+  ],
+  [
+   "2402.11177",
+   "qa model",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "qa models",
+   "Method"
+  ],
+  [
+   "2402.11177",
+   "transfer learning of qa models",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "fine-tuning or prompt tuning techniques",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "fsre",
+   "Task"
+  ],
+  [
+   "2407.08967",
+   "icl",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "plms",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "prompt tuning",
+   "Method"
+  ],
+  [
+   "2407.08967",
+   "re",
+   "Task"
+  ],
+  [
+   "2407.08967",
+   "re models",
+   "Task"
+  ],
+  [
+   "2404.05318",
+   "online optimization framework",
+   "Method"
+  ],
+  [
+   "2404.05318",
+   "quasi-newton",
+   "Method"
+  ],
+  [
+   "2407.14342",
+   "laboratory-scale aircraft models",
+   "Dataset"
+  ],
+  [
+   "2407.14342",
+   "population-based structural health monitoring",
+   "Task"
+  ],
+  [
+   "2407.11638",
+   "dataset",
+   "Dataset"
+  ],
+  [
+   "2407.11638",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "rag",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "retrieval augmented generation",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "retrieval augmented generation (rag) modules",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "retrieval-augmented generation (rag)",
+   "Method"
+  ],
+  [
+   "2407.11638",
+   "zero-shot extrapolation",
+   "Task"
+  ],
+  [
+   "2404.10997",
+   "error",
+   "Metric"
+  ],
+  [
+   "2404.10997",
+   "linear regression",
+   "Task"
+  ],
+  [
+   "2404.10997",
+   "model",
+   "Method"
+  ],
+  [
+   "2404.10997",
+   "multidimensional mean estimation and linear regression",
+   "Task"
+  ],
+  [
+   "2404.10997",
+   "multidimensional random subset sum",
+   "Method"
+  ],
+  [
+   "2404.10997",
+   "online learning algorithm",
+   "Method"
+  ],
+  [
+   "2402.02855",
+   "recommendation",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "recommendation models",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "recommendation systems",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "recommendations",
+   "Task"
+  ],
+  [
+   "2402.02855",
+   "sparse model",
+   "Method"
+  ],
+  [
+   "2404.08671",
+   "counterfactual",
+   "Method"
+  ],
+  [
+   "2404.08671",
+   "offline and online evaluation",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "accuracy",
+   "Metric"
+  ],
+  [
+   "2404.06283",
+   "chatgpt",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "gpt-4",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "large language models (llms",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "llama 2",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "mixtral",
+   "Method"
+  ],
+  [
+   "2404.06283",
+   "qa",
+   "Task"
+  ],
+  [
+   "2404.06283",
+   "task",
+   "Task"
+  ],
+  [
+   "2403.10220",
+   "analyzing anomalies",
+   "Task"
+  ],
+  [
+   "2403.10220",
+   "graph neural network",
+   "Method"
+  ],
+  [
+   "2403.10220",
+   "time series anomaly detection",
+   "Task"
+  ],
+  [
+   "2401.14400",
+   "character-level model",
+   "Method"
+  ],
+  [
+   "2401.14400",
+   "modular encoder",
+   "Method"
+  ],
+  [
+   "2401.14400",
+   "multilingual encoders",
+   "Method"
+  ],
+  [
+   "2401.14400",
+   "swiss german adapter",
+   "Method"
+  ],
+  [
+   "2405.12715",
+   "domain-adapted and fully-trained large language model",
+   "Method"
+  ],
+  [
+   "2405.12715",
+   "large language model",
+   "Method"
+  ],
+  [
+   "2405.12715",
+   "pre-training and fine-tuning",
+   "Dataset"
+  ],
+  [
+   "2405.12715",
+   "rating prediction and sequential recommendation",
+   "Task"
+  ],
+  [
+   "2405.12715",
+   "recgpt models",
+   "Method"
+  ],
+  [
+   "2405.12715",
+   "recgpt-7b",
+   "Method"
+  ],
+  [
+   "2405.12715",
+   "sequential recommendation",
+   "Task"
+  ],
+  [
+   "2406.01175",
+   "average cost",
+   "Metric"
+  ],
+  [
+   "2406.01175",
+   "gaussian process dynamics",
+   "Method"
+  ],
+  [
+   "2406.01175",
+   "probabilistic models",
+   "Method"
+  ],
+  [
+   "2406.01175",
+   "regret",
+   "Metric"
+  ],
+  [
+   "2402.04915",
+   "approach",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "meta optimizer",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "mis",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "solution construction procedure",
+   "Method"
+  ],
+  [
+   "2402.04915",
+   "traveling salesman",
+   "Task"
+  ],
+  [
+   "2402.04915",
+   "tsp",
+   "Task"
+  ],
+  [
+   "2404.10922",
+   "bloomzmms",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "multi-instructional training",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "multilingual llm",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "multilingual speech encoder",
+   "Method"
+  ],
+  [
+   "2404.10922",
+   "multilingual speech representation",
+   "Method"
+  ],
+  [
+   "2402.01360",
+   "27\\f",
+   "Metric"
+  ],
+  [
+   "2402.01360",
+   "biomedical claim verification",
+   "Task"
+  ],
+  [
+   "2402.01360",
+   "claim text~(.82\\f",
+   "Metric"
+  ],
+  [
+   "2406.02959",
+   "action-value moment-matching",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "action-value moment-matching goal",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "imitation",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "imitation learning",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "kd",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "method",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "student model",
+   "Method"
+  ],
+  [
+   "2406.02959",
+   "teacher model",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "line search",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "optimization",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "pytorch optimizer",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "stochastic gradient descent",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "traditional stochastic gradient descent",
+   "Method"
+  ],
+  [
+   "2403.18506",
+   "transformer",
+   "Method"
+  ],
+  [
+   "2404.08681",
+   "categorization",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "chain-of-thought llm-based approach",
+   "Method"
+  ],
+  [
+   "2404.08681",
+   "classification",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "dataset",
+   "Dataset"
+  ],
+  [
+   "2404.08681",
+   "efsa",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "financial sentiment analysis",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "fsa",
+   "Task"
+  ],
+  [
+   "2404.08681",
+   "news articles",
+   "Dataset"
+  ],
+  [
+   "2402.17377",
+   "dialogue comprehension",
+   "Task"
+  ],
+  [
+   "2402.17377",
+   "native korean dialogues",
+   "Dataset"
+  ],
+  [
+   "2402.17377",
+   "response selection",
+   "Task"
+  ],
+  [
+   "2402.00351",
+   "unlearning",
+   "Task"
+  ],
+  [
+   "2406.06561",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2406.06561",
+   "small-parameter models",
+   "Method"
+  ],
+  [
+   "2403.01147",
+   "datasets",
+   "Dataset"
+  ],
+  [
+   "2403.01147",
+   "detection",
+   "Task"
+  ],
+  [
+   "2403.01147",
+   "hybrid model",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "downstream fine-tuning",
+   "Task"
+  ],
+  [
+   "2403.17919",
+   "fine-tuning",
+   "Task"
+  ],
+  [
+   "2403.17919",
+   "layerwise importance sampled adamw",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "lisa",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "parameter efficient fine-tuning",
+   "Method"
+  ],
+  [
+   "2403.17919",
+   "training strategy",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "asr",
+   "Task"
+  ],
+  [
+   "2406.04512",
+   "human-annotated",
+   "Dataset"
+  ],
+  [
+   "2406.04512",
+   "multilingual asr models",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "seamlessm4t-large-v2",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "sota model",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "sota multilingual models",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "teacher model",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "teacher models",
+   "Method"
+  ],
+  [
+   "2406.04512",
+   "whisper-large-v2",
+   "Method"
+  ],
+  [
+   "2407.08947",
+   "concept bottleneck models",
+   "Method"
+  ],
+  [
+   "2407.08947",
+   "method",
+   "Method"
+  ],
+  [
+   "2407.08947",
+   "pre-trained models",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "area",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "area (ppa) efficiency",
+   "Metric"
+  ],
+  [
+   "2402.03289",
+   "automated transformer decoding algorithm",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "language model",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "llm (16-bit adder)",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "llms",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "technique",
+   "Method"
+  ],
+  [
+   "2402.03289",
+   "transformer decoding algorithms",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "automatic speech recognition",
+   "Task"
+  ],
+  [
+   "2406.09618",
+   "cross-attention",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "multi-modal retrieval",
+   "Method"
+  ],
+  [
+   "2406.09618",
+   "recognition",
+   "Task"
+  ],
+  [
+   "2406.09618",
+   "spoken-squad question answering",
+   "Task"
+  ],
+  [
+   "2407.20053",
+   "early warning systems",
+   "Task"
+  ],
+  [
+   "2407.20053",
+   "fishery",
+   "Task"
+  ],
+  [
+   "2407.20053",
+   "llms",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "numerical models",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "ocean swh estimation framework",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "spatiotemporal aware encoding module",
+   "Method"
+  ],
+  [
+   "2407.20053",
+   "traditional swh estimation",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "generated post embeddings",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "llm",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "openai's ada-001 and ada-002 embeddings",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "post embedding",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "ranking and retrieval stages",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "retrieval system",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "semantic labeling",
+   "Task"
+  ],
+  [
+   "2405.11344",
+   "transformer-based large language model",
+   "Method"
+  ],
+  [
+   "2405.11344",
+   "video ranking",
+   "Task"
+  ],
+  [
+   "2404.09445",
+   "motiongpt",
+   "Method"
+  ],
+  [
+   "2402.12770",
+   "empathetic dialogue",
+   "Task"
+  ],
+  [
+   "2402.12770",
+   "japanese empatheticdialogues",
+   "Dataset"
+  ],
+  [
+   "2402.12770",
+   "tapt",
+   "Method"
+  ],
+  [
+   "2402.12770",
+   "task adaptive pre-training",
+   "Method"
+  ],
+  [
+   "2402.12770",
+   "task adaptive pre-training (tapt) bert-based model",
+   "Method"
+  ],
+  [
+   "2402.12770",
+   "tripartite module system",
+   "Method"
+  ],
+  [
+   "2404.10642",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2404.10642",
+   "llms",
+   "Method"
+  ],
+  [
+   "2404.10642",
+   "open-source llms",
+   "Method"
+  ],
+  [
+   "2404.10642",
+   "self-playing this adversarial language game",
+   "Method"
+  ],
+  [
+   "2404.10642",
+   "spag",
+   "Method"
+  ],
+  [
+   "2404.07696",
+   "backbone training and selection",
+   "Method"
+  ],
+  [
+   "2402.19442",
+   "allocation",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "icl",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "in-context learning of multi-task linear regression",
+   "Task"
+  ],
+  [
+   "2402.19442",
+   "multi-head attention models",
+   "Method"
+  ],
+  [
+   "2402.19442",
+   "multi-head softmax attention model",
+   "Method"
+  ],
+  [
+   "2402.19442",
+   "multi-task model",
+   "Task"
+  ],
+  [
+   "2403.10610",
+   "encoder network",
+   "Method"
+  ],
+  [
+   "2403.10610",
+   "kullback-leibler (kl) divergence",
+   "Metric"
+  ],
+  [
+   "2403.10610",
+   "method",
+   "Method"
+  ],
+  [
+   "2404.06583",
+   "signature-based kernel",
+   "Method"
+  ],
+  [
+   "2405.14470",
+   "human-written summaries",
+   "Task"
+  ],
+  [
+   "2405.14470",
+   "mds",
+   "Dataset"
+  ],
+  [
+   "2405.14470",
+   "summaries",
+   "Task"
+  ],
+  [
+   "2406.14324",
+   "learning",
+   "Metric"
+  ],
+  [
+   "2406.14324",
+   "rl",
+   "Metric"
+  ],
+  [
+   "2404.01667",
+   "dataset",
+   "Dataset"
+  ],
+  [
+   "2404.01667",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2404.01667",
+   "llms",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "cot",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "gpt-3.5",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "gpt-4",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "knowledge graphs",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "knowledge-augmented cot reasoning",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "large language models",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "llms",
+   "Method"
+  ],
+  [
+   "2401.12863",
+   "scienceqa",
+   "Dataset"
+  ],
+  [
+   "2403.19135",
+   "accuracy metric",
+   "Metric"
+  ],
+  [
+   "2403.19135",
+   "lightweight network",
+   "Method"
+  ],
+  [
+   "2403.19135",
+   "pruning",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "deep learning technique",
+   "Method"
+  ],
+  [
+   "2404.01466",
+   "time series causal discovery",
+   "Task"
+  ],
+  [
+   "2404.01466",
+   "time-series causal discovery",
+   "Task"
+  ]
+ ]
+}
