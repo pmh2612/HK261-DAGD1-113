@@ -25,6 +25,7 @@ TEXT_INDEX = "paper_text"
 VECTOR_INDEX = "paper_embedding"
 #: Lucene query syntax characters; escaped so a user's words are never read as operators.
 _LUCENE = re.compile(r'([+\-!(){}\[\]^"~*?:\\/]|&&|\|\|)')
+_OPERATOR = re.compile(r"\b(AND|OR|NOT)\b")
 
 
 def ensure_indexes(driver: Driver) -> None:
@@ -58,6 +59,8 @@ def store_embeddings(driver: Driver, ids: list[str], vectors, batch: int = 500) 
 def lucene_query(text: str) -> str:
     """The user's words as a Lucene query over title (x2) and abstract."""
     words = _LUCENE.sub(r"\\\1", " ".join(text.split()))
+    # AND / OR / NOT in capitals are Lucene operators: "graph AND" fails to parse.
+    words = _OPERATOR.sub(lambda m: m.group().lower(), words)
     return f"title:({words})^2 OR abstract:({words})"
 
 
@@ -97,6 +100,8 @@ class Searcher:
 
     def search(self, query: str, k: int = 10) -> list[Hit]:
         """Top k corpus papers for the query, fused from the two indexes."""
+        if not query.strip():  # an empty Lucene query fails to parse
+            return []
         t0 = time.perf_counter()
         vec = self.model.encode([QUERY_PREFIX + query], normalize_embeddings=True)[0].tolist()
         t1 = time.perf_counter()

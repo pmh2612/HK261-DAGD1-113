@@ -11,6 +11,7 @@ import argparse
 
 from neo4j import GraphDatabase
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from paper_search.config import settings
@@ -22,7 +23,7 @@ def show(console: Console, searcher: Searcher, query: str, k: int) -> None:
     hits = searcher.search(query, k)
     t = searcher.timings
     table = Table(
-        title=f'"{query}"  ·  {t["total_ms"]} ms (embed {t["embed_ms"]}, '
+        title=f'"{escape(query)}"  ·  {t["total_ms"]} ms (embed {t["embed_ms"]}, '
         f"indexes {t['index_ms']}, details {t['fetch_ms']})",
         title_justify="left",
         expand=True,
@@ -39,7 +40,7 @@ def show(console: Console, searcher: Searcher, query: str, k: int) -> None:
     for rank, h in enumerate(hits, 1):
         table.add_row(
             str(rank),
-            f"{h.title[:90]} [dim]({h.paper_id})[/dim]",
+            f"{escape(h.title[:90])} [dim]({h.paper_id})[/dim]",
             str(h.year or ""),
             (h.venue or "")[:16],
             f"{h.bm25:.2f}",

@@ -183,6 +183,9 @@ def citations(
                     got = s2.fetch_raw(ids[k : k + s2.BATCH_SIZE], skip_failed=False)
                     break
                 except requests.HTTPError as exc:
+                    code = exc.response.status_code if exc.response is not None else 0
+                    if code != 429 and code < 500:
+                        raise  # a 400/404 will not clear by waiting
                     print(f"external batch {k}: {exc}; retry in 5 min", flush=True)
                     time.sleep(300)
             with ext_saved.open("a") as f:

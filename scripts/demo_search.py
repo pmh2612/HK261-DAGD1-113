@@ -12,6 +12,7 @@ import json
 
 import numpy as np
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from paper_search.config import PROJECT_ROOT, settings
@@ -62,7 +63,7 @@ def main() -> None:
                 grades[r["paper_id"]] = r["grade"]
 
     console = Console()
-    console.print(f'\n[bold]Query:[/bold] "{args.query}"   ({len(docs)} papers)')
+    console.print(f'\n[bold]Query:[/bold] "{escape(args.query)}"   ({len(docs)} papers)')
     marks = {2: "[green]relevant[/green]", 1: "[yellow]partly[/yellow]", 0: "[red]no[/red]"}
     for name, scores in systems.items():
         table = Table(title=name, title_justify="left", expand=True)
@@ -73,7 +74,11 @@ def main() -> None:
             table.add_column("Judged", width=9)
         for rank, i in enumerate(np.argsort(-scores[0], kind="stable")[: args.k], 1):
             d = docs[i]
-            row = [str(rank), f"{d['title'][:90]} [dim]({d['paper_id']})[/dim]", str(d["year"])]
+            row = [
+                str(rank),
+                f"{escape(d['title'][:90])} [dim]({d['paper_id']})[/dim]",
+                str(d["year"]),
+            ]
             if qid:
                 row.append(marks.get(grades.get(d["paper_id"]), "[dim]-[/dim]"))
             table.add_row(*row)
