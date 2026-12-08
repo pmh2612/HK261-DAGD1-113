@@ -1,0 +1,40 @@
+{
+  "created": "2026-12-02T14:33:40",
+  "source": "data/processed/papers_tiny.jsonl",
+  "source_sha256": "747e31ba95ba7d95c0d01796a283932f9ae140e58071c1ddab45381e7633fb02",
+  "source_papers": 200,
+  "n": 80,
+  "seed": 42,
+  "draft_model": "scibert-scierc",
+  "draft_model_training": {
+    "base": "allenai/scibert_scivocab_uncased",
+    "seed": 42,
+    "best_epoch": 6
+  },
+  "types": [
+    "Task",
+    "Method",
+    "Dataset",
+    "Metric"
+  ],
+  "type_map": "SciERC Material -> Dataset; Generic / OtherScientificTerm dropped",
+  "entities": {
+    "labelled_by": "local LLM over pooled candidates (scripts/ner_llm_label.py); the supervisor allowed LLM labels in place of hand labels",
+    "llm_meta": "data/annotations/ner_llm.meta.json",
+    "spot_check": {
+      "sheet": "data/annotations/spot_check_ner.csv",
+      "checked": 50,
+      "kappa": 0.6,
+      "run": "experiments/runs/bt2/20261207-110042_ner_llm_check"
+    },
+    "earlier_hand_labels": "data/annotations/ner_gold.my_hand.jsonl",
+    "counts": {
+      "Dataset": 62,
+      "Method": 583,
+      "Task": 241,
+      "Metric": 106
+    },
+    "total": 992,
+    "limit": "an entity that no source proposed cannot be in the gold (pooling)"
+  }
+}

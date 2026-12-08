@@ -5,6 +5,7 @@ sentence bounds). Heavy libraries are imported inside the builders, so loading t
 module - and its tests - stays cheap.
 """
 
+import bisect
 import hashlib
 import itertools
 import json
@@ -141,10 +142,18 @@ def gliner(model: str, labels: dict[str, str], threshold: float) -> Predict:
         for d in docs:
             spans = []
             for i, j in d["sentences"]:
-                offset = d["starts"][i]
-                sentence = " ".join(d["words"][i:j])
+                words = d["words"][i:j]
+                sentence = " ".join(words)
+                # Map back through words: joining with single spaces moves characters
+                # wherever the text has no space between tokens ("(ASR)" -> "( ASR )"),
+                # so sentence offsets are not text offsets (found on arXiv, 2026-12-04).
+                joined = list(itertools.accumulate((len(w) + 1 for w in words[:-1]), initial=0))
                 for e in ner.predict_entities(sentence, list(labels), threshold=threshold):
-                    spans.append((offset + e["start"], offset + e["end"], labels[e["label"]]))
+                    a = bisect.bisect_right(joined, e["start"]) - 1
+                    b = bisect.bisect_right(joined, e["end"] - 1) - 1
+                    spans.append(
+                        word_span(d["starts"], d["words"], i + a, i + b, labels[e["label"]])
+                    )
             out[d["doc_id"]] = spans
         return out
 
@@ -221,6 +230,38 @@ def scibert(model_dir: Path) -> Predict:
     tokenizer = AutoTokenizer.from_pretrained(model_dir)
     model = AutoModelForTokenClassification.from_pretrained(model_dir).to(device()).eval()
     return lambda docs: tag_docs(model, tokenizer, docs)
+
+
+def abstract_docs(items: list[tuple[str, str]]) -> list[dict]:
+    """(doc_id, raw abstract) pairs -> docs in the shape the taggers take.
+
+    Whitespace is collapsed (no whitespace tokens), so `text` is what offsets refer to.
+    """
+    import spacy
+    from spacy.lang.char_classes import ALPHA, HYPHENS
+    from spacy.util import compile_infix_regex
+
+    nlp = spacy.blank("en")
+    # Keep hyphenated words whole, as SciERC's tokens are: split, "pre-training" gave
+    # the entity "pre" (2026-11-27).
+    hyphen = rf"(?<=[{ALPHA}0-9])(?:{HYPHENS})(?=[{ALPHA}])"
+    infixes = [x for x in nlp.Defaults.infixes if x != hyphen]
+    nlp.tokenizer.infix_finditer = compile_infix_regex(infixes).finditer
+    nlp.add_pipe("sentencizer")
+    docs = []
+    for doc_id, raw in items:
+        text = " ".join((raw or "").split())
+        d = nlp(text)
+        docs.append(
+            {
+                "doc_id": doc_id,
+                "text": text,
+                "words": [t.text for t in d],
+                "starts": [t.idx for t in d],
+                "sentences": [(s.start, s.end) for s in d.sents],
+            }
+        )
+    return docs
 
 
 # --- 5-6. in-process LLM, zero- or few-shot ----------------------------------------------
