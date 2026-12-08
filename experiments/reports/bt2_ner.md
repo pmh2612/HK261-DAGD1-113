@@ -1,4 +1,172 @@
-# BT2 — Entity extraction (SciERC sanity check)
+# BT2 — Entity extraction
+
+Two rounds. **Round 1** (SciERC test, seven systems) picked two systems to carry forward.
+**Round 2** scores those two on our own gold: 80 `tiny` arXiv abstracts.
+
+| Round | Data | Runs | Config / script |
+|---|---|---|---|
+| 1 | SciERC test, 100 abstracts | `20261101-100752`, `20261101-101104` | [`bt2_ner.yaml`](../../configs/bt2_ner.yaml), [`run_ner.py`](../../scripts/run_ner.py) |
+| 2 | Our gold, 80 `tiny` abstracts | `20261208-135844_gold_*` | [`bt2_ner_gold.yaml`](../../configs/bt2_ner_gold.yaml), [`bt2_gold_score.py`](../../scripts/bt2_gold_score.py) |
+
+**Decision: SciBERT (fine-tuned on SciERC) with the guideline cleanup**, exact F1 0.570 on
+our gold against 0.416–0.425 for GLiNER (p < 0.0001), and 3.6× faster on CPU.
+
+# Round 2 — our own gold (80 `tiny` abstracts)
+
+## The gold, and what it can and cannot tell
+
+- **80 abstracts** drawn from `tiny` (seed 42), **992 entity names**: Method 583, Task 241,
+  Metric 106, Dataset 62. File [`ner_gold.jsonl`](../../data/annotations/ner_gold.jsonl),
+  how it was made in [`data/eval/README.md`](../../data/eval/README.md).
+- **Labelled by a local LLM, not by hand** (the supervisor allowed this, as for BT3, BT4
+  and search relevance): candidate names were pooled from SciBERT, GLiNER (threshold 0.3),
+  an earlier annotation file and My's 11 hand-labelled abstracts; Qwen3-4B-Instruct-2507,
+  run in-process, typed each one Method / Dataset / Task / Metric / none under the
+  guideline in `data/eval/README.md`.
+- **Checked by a person, blind:** My labelled 50 candidates (10 per LLM answer) without
+  seeing the LLM's answers. **Cohen's kappa 0.60**, agreement 68%
+  ([run](../runs/bt2/20261207-110042_ner_llm_check/metrics.json)):
+  - when both called a name an entity, the LLM chose the same type **25 of 25** times;
+  - **15 of the 16 disagreements** are the LLM labelling a generic phrase that My
+    labelled none (*datasets*, *questions*, *38K+*, *news articles*); on the LLM's
+    Dataset answers My agreed only 3 of 10;
+  - the LLM was confident when wrong (15 of 16 errors at p ≥ 0.9), so no probability
+    threshold would have removed them.
+
+  So **the gold is somewhat lenient**: it contains generic phrases a person would leave out,
+  most of all among Datasets. This makes every system's precision look better than it is,
+  and the Dataset column is the least reliable.
+- **Pooling:** a name that no source proposed cannot be in the gold. Of the 992 gold names,
+  SciBERT proposed 676 (68%), GLiNER 691 (70%), neither 44 (4%). The two systems compared
+  here fed the pool about equally, so the pool does not favour one of them; but **recall is
+  capped by the pool** and is only comparable between these two systems. A new system
+  (an LLM extractor, say) would be penalised for every correct name outside the pool.
+- **Name-level scoring.** The gold lists each entity once per abstract, so predictions are
+  scored the same way: the set of (name, type) per abstract, case-insensitive, micro P/R/F1.
+  Partial: same type and one name contains the other. Untyped: names only, types ignored.
+  Paired bootstrap over abstracts, 10,000 resamples. Functions `score_names` and
+  `bootstrap_names` in [`eval/ner_gold.py`](../../src/paper_search/eval/ner_gold.py),
+  tested in [`test_ner_gold.py`](../../tests/test_ner_gold.py).
+- **Raw and clean.** Each system is scored on its spans as they come out (*raw*), and after
+  the guideline's cleanup that the gold candidates went through (*clean*: split
+  *Retrieval-Augmented Generation (RAG)* into two names, drop a leading *the / our* and a
+  trailing *task / method / dataset*). The cleanup is a fixed rule, part of the pipeline,
+  not tuned on the gold.
+
+## Results
+
+| System | P | R | **F1** | Partial F1 | Untyped F1 | Task | Method | Dataset | Metric | s / abstract |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **SciBERT, clean** | 0.541 | 0.601 | **0.570** | 0.678 | 0.652 | 0.490 | 0.679 | 0.316 | 0.398 | 0.47 |
+| SciBERT, raw | 0.430 | 0.465 | 0.447 | 0.673 | 0.520 | 0.381 | 0.533 | 0.214 | 0.367 | 0.47 |
+| GLiNER 0.3, clean | 0.362 | 0.515 | 0.425 | 0.491 | 0.586 | 0.385 | 0.510 | 0.224 | 0.429 | 1.74 |
+| GLiNER 0.5, clean | 0.429 | 0.404 | 0.416 | 0.488 | 0.543 | 0.388 | 0.456 | 0.285 | 0.439 | 1.68 |
+| GLiNER 0.3, raw | 0.317 | 0.452 | 0.372 | 0.496 | 0.521 | 0.296 | 0.460 | 0.169 | 0.418 | 1.74 |
+| GLiNER 0.5, raw | 0.376 | 0.355 | 0.365 | 0.495 | 0.483 | 0.282 | 0.420 | 0.212 | 0.431 | 1.68 |
+
+Per-type columns are exact F1. Time on My's laptop CPU (i7-1360P), model already loaded;
+loading took 73 s for SciBERT, 12 s for GLiNER. At `medium` (20,000 abstracts) that is
+about 2.6 hours for SciBERT, 9.5 hours for GLiNER.
+
+Paired bootstrap on exact F1
+([`20261208-135844_gold_comparison.json`](../runs/bt2/20261208-135844_gold_comparison.json)):
+
+| Comparison | ΔF1 | p |
+|---|---:|---:|
+| SciBERT clean vs every GLiNER variant | +0.144 to +0.205 | < 0.0001 |
+| SciBERT clean vs SciBERT raw | +0.123 | < 0.0001 |
+| SciBERT raw vs GLiNER 0.5 clean | +0.031 | 0.13 |
+| GLiNER 0.3 clean vs GLiNER 0.5 clean | +0.009 | 0.28 |
+| GLiNER, clean vs raw (both thresholds) | +0.051 / +0.053 | < 0.0001 |
+
+**Check against a person's labels.** My hand-labelled 11 of the 80 abstracts before the
+team moved to LLM labels ([`ner_gold.my_hand.jsonl`](../../data/annotations/ner_gold.my_hand.jsonl),
+113 names). On those 11, scored the same way: SciBERT clean F1 0.590, raw 0.566;
+GLiNER 0.5 raw 0.390, clean 0.366; GLiNER 0.3 clean 0.338. **Same ranking as on the LLM
+gold.** The LLM gold itself scores F1 0.58 against My's labels on these abstracts. Two
+limits: 11 abstracts is small, and My labelled them by correcting SciBERT's draft, which
+favours SciBERT.
+
+## Findings
+
+- **SciBERT keeps its lead on our corpus**, though by less than on SciERC: +0.15 F1 over
+  the best GLiNER (+0.30 on SciERC). The caveat from round 1, that a model fine-tuned on
+  older SciERC abstracts might transfer badly to 2024 arXiv, did not come true.
+- **The cleanup is worth +0.12 F1 for SciBERT and +0.05 for GLiNER**, almost all of it in
+  boundaries: partial F1 barely moves (0.673 → 0.678) while exact F1 jumps. SciBERT keeps
+  SciERC's habit of including *the ... task* and *X (ABBR)* in one span; our guideline
+  does not. Raw SciBERT is not significantly better than cleaned GLiNER (p = 0.13).
+- **SciBERT finds the entities, GLiNER types Tasks and Datasets more cautiously.**
+  SciBERT has the best untyped F1 (0.652) and wins on Method (0.679 vs ≤ 0.51), the type
+  that is 59% of the gold. GLiNER has higher Task precision (0.54 vs 0.43) but finds far
+  fewer Tasks.
+- **Dataset is weak for both** (F1 0.22–0.32): SciBERT labels 134 Datasets where the gold
+  has 62, mostly data descriptions (*traffic data*, *virtual scRNA-seq data*). This is also
+  the type where the LLM gold is least reliable (My agreed 3 of 10), so this number is
+  soft in both directions.
+- **GLiNER's threshold barely matters:** 0.3 vs 0.5 is not significant either raw or
+  clean; 0.3 trades precision for recall.
+
+## Error analysis
+
+From each run's `errors.json`. *Rejected* = the system proposed a name and the LLM said
+none; *wrong type* = the name is in the gold with another type; *missed* = a gold name the
+system did not output with any type. After cleanup no prediction falls outside the pool,
+so there are no other spurious names.
+
+| System | Wrong type | Rejected | Missed |
+|---|---:|---:|---:|
+| SciBERT clean | 94 | 411 | 316 |
+| GLiNER 0.3 clean | 214 | 685 | 301 |
+| GLiNER 0.5 clean | 134 | 400 | 474 |
+
+Typical cases:
+
+1. **Generic phrases (most rejections), both systems.** SciBERT: *LLMs* (Method),
+   *traffic data* (Dataset), *environmental science* (Task, a research field);
+   GLiNER: *analysis*, *state-of-the-art* (Method), *preference data* (Dataset). These are
+   correct rejections under the guideline.
+2. **Wrong span text from SciBERT.** *pure text based* (Method), *transcribing* (Dataset):
+   fragments rather than names.
+3. **Task vs Method, the same ambiguity as in SciERC.** SciBERT calls *unlearning* a
+   Method, gold a Task; *differentiable online search* Task vs gold Method; GLiNER calls
+   *multi-agent reinforcement learning* a Method and *SRD* (speaker role detection) a
+   Method, gold Task for both.
+4. **Benchmarks typed as something else.** SciBERT: *MMLU* Dataset vs gold Task;
+   *Chinese Financial Language Understanding Evaluation benchmark* as a Metric (gold
+   Dataset). GLiNER: *maximum independent set* as Dataset (gold Task).
+5. **Domain names outside SciERC.** *SWH* (significant wave height, which the abstract
+   calls "a vital metric in marine science") is a Method for SciBERT, a Metric in the
+   gold. The gold has its own errors here too: *RL* (reinforcement learning) is a Metric
+   in the gold, so SciBERT is counted as missing it.
+6. **Missed names that are real:** GLiNER misses *spatio-temporal graph neural network*,
+   *householder reflection adaptation* (Methods), *recommendation* (Task); SciBERT misses
+   *self-attention*, *step-by-step thinking*.
+7. **Missed names that should not be in the gold** (gold leniency): *16K+ test instances*
+   (Dataset), *state-of-the-art LLMs*, *proposed benchmark* (Method). The system was right
+   not to output them.
+
+## Caveats (round 2)
+
+- The gold is LLM-made with kappa 0.60 against a person and lenient on generic phrases
+  (see above). Absolute numbers will move with a stricter gold; the SciBERT–GLiNER gap is
+  large enough (p < 0.0001) and holds on My's 11 hand-labelled abstracts.
+- Recall is capped by the pool and only comparable between SciBERT and GLiNER, which fed
+  the pool equally. The round-1 LLM extractors were not rescored: they were not in the
+  pool, and were dropped in round 1 as too slow.
+- 80 abstracts, one domain sample (`tiny`, cs.IR / cs.CL / cs.LG primary). Not checked yet on
+  `small`.
+- SciBERT is the model that drafted the gold candidates; that is why its rerun was checked
+  to give exactly the stored drafts (80 / 80 abstracts).
+
+## Next
+
+- Use **SciBERT + cleanup** as the extractor for the KG at `small` and `medium` (BT5 already
+  uses SciBERT).
+- The rejections show the biggest remaining problem is generic phrases (*LLMs*, *traffic
+  data*). A filter for them would raise precision; measure any such filter on this gold.
+
+# Round 1 — SciERC sanity check
 
 Runs `20261101-100752` (five systems) and `20261101-101104` (the two LLM arms, re-scored
 from cache after a parser fix — see *Errors in our own pipeline*). Config
@@ -6,9 +174,6 @@ from cache after a parser fix — see *Errors in our own pipeline*). Config
 [`run_ner.py`](../../scripts/run_ner.py), [`train_scibert_ner.py`](../../scripts/train_scibert_ner.py),
 [`ner_errors.py`](../../scripts/ner_errors.py). One run directory per system in
 [`experiments/runs/bt2/`](../runs/bt2/) with config, metrics and every prediction.
-
-**On our own annotated abstracts: not run yet** — the 50–100 gold abstracts the plan asks
-for do not exist. Everything below is on SciERC.
 
 ## Setup
 

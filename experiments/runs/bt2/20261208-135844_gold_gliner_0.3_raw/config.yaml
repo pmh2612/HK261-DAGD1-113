@@ -1,0 +1,11 @@
+clean: false
+dataset: data/annotations/ner_gold.jsonl
+kind: gliner
+labels:
+  dataset: Material
+  evaluation metric: Metric
+  method: Method
+  task: Task
+model: urchade/gliner_medium-v2.1
+name: gliner_0.3
+threshold: 0.3

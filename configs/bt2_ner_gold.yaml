@@ -1,0 +1,22 @@
+# BT2 round 2 - the two extractors carried forward from SciERC (bt2_ner.md), scored on
+# our own gold: 80 tiny abstracts labelled by the local LLM over pooled candidates
+# (data/annotations/ner_gold.jsonl, kappa 0.60 against My's blind check).
+# Each system is scored as it comes out ("raw") and after the guideline's cleanup
+# (clean_candidate: acronym split, leading determiner and trailing type word removed).
+task: bt2
+gold: data/annotations/ner_gold.jsonl
+bootstrap: {rounds: 10000, seed: 42}
+systems:
+  - name: scibert            # fine-tuned on SciERC train, the winner on SciERC test
+    kind: scibert
+    model_dir: data/processed/models/scibert_scierc
+  - name: gliner_0.5         # zero-shot, the threshold used on SciERC
+    kind: gliner
+    model: urchade/gliner_medium-v2.1
+    labels: {task: Task, method: Method, evaluation metric: Metric, dataset: Material}
+    threshold: 0.5
+  - name: gliner_0.3         # the threshold that proposed candidates for the gold pool
+    kind: gliner
+    model: urchade/gliner_medium-v2.1
+    labels: {task: Task, method: Method, evaluation metric: Metric, dataset: Material}
+    threshold: 0.3

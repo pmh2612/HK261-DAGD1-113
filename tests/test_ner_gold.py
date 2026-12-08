@@ -104,3 +104,41 @@ def test_gliner_spans_point_into_the_text_not_the_space_joined_sentence(monkeypa
     docs = abstract_docs([("p", text)])
     (a, b, t), *_ = gliner("fake", {"task": "Task"}, 0.5)(docs)["p"]
     assert (text[a:b], t) == ("speaker diarization", "Task")
+
+
+def test_span_names_maps_types_and_cleans_on_request():
+    from paper_search.eval.ner_gold import span_names
+
+    text = "We use Retrieval-Augmented Generation (RAG) on the summarization task ."
+    spans = [(7, 43, "Method"), (47, 69, "Task"), (0, 2, "Generic")]
+    assert span_names(text, spans) == {
+        ("retrieval-augmented generation (rag)", "Method"),
+        ("the summarization task", "Task"),
+    }
+    assert span_names(text, spans, clean=True) == {
+        ("retrieval-augmented generation", "Method"),
+        ("rag", "Method"),
+        ("summarization", "Task"),
+    }
+
+
+def test_score_names_exact_partial_untyped():
+    from paper_search.eval.ner_gold import score_names
+
+    gold = {"d": {("bert", "Method"), ("squad", "Dataset"), ("f1", "Metric")}}
+    pred = {"d": {("bert", "Method"), ("squad", "Method"), ("bert-base", "Method")}}
+    m = score_names(gold, pred)
+    assert m["all"]["exact"] == {"p": 0.3333, "r": 0.3333, "f1": 0.3333}
+    # "bert-base" contains "bert": a partial hit from the prediction side
+    assert m["all"]["partial"]["p"] == 0.6667 and m["all"]["partial"]["r"] == 0.3333
+    # types ignored: squad is found too
+    assert m["untyped"]["exact"]["r"] == 0.6667
+    assert m["Dataset"]["exact"]["r"] == 0.0 and m["Metric"]["gold"] == 1
+
+
+def test_bootstrap_names_same_system_is_no_difference():
+    from paper_search.eval.ner_gold import bootstrap_names
+
+    gold = {str(i): {("bert", "Method")} for i in range(5)}
+    pred = {str(i): {("bert", "Method")} for i in range(3)}
+    assert bootstrap_names(gold, pred, pred, rounds=100) == (0.0, 1.0)
