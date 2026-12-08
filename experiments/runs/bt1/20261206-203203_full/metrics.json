@@ -1,0 +1,20 @@
+{
+  "frame": 21808,
+  "order_sha": "4a8bb592a815",
+  "written": 21774,
+  "text_from": {
+    "both": 2110,
+    "semantic_scholar": 19664
+  },
+  "dropped": {
+    "not_in_s2": 24,
+    "too_short_or_markup": 10
+  },
+  "s2_seconds": 614,
+  "coverage": {
+    "venue": 0.673,
+    "doi": 0.942,
+    "authors": 1.0,
+    "fields_of_study": 1.0
+  }
+}

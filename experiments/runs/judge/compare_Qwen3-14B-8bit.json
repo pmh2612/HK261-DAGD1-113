@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "quantize": "8bit",
+  "load_seconds": 108,
+  "relevance": {
+    "kappa": 0.577,
+    "llm_yes_confirmed": 0.586,
+    "human_yes_found": 0.81,
+    "weighted_kappa_012": 0.267,
+    "seconds_per_pair": 0.48
+  },
+  "same_entity": {
+    "kappa": 0.75,
+    "llm_yes_confirmed": 0.895,
+    "human_yes_found": 0.81
+  },
+  "method_role": {
+    "kappa": 0.865,
+    "llm_yes_confirmed": 0.939,
+    "human_yes_found": 0.939
+  }
+}

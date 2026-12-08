@@ -43,3 +43,11 @@ def test_rerank_reorders_only_the_top(monkeypatch):
     out = rerank(scores, ["q"], docs, "fake", depth=3)
     # top 3 (docs 0, 1, 2) re-ordered by title length -> 1, 2, 0; doc 3 stays last
     assert list(np.argsort(-out[0])) == [1, 2, 0, 3]
+
+
+def test_lucene_query_escapes_operators():
+    from paper_search.retrieval.neo4j_search import lucene_query
+
+    assert lucene_query("graph AND") == "title:(graph and)^2 OR abstract:(graph and)"
+    assert lucene_query("C++ (NOT)") == r"title:(C\+\+ \(not\))^2 OR abstract:(C\+\+ \(not\))"
+    assert "ANDROID" in lucene_query("ANDROID apps")

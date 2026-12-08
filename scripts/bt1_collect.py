@@ -68,6 +68,27 @@ def title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]", "", title.lower())
 
 
+def frame_order(cfg: dict) -> tuple[dict[str, str], list[str], list[str], str]:
+    """The sampling frame and its one shuffled order; every level is a prefix of it.
+
+    Returns {listed ID: primary category}, the frame (sorted), the order (shuffled once
+    with the config's seed) and a short hash of the order that names caches.
+    """
+    listed = {
+        i: primary
+        for c in cfg["categories"]
+        for m in cfg["months"]
+        for i, primary in arxiv_oai.list_month(
+            c, m, settings.raw_dir / "arxiv" / "listing_primary"
+        ).items()
+    }
+    keep_cross = cfg.get("cross_lists", True)
+    frame = sorted(i for i, p in listed.items() if keep_cross or p in cfg["categories"])
+    order = frame.copy()
+    random.Random(cfg["seed"]).shuffle(order)
+    return listed, frame, order, hashlib.sha256("\n".join(order).encode()).hexdigest()[:12]
+
+
 def main() -> None:
     """Frame, sample, fetch, merge, measure."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -85,22 +106,12 @@ def main() -> None:
         print(line, flush=True)
         log.append(line)
 
-    listed = {
-        i: primary
-        for c in cfg["categories"]
-        for m in cfg["months"]
-        for i, primary in arxiv_oai.list_month(c, m, raw / "listing_primary").items()
-    }
-    keep_cross = cfg.get("cross_lists", True)
-    frame = sorted(i for i, p in listed.items() if keep_cross or p in cfg["categories"])
+    listed, frame, order, frame_sha = frame_order(cfg)
     assert len(frame) >= max(cfg["levels"].values()), f"frame has only {len(frame)} papers"
-    order = frame.copy()
-    random.Random(cfg["seed"]).shuffle(order)
     ids = order[:n]
-    frame_sha = hashlib.sha256("\n".join(order).encode()).hexdigest()[:12]
     say(
-        f"listed {len(listed)} papers, frame {len(frame)} (cross-lists: {keep_cross}, "
-        f"order sha {frame_sha}); level {level}: {n}"
+        f"listed {len(listed)} papers, frame {len(frame)} "
+        f"(cross-lists: {cfg.get('cross_lists', True)}, order sha {frame_sha}); level {level}: {n}"
     )
 
     # (b) arXiv only

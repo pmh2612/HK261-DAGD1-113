@@ -55,7 +55,13 @@ def test_is_english():
 def test_normalize_entity_collapses_surface_variants():
     assert normalize_entity("BERT-base") == normalize_entity("bert") == "bert"
     assert normalize_entity("Self-RAG") == normalize_entity("self rag")
-    assert normalize_entity("Natural Questions.") == "natural questions"
+    assert normalize_entity("Natural Questions.") == "naturalquestion"
+    same = ["neural networks", "neural network", "neural net- works", "Neural-Network}"]
+    assert {normalize_entity(n) for n in same} == {"neuralnetwork"}
+    assert normalize_entity("CIFAR-$10$") == normalize_entity("CIFAR10,") == "cifar10"
+    assert normalize_entity("ImageNet-S") != normalize_entity("ImageNet")
+    assert normalize_entity("∆-robustness") != normalize_entity("robustness")
+    assert normalize_entity("cross-entropy loss") == "crossentropyloss"
 
 
 def test_parquet_round_trip_keeps_nulls_and_ints(tmp_path):
@@ -68,12 +74,10 @@ def test_parquet_round_trip_keeps_nulls_and_ints(tmp_path):
 
 def test_normalize_entity_drops_acronyms_heads_and_generic_phrases():
     assert normalize_entity("Retrieval‐Augmented Generation (RAG) methods") == (
-        "retrieval augmented generation"
+        "retrievalaugmentedgeneration"
     )
-    assert (
-        normalize_entity("retrieval augmented generation (rag") == "retrieval augmented generation"
-    )
-    assert normalize_entity("question answering tasks") == "question answering"
+    assert normalize_entity("retrieval augmented generation (rag") == "retrievalaugmentedgeneration"
+    assert normalize_entity("question answering tasks") == "questionanswering"
     for generic in ("existing methods", "four datasets", "training data", "LLMs"):
         assert normalize_entity(generic) == ""
 
@@ -84,6 +88,12 @@ def test_acronym_aliases_match_initials():
             "We study Retrieval-Augmented Generation (RAG) with Chain-of-Thought (CoT).",
             "Unlike standard retrieval augmented generation (RAG), we ...",
             "This is a paper (Smith) about stuff.",
+            "We fine-tune with low-rank adaptation (LoRA) and graph neural networks (GNNs).",
         ]
     )
-    assert aliases == {"rag": "retrieval augmented generation", "cot": "chain of thought"}
+    assert aliases == {
+        "rag": "retrievalaugmentedgeneration",
+        "cot": "chainofthought",
+        "lora": "lowrankadaptation",
+        "gnn": "graphneuralnetwork",
+    }

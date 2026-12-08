@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "quantize": null,
+  "load_seconds": 11,
+  "relevance": {
+    "kappa": 0.48,
+    "llm_yes_confirmed": 0.475,
+    "human_yes_found": 0.905,
+    "weighted_kappa_012": 0.408,
+    "seconds_per_pair": 0.44
+  },
+  "same_entity": {
+    "kappa": 0.68,
+    "llm_yes_confirmed": 0.76,
+    "human_yes_found": 0.905
+  },
+  "method_role": {
+    "kappa": 0.833,
+    "llm_yes_confirmed": 0.967,
+    "human_yes_found": 0.879
+  }
+}

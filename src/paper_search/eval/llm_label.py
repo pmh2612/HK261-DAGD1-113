@@ -11,17 +11,37 @@ from collections.abc import Callable
 Choose = Callable[[list[str], list[str]], list[list[float]]]
 
 
-def chooser(model_id: str) -> Choose:
-    """Load the model once; return choose(user prompts, choices) -> probabilities each."""
+def chooser(model_id: str, quantize: str | None = None) -> Choose:
+    """Load the model once; return choose(user prompts, choices) -> probabilities each.
+
+    `quantize` = "8bit" or "4bit" loads it with bitsandbytes (CUDA only), for a model too
+    large for the GPU in 16 bits (Qwen3-14B on 24 GB).
+    """
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     from paper_search.extraction.ner import device
 
     tokenizer = AutoTokenizer.from_pretrained(model_id)
-    # Load on CPU, then move: device_map="mps" segfaults while loading (see ner.llm).
-    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16)
-    model = model.to(device()).eval()
+    where = device()
+    # bf16 where the hardware has it (Apple silicon, Ampere+); older CUDA cards (Turing,
+    # e.g. Quadro RTX 6000) only emulate it, so they get fp16.
+    cuda_without_bf16 = where == "cuda" and not torch.cuda.is_bf16_supported()
+    dtype = torch.float16 if cuda_without_bf16 else torch.bfloat16
+    if quantize:
+        from transformers import BitsAndBytesConfig
+
+        bits = {"8bit": {"load_in_8bit": True}, "4bit": {"load_in_4bit": True}}[quantize]
+        model = AutoModelForCausalLM.from_pretrained(
+            model_id,
+            dtype=dtype,
+            device_map={"": 0},
+            quantization_config=BitsAndBytesConfig(**bits, bnb_4bit_compute_dtype=dtype),
+        ).eval()
+    else:
+        # Load on CPU, then move: device_map="mps" segfaults while loading (see ner.llm).
+        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype)
+        model = model.to(where).eval()
 
     def token(choice: str) -> int:
         ids = tokenizer.encode(choice, add_special_tokens=False)

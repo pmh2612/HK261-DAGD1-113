@@ -1,0 +1,11 @@
+{
+  "queries": 50,
+  "skipped": 0,
+  "ndcg@10": 0.7069,
+  "recall@10": 0.5035,
+  "recall@100": 0.9203,
+  "mrr@10": 0.9122,
+  "index_seconds": 18.54,
+  "ms_per_query": 0.66,
+  "p_vs_best": 0.0206
+}

@@ -45,29 +45,39 @@ _DEFINITION = re.compile(rf"((?:[\w'{_DASH}]+\s+){{1,8}})\(([A-Z][A-Za-z]{{1,9}}
 def normalize_entity(name: str) -> str:
     """Canonical key, so surface variants of one entity collapse to one node.
 
-    Returns "" for a generic phrase; callers drop empty keys.
+    Spacing is dropped from the key, so "fine-tuning", "fine tuning", "finetuning" and a
+    PDF line break ("fine- tuning") meet; so do a plural and its singular. Returns "" for
+    a generic phrase; callers drop empty keys.
     """
     key = re.sub(r"\([^)]*\)?", " ", name)  # "(RAG)", or "(rag" when the span is cut
-    key = re.sub(rf"[_/{_DASH}]", " ", key).lower()
-    key = " ".join(key.split()).strip(" .,;:()[]\"'")
+    key = re.sub(rf"[_/~{_DASH}]", " ", key).lower()
+    key = re.sub(r"[^\w\s.+#\u2200-\u22ff]", " ", key)  # LaTeX/bracket debris: $ { } \\ ) "
+    key = " ".join(key.split()).strip(" .")
     key = _VARIANT.sub("", _HEAD.sub("", key)).strip()
-    return "" if all(w in GENERIC for w in key.split()) else key
+    words = key.split()
+    if not words or all(w in GENERIC for w in words):
+        return ""
+    if len(words[-1]) > 3 and words[-1][-1] == "s" and words[-1][-2] not in "siu":
+        words[-1] = words[-1][:-1]  # networks -> network; not loss, analysis, corpus
+    return "".join(words)
 
 
 def acronym_aliases(texts: Iterable[str]) -> dict[str, str]:
     """Acronym key -> long-form key, read off definitions like "In-Context Learning (ICL)".
 
     The long form is the shortest run of words before the parenthesis whose initials
-    spell the acronym. An acronym defined two ways keeps its most frequent long form.
+    spell the acronym: all of it ("CoT"), or its capitals ("LoRA" -> L R A, "GNNs" ->
+    G N N). An acronym defined two ways keeps its most frequent long form.
     """
     # ponytail: initials only - "GraphRAG" or "Self-RAG" style names are never merged.
     # Embedding-based clustering if paraphrase fragmentation still shows in the graph.
     seen: dict[str, Counter] = defaultdict(Counter)
     for text in texts:
         for before, abbr in _DEFINITION.findall(text):
+            spell = {abbr.lower(), "".join(c for c in abbr if c.isupper()).lower()}
             words = re.findall(rf"[^\s{_DASH}]+", before)
             for n in range(1, len(words) + 1):
-                if "".join(w[0] for w in words[-n:]).lower() == abbr.lower():
+                if "".join(w[0] for w in words[-n:]).lower() in spell:
                     short, long = normalize_entity(abbr), normalize_entity(" ".join(words[-n:]))
                     if short and long and short != long:
                         seen[short][long] += 1

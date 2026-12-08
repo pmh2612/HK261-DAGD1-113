@@ -34,14 +34,21 @@ def _request(method: str, url: str, **kwargs) -> dict | list:
         if settings.semantic_scholar_api_key
         else {}
     )
+    resp = None
     for attempt in range(12):
         time.sleep(max(0.0, _last_request + MIN_INTERVAL - time.monotonic()))
         _last_request = time.monotonic()
-        resp = requests.request(method, url, headers=headers, timeout=120, **kwargs)
+        try:
+            resp = requests.request(method, url, headers=headers, timeout=120, **kwargs)
+        except (requests.ConnectionError, requests.Timeout):  # Wi-Fi drop, DNS (2026-12-07)
+            time.sleep(min(2**attempt, 60))
+            continue
         if resp.status_code != 429 and resp.status_code < 500:
             resp.raise_for_status()
             return resp.json()
         time.sleep(min(2**attempt, 60))
+    if resp is None:
+        raise requests.ConnectionError(f"no connection to {url} after 12 tries")
     resp.raise_for_status()
     return {}  # unreachable: raise_for_status raised on the last 429/5xx
 
@@ -60,12 +67,16 @@ def search_raw(query: str, limit: int = 1000) -> list[dict]:
 
 
 def fetch_raw(
-    paper_ids: Sequence[str], fields: str = FIELDS, batch_size: int = BATCH_SIZE
+    paper_ids: Sequence[str],
+    fields: str = FIELDS,
+    batch_size: int = BATCH_SIZE,
+    skip_failed: bool = True,
 ) -> list[dict]:
     """Batch lookup by ID; IDs Semantic Scholar does not know are left out.
 
     A batch that still fails after backoff is logged and skipped rather than ending the
-    run: partial references still make a graph (architecture §8).
+    run: partial references still make a graph (architecture §8). skip_failed=False
+    raises instead, for callers that retry the batch themselves.
     """
     out: list[dict] = []
     for start in range(0, len(paper_ids), batch_size):
@@ -75,6 +86,8 @@ def fetch_raw(
                 "POST", f"{API}/paper/batch", params={"fields": fields}, json={"ids": batch}
             )
         except requests.HTTPError as exc:
+            if not skip_failed:
+                raise
             print(f"  batch {start}-{start + len(batch)} skipped: {exc}", flush=True)
             continue
         out += [p for p in payload if p]

@@ -15,11 +15,13 @@ Run: .venv/bin/python scripts/bt5_build_kg.py --level small
 
 import argparse
 import json
+import re
 import statistics
 import time
 from collections import Counter
 from datetime import datetime
 
+import requests
 from neo4j import GraphDatabase
 
 from paper_search.collection import semantic_scholar as s2
@@ -30,6 +32,7 @@ from paper_search.graph.loader import (
     load_citations,
     load_entities,
     load_papers,
+    store_counts,
 )
 from paper_search.models import Paper, PaperEntities
 
@@ -45,14 +48,14 @@ EXTRACTOR = "scibert-scierc"
 
 QUERIES = {
     "most-used datasets": """
-        MATCH (d:Dataset)<-[:EVALUATES_ON]-(p:Paper)
-        RETURN d.name AS dataset, count(p) AS papers ORDER BY papers DESC LIMIT 5""",
+        MATCH (d:Dataset) WHERE d.papers IS NOT NULL
+        RETURN d.name AS dataset, d.papers AS papers ORDER BY d.papers DESC LIMIT 5""",
     "most-used methods": """
-        MATCH (m:Method)<-[:USES]-(p:Paper)
-        RETURN m.name AS method, count(p) AS papers ORDER BY papers DESC LIMIT 5""",
+        MATCH (m:Method) WHERE m.papers IS NOT NULL
+        RETURN m.name AS method, m.papers AS papers ORDER BY m.papers DESC LIMIT 5""",
     "most-studied tasks": """
-        MATCH (t:Task)<-[:ADDRESSES]-(p:Paper)
-        RETURN t.name AS task, count(p) AS papers ORDER BY papers DESC LIMIT 5""",
+        MATCH (t:Task) WHERE t.papers IS NOT NULL
+        RETURN t.name AS task, t.papers AS papers ORDER BY t.papers DESC LIMIT 5""",
     "datasets used for task X": """
         MATCH (:Task {key: $task})<-[:ADDRESSES]-(p:Paper)-[:EVALUATES_ON]->(d:Dataset)
         RETURN d.name AS dataset, count(p) AS papers ORDER BY papers DESC LIMIT 5""",
@@ -70,17 +73,17 @@ QUERIES = {
         MATCH (:Task {key: $task})<-[:ADDRESSES]-(p:Paper)<-[:AUTHORED]-(a:Author)
         RETURN a.name AS author, count(p) AS papers ORDER BY papers DESC LIMIT 5""",
     "papers the corpus cites most": """
-        MATCH (p:Paper)<-[:CITES]-(c:Paper) WHERE NOT c:External
-        RETURN p.title AS title, p:External AS external, count(c) AS citers
-        ORDER BY citers DESC LIMIT 5""",
+        MATCH (p:Paper) WHERE p.cited_by IS NOT NULL
+        RETURN p.title AS title, p:External AS external, p.cited_by AS citers
+        ORDER BY p.cited_by DESC LIMIT 5""",
     "related papers via shared entities": """
         MATCH (p:Paper {paper_id: $paper_id})-[:USES|EVALUATES_ON|ADDRESSES]->(e)
               <-[:USES|EVALUATES_ON|ADDRESSES]-(o:Paper)
         WHERE o <> p
         RETURN o.title AS title, count(e) AS shared ORDER BY shared DESC LIMIT 5""",
     "fields of study": """
-        MATCH (f:FieldOfStudy)<-[:HAS_FIELD]-(p:Paper) WHERE NOT p:External
-        RETURN f.name AS field, count(p) AS papers ORDER BY papers DESC LIMIT 5""",
+        MATCH (f:FieldOfStudy) WHERE f.papers IS NOT NULL
+        RETURN f.name AS field, f.papers AS papers ORDER BY f.papers DESC LIMIT 5""",
 }
 
 
@@ -99,21 +102,109 @@ def extract(papers: list[Paper], cache) -> dict[str, list[list[str]]]:
     return out
 
 
-def citations(papers: list[Paper], level: str) -> tuple[dict[str, list[str]], list[Paper]]:
-    """paper_id -> cited paper_ids, and the :External papers, both cached."""
+def citations(
+    papers: list[Paper], level: str, partial: bool = False
+) -> tuple[dict[str, list[str]], list[Paper]]:
+    """paper_id -> cited paper_ids, and the :External papers, both cached.
+
+    partial: use only the references and :External papers fetched so far, so the graph can
+    be loaded before a long fetch ends; nothing is fetched or cached in that mode.
+    """
     by_s2 = {p.s2_id: p.paper_id for p in papers if p.s2_id}
     raw = settings.raw_dir / "kg"
     raw.mkdir(parents=True, exist_ok=True)
     ref_cache, ext_cache = raw / f"references_{level}.json", raw / f"external_{level}.json"
+    ext_saved = raw / f"external_{level}.partial.jsonl"
+    if partial and not ext_cache.exists():
+        refs: dict[str, list[str]] = {}
+        if ref_cache.exists():
+            refs = json.loads(ref_cache.read_text())
+        else:
+            part = raw / f"references_{level}.partial.jsonl"
+            for line in part.open() if part.exists() else ():
+                refs.update(json.loads(line))
+        got = (
+            [p for line in ext_saved.open() for p in json.loads(line)["papers"]]
+            if ext_saved.exists()
+            else []
+        )
+        return link(papers, s2.normalize(got, papers[0].data_version, is_external=True), refs)
     if not ref_cache.exists():
-        ref_cache.write_text(json.dumps(s2.fetch_references(list(by_s2))))
+        # Saved every 5,000 papers: unauthenticated, 238k papers took ~24 h (2026-12-07),
+        # and a rerun resumes from the partial file instead of starting over.
+        saved = raw / f"references_{level}.partial.jsonl"
+        done: dict[str, list[str]] = {}
+        if saved.exists():
+            for line in saved.open():
+                done.update(json.loads(line))
+        todo = [s for s in by_s2 if s not in done]
+        for k in range(0, len(todo), 5000):
+            chunk = s2.fetch_references(todo[k : k + 5000])
+            with saved.open("a") as f:
+                f.write(json.dumps(chunk) + "\n")
+            done.update(chunk)
+            print(f"references: {len(done)}/{len(by_s2)}", flush=True)
+        ref_cache.write_text(json.dumps(done))
     refs = json.loads(ref_cache.read_text())
     if not ext_cache.exists():
-        ext_cache.write_text(json.dumps(s2.fetch_raw(s2.select_external(refs, min_citers=3))))
+        # One line per 500-paper batch, and a batch the quota rejects is retried, never
+        # skipped: unauthenticated, nearly every batch got 429 for hours (2026-12-07).
+        ids = s2.select_external(refs, min_citers=3)
+        lines = [json.loads(line) for line in ext_saved.open()] if ext_saved.exists() else []
+        done = {r["start"] for r in lines}
+        for k in range(0, len(ids), s2.BATCH_SIZE):
+            if k in done:
+                continue
+            while True:
+                try:
+                    got = s2.fetch_raw(ids[k : k + s2.BATCH_SIZE], skip_failed=False)
+                    break
+                except requests.HTTPError as exc:
+                    code = exc.response.status_code if exc.response is not None else 0
+                    if code != 429 and code < 500:
+                        raise  # a 400/404 will not clear by waiting
+                    print(f"external batch {k}: {exc}; retry in 5 min", flush=True)
+                    time.sleep(300)
+            with ext_saved.open("a") as f:
+                f.write(json.dumps({"start": k, "papers": got}) + "\n")
+            lines.append({"start": k, "papers": got})
+            print(
+                f"external: {min(k + s2.BATCH_SIZE, len(ids))}/{len(ids)} ids, batch {len(lines)}",
+                flush=True,
+            )
+        ext_cache.write_text(json.dumps([p for r in lines for p in r["papers"]]))
     version = papers[0].data_version
-    external = s2.normalize(json.loads(ext_cache.read_text()), version, is_external=True)
-    cites = {by_s2[s]: [by_s2.get(t, t) for t in targets] for s, targets in refs.items()}
-    return cites, external
+    return link(papers, s2.normalize(json.loads(ext_cache.read_text()), version, True), refs)
+
+
+def title_key(title: str | None) -> str:
+    """Lowercase letters and digits only, to match one paper's title across sources."""
+    return re.sub(r"\W+", "", (title or "").lower())
+
+
+def link(
+    papers: list[Paper], external: list[Paper], refs: dict[str, list[str]]
+) -> tuple[dict[str, list[str]], list[Paper]]:
+    """Reference S2 ids -> paper_ids, dropping :External papers that are corpus papers.
+
+    S2 can give one paper two ids (preprint and proceedings): 794 :External papers had the
+    title of a corpus paper on full (2026-12-08). Their citations go to the corpus paper.
+    """
+    by_s2 = {p.s2_id: p.paper_id for p in papers if p.s2_id}
+    corpus = {t: p.paper_id for p in papers if len(t := title_key(p.title)) > 15}
+    known, kept = dict(by_s2), []
+    for p in external:
+        twin = corpus.get(title_key(p.title))
+        known[p.s2_id] = twin or p.s2_id
+        if not twin:
+            kept.append(p)
+    # refs can hold S2 ids no corpus paper carries (seen on full, 2026-12-07): skip them.
+    cites = {
+        by_s2[s]: sorted({known[t] for t in ts if t in known} - {by_s2[s]})
+        for s, ts in refs.items()
+        if s in by_s2
+    }
+    return cites, kept
 
 
 def timed(driver, cypher: str, params: dict, runs: int = 3) -> tuple[list, float]:
@@ -130,7 +221,13 @@ def main() -> None:
     """Extract, load, count, query; write experiments/runs/bt5/<stamp>_<level>/."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--level", default="small")
-    level = parser.parse_args().level
+    parser.add_argument(
+        "--partial-citations",
+        action="store_true",
+        help="load with the references fetched so far and no external papers",
+    )
+    args = parser.parse_args()
+    level = args.level
 
     rows = [json.loads(line) for line in (settings.processed_dir / f"papers_{level}.jsonl").open()]
     papers = [Paper(**r) for r in rows]
@@ -161,17 +258,23 @@ def main() -> None:
             "after_aliases": len({aliases.get(k, k) for k in keys}),
         }
 
-    cites, external = citations(papers, level)
+    cites, external = citations(papers, level, args.partial_citations)
     auth = (settings.neo4j_user, settings.neo4j_password)
     with GraphDatabase.driver(settings.neo4j_uri, auth=auth) as driver:
         with driver.session() as session:  # one corpus per graph
-            session.run("MATCH (n) CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 10000 ROWS")
+            # Relationships first: DETACH DELETE of a node with ~1M edges (a generic Method)
+            # ran out of transaction memory on the full graph (2026-12-07).
+            session.run("MATCH ()-[r]->() CALL (r) { DELETE r } IN TRANSACTIONS OF 50000 ROWS")
+            session.run("MATCH (n) CALL (n) { DELETE n } IN TRANSACTIONS OF 50000 ROWS")
         start = time.perf_counter()
         ensure_constraints(driver)
         load_papers(driver, papers + external)
         load_citations(driver, cites)
         load_entities(driver, entities, aliases, tuple(KINDS.values()))
         load_s = time.perf_counter() - start
+        start = time.perf_counter()
+        store_counts(driver)
+        counts_s = time.perf_counter() - start
 
         nodes = {
             r["label"]: r["n"]
@@ -224,6 +327,7 @@ def main() -> None:
         "extractor": EXTRACTOR,
         "extract_seconds": round(extract_s, 1),
         "load_seconds": round(load_s, 1),
+        "store_counts_seconds": round(counts_s, 1),
         "nodes": nodes,
         "relationships": rels,
         "bt4_rule_normalization": bt4,

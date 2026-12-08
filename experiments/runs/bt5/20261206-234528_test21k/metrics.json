@@ -1,0 +1,358 @@
+{
+  "level": "test21k",
+  "papers": 21774,
+  "external_papers": 54672,
+  "extractor": "scibert-scierc",
+  "extract_seconds": 0.2,
+  "load_seconds": 40.4,
+  "nodes": {
+    "Author": 164653,
+    "Dataset": 19575,
+    "External": 54672,
+    "FieldOfStudy": 24,
+    "Method": 71443,
+    "Metric": 8767,
+    "Paper": 76446,
+    "Task": 42181,
+    "Venue": 4637
+  },
+  "relationships": {
+    "ADDRESSES": 79517,
+    "AUTHORED": 380849,
+    "CITES": 635212,
+    "EVALUATES_ON": 34089,
+    "HAS_FIELD": 132528,
+    "PUBLISHED_IN": 60726,
+    "REPORTS": 24974,
+    "USES": 128215
+  },
+  "bt4_rule_normalization": {
+    "Method": {
+      "surface_forms": 84562,
+      "after_normalize": 72899,
+      "after_aliases": 71443
+    },
+    "Dataset": {
+      "surface_forms": 21813,
+      "after_normalize": 19663,
+      "after_aliases": 19575
+    },
+    "Task": {
+      "surface_forms": 47558,
+      "after_normalize": 42562,
+      "after_aliases": 42181
+    },
+    "Metric": {
+      "surface_forms": 9487,
+      "after_normalize": 8828,
+      "after_aliases": 8767
+    }
+  },
+  "acronym_aliases": 3890,
+  "queries": {
+    "most-used datasets": {
+      "params": {},
+      "ms": 13.3,
+      "rows": [
+        [
+          "English",
+          "356"
+        ],
+        [
+          "low-resource languages",
+          "169"
+        ],
+        [
+          "social media",
+          "166"
+        ],
+        [
+          "time series data",
+          "140"
+        ],
+        [
+          "labeled data",
+          "128"
+        ]
+      ]
+    },
+    "most-used methods": {
+      "params": {},
+      "ms": 71.8,
+      "rows": [
+        [
+          "machine learning",
+          "692"
+        ],
+        [
+          "neural networks",
+          "689"
+        ],
+        [
+          "GPT-4",
+          "661"
+        ],
+        [
+          "reinforcement learning",
+          "578"
+        ],
+        [
+          "deep learning",
+          "550"
+        ]
+      ]
+    },
+    "most-studied tasks": {
+      "params": {},
+      "ms": 38.9,
+      "rows": [
+        [
+          "natural language processing",
+          "1037"
+        ],
+        [
+          "inference",
+          "719"
+        ],
+        [
+          "learning",
+          "596"
+        ],
+        [
+          "machine learning",
+          "537"
+        ],
+        [
+          "classification task",
+          "442"
+        ]
+      ]
+    },
+    "datasets used for task X": {
+      "params": {
+        "task": "natural language processing"
+      },
+      "ms": 3.7,
+      "rows": [
+        [
+          "English",
+          "44"
+        ],
+        [
+          "low-resource languages",
+          "30"
+        ],
+        [
+          "social media",
+          "10"
+        ],
+        [
+          "languages",
+          "10"
+        ],
+        [
+          "high-resource languages",
+          "9"
+        ]
+      ]
+    },
+    "methods used with dataset Y": {
+      "params": {
+        "dataset": "english"
+      },
+      "ms": 2.8,
+      "rows": [
+        [
+          "GPT-4",
+          "21"
+        ],
+        [
+          "ChatGPT",
+          "14"
+        ],
+        [
+          "multilingual LLMs",
+          "14"
+        ],
+        [
+          "fine-tuning methods",
+          "12"
+        ],
+        [
+          "Pre-trained Language Models (PLMs)",
+          "11"
+        ]
+      ]
+    },
+    "papers on task X evaluated on dataset Y": {
+      "params": {
+        "task": "natural language processing",
+        "dataset": "english"
+      },
+      "ms": 3.5,
+      "rows": [
+        [
+          "Breaking Boundaries: Investigating the Effects of Model Editing on Cross-linguistic Performance",
+          "2024"
+        ],
+        [
+          "Annotation Errors and NER: A Study with OntoNotes 5.0",
+          "2024"
+        ],
+        [
+          "Amharic LLaMA and LLaVA: Multimodal LLMs for Low Resource Languages",
+          "2024"
+        ],
+        [
+          "MTEB-French: Resources for French Sentence Embedding Evaluation and Analysis",
+          "2024"
+        ],
+        [
+          "SemRel2024: A Collection of Semantic Textual Relatedness Datasets for 14 Languages",
+          "2024"
+        ]
+      ]
+    },
+    "metrics reported for task X": {
+      "params": {
+        "task": "natural language processing"
+      },
+      "ms": 3.5,
+      "rows": [
+        [
+          "accuracy",
+          "101"
+        ],
+        [
+          "robustness",
+          "28"
+        ],
+        [
+          "F1 score",
+          "25"
+        ],
+        [
+          "complexity",
+          "19"
+        ],
+        [
+          "efficiency",
+          "14"
+        ]
+      ]
+    },
+    "authors with most papers on task X": {
+      "params": {
+        "task": "natural language processing"
+      },
+      "ms": 9.0,
+      "rows": [
+        [
+          "Min Zhang",
+          "7"
+        ],
+        [
+          "Aman Chadha",
+          "6"
+        ],
+        [
+          "Vinija Jain",
+          "5"
+        ],
+        [
+          "Philip S. Yu",
+          "5"
+        ],
+        [
+          "A. Lưu",
+          "5"
+        ]
+      ]
+    },
+    "papers the corpus cites most": {
+      "params": {},
+      "ms": 452.2,
+      "rows": [
+        [
+          "Language Models are Few-Shot Learners",
+          "True",
+          "3641"
+        ],
+        [
+          "Attention is All you Need",
+          "True",
+          "3577"
+        ],
+        [
+          "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "True",
+          "3426"
+        ],
+        [
+          "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+          "True",
+          "2868"
+        ],
+        [
+          "Training language models to follow instructions with human feedback",
+          "True",
+          "1993"
+        ]
+      ]
+    },
+    "related papers via shared entities": {
+      "params": {
+        "paper_id": "2406.11139"
+      },
+      "ms": 5.0,
+      "rows": [
+        [
+          "Recovering document annotations for sentence-level bitext",
+          "5"
+        ],
+        [
+          "From Translation to Generative LLMs: Classification of Code-Mixed Affective Tasks",
+          "5"
+        ],
+        [
+          "CAILMD-23 at SemEval-2024 Task 1: Multilingual Evaluation of Semantic Textual Relatedness",
+          "4"
+        ],
+        [
+          "Evaluating Webcam-based Gaze Data as an Alternative for Human Rationale Annotations",
+          "4"
+        ],
+        [
+          "What is Your Favorite Gender, MLM? Gender Bias Evaluation in Multilingual Masked Language Models",
+          "4"
+        ]
+      ]
+    },
+    "fields of study": {
+      "params": {},
+      "ms": 20.0,
+      "rows": [
+        [
+          "Computer Science",
+          "21773"
+        ],
+        [
+          "Mathematics",
+          "3854"
+        ],
+        [
+          "Linguistics",
+          "2901"
+        ],
+        [
+          "Engineering",
+          "2520"
+        ],
+        [
+          "Medicine",
+          "1684"
+        ]
+      ]
+    }
+  }
+}

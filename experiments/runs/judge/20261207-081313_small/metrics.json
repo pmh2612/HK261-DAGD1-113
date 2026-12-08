@@ -1,0 +1,14 @@
+{
+  "dataset": "small",
+  "model": "Qwen/Qwen3-8B",
+  "depth": 10,
+  "queries": 50,
+  "pairs": 1079,
+  "grade_counts": {
+    "0": 148,
+    "1": 475,
+    "2": 456
+  },
+  "seconds_per_pair": null,
+  "qrels": "data/annotations/retrieval_qrels.jsonl"
+}

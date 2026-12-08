@@ -4,6 +4,7 @@ Every write is a MERGE on a uniquely constrained key, so re-running any loader o
 same input changes nothing.
 """
 
+from collections import Counter
 from collections.abc import Iterable
 
 from neo4j import Driver
@@ -128,7 +129,7 @@ def load_entities(
     """Entity nodes (one label per kind) keyed on the normalized name, linked to papers.
 
     `aliases` maps an acronym key to its long-form key (`acronym_aliases`). The first
-    surface form seen becomes the display `name`; the relationship records which
+    most frequent surface form becomes the display `name`; the relationship records which
     extractor asserted it, so a rebuild with another model is traceable.
 
     The entity layer is derived data, so it is dropped and rebuilt whole: otherwise a
@@ -150,6 +151,14 @@ def load_entities(
         for name in getattr(e, attr)
         if (key := normalize_entity(name))
     ]
+    # Display name: the node's most frequent surface form, not the first one seen
+    # ("CIFAR-10," or "deep neural network (DNN" were first on full, 2026-12-08).
+    forms = Counter((r["label"], r["key"], r["name"]) for r in rows)
+    best = {}
+    for (label, key, name), _ in forms.most_common():
+        best.setdefault((label, key), name)
+    for r in rows:
+        r["name"] = best[r["label"], r["key"]]
     for label, rel, _ in kinds:
         part = [r for r in rows if r["label"] == label]
         for batch in _batched(part):
@@ -164,3 +173,34 @@ def load_entities(
                 """,
                 rows=batch,
             )
+
+
+#: (label, stored property, Cypher pattern counted from node n). Top-N queries counted
+#: these live: 0.5-2.5 s each on the full graph (2026-12-07); stored and indexed, they
+#: read the index instead.
+COUNTS = (
+    ("Paper", "cited_by", "(n)<-[:CITES]-(c:Paper) WHERE NOT c:External"),
+    ("Method", "papers", "(n)<-[:USES]-(:Paper)"),
+    ("Dataset", "papers", "(n)<-[:EVALUATES_ON]-(:Paper)"),
+    ("Task", "papers", "(n)<-[:ADDRESSES]-(:Paper)"),
+    ("Metric", "papers", "(n)<-[:REPORTS]-(:Paper)"),
+    ("FieldOfStudy", "papers", "(n)<-[:HAS_FIELD]-(p:Paper) WHERE NOT p:External"),
+)
+
+
+def store_counts(driver: Driver) -> None:
+    """Store each COUNTS degree on its node, with a range index for ORDER BY ... LIMIT.
+
+    Derived data: rerun after any load. Auto-commit batches, as one transaction over the
+    ~630k Method nodes risks the memory error the full graph's clear hit.
+    """
+    with driver.session() as session:
+        for label, prop, pattern in COUNTS:
+            session.run(
+                f"MATCH (n:{label}) CALL (n) {{ SET n.{prop} = COUNT {{ {pattern} }} }} "
+                "IN TRANSACTIONS OF 50000 ROWS"
+            )
+            session.run(
+                f"CREATE INDEX {label.lower()}_{prop} IF NOT EXISTS FOR (n:{label}) ON (n.{prop})"
+            )
+    driver.execute_query("CALL db.awaitIndexes(300)")
