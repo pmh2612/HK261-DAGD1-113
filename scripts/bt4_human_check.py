@@ -4,7 +4,7 @@ bt4_normalize.py scores against the LLM's labels; the 50 pairs in spot_check_pai
 were also labelled by a person, blind to the LLM. This scores every method on them, at
 the thresholds bt4_normalize.py chose on its dev half (read from that run's metrics).
 
-Run: .venv/Scripts/python scripts/bt4_human_check.py [--run 20261127-082505_small]
+Run: .venv/Scripts/python scripts/bt4_human_check.py [--run 20261207-235919_small]
 """
 
 import argparse
@@ -25,7 +25,7 @@ RUNS = PROJECT_ROOT / "experiments" / "runs" / "bt4"
 def main() -> None:
     """Score each method on the human-labelled pairs; write a run folder."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", default="20261127-082505_small", help="bt4_normalize run")
+    parser.add_argument("--run", default="20261207-235919_small", help="bt4_normalize run")
     args = parser.parse_args()
 
     from sentence_transformers import SentenceTransformer

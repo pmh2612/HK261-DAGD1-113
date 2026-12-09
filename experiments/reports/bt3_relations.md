@@ -81,7 +81,7 @@ the LLM found 87.9%.
   the acronym variant is (0.82 vs 0.80). With 17 and 33 positives, neither gap is
   meaningful.
 - **The LLM labels are reliable for this task** (κ = 0.83), much more than for BT4's
-  pairs (0.68) or search relevance (0.48).
+  pairs (0.75 with the 14B labeller) or search relevance (0.48).
 
 ## Error analysis
 
@@ -113,8 +113,8 @@ pairs, listed in the human-check run's `missed_by_patterns`.
   each class, not what they would score on the corpus.
 - **Entities come from SciBERT, not from the BT2 gold set.** BT3 scores the role of a
   Method it is given, on its own labelled pairs, so it does not wait for the NER gold.
-  Rescoring on the gold set's abstracts and entities (`tiny`, 80 abstracts, being
-  labelled) is optional: it would show BT3 on clean entities, as the plan suggests.
+  Rescoring on the gold set's abstracts and entities (`tiny`, 80 abstracts, now done) is
+  optional: it would show BT3 on clean entities, as the plan suggests.
 
 ## Proposal
 

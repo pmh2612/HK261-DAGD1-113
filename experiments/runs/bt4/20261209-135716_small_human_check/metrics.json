@@ -1,0 +1,74 @@
+{
+  "level": "small",
+  "labels": "data/annotations/spot_check_pairs.csv (human column, blind to LLM)",
+  "thresholds_from": "20261207-235919_small",
+  "pairs": 50,
+  "same": 21,
+  "methods": {
+    "rule": {
+      "threshold": null,
+      "precision": 1.0,
+      "recall": 0.81,
+      "f1": 0.895,
+      "accuracy": 0.92
+    },
+    "fuzzy": {
+      "threshold": 70,
+      "precision": 0.111,
+      "recall": 0.095,
+      "f1": 0.103,
+      "accuracy": 0.3
+    },
+    "embedding": {
+      "threshold": 0.84,
+      "precision": 0.444,
+      "recall": 0.19,
+      "f1": 0.267,
+      "accuracy": 0.56
+    },
+    "rule_or_embedding": {
+      "threshold": 0.98,
+      "precision": 1.0,
+      "recall": 0.81,
+      "f1": 0.895,
+      "accuracy": 0.92
+    },
+    "rule_or_fuzzy": {
+      "threshold": 100,
+      "precision": 1.0,
+      "recall": 0.81,
+      "f1": 0.895,
+      "accuracy": 0.92
+    }
+  },
+  "rule_errors": [
+    {
+      "n": "26",
+      "type": "Task",
+      "a": "detection of phishing emails",
+      "b": "detecting such emails",
+      "human_same": true
+    },
+    {
+      "n": "30",
+      "type": "Method",
+      "a": "large language",
+      "b": "pretrained large language model",
+      "human_same": true
+    },
+    {
+      "n": "36",
+      "type": "Metric",
+      "a": "sample efficiency",
+      "b": "training data efficiency",
+      "human_same": true
+    },
+    {
+      "n": "50",
+      "type": "Metric",
+      "a": "macro-F1",
+      "b": "Macro",
+      "human_same": true
+    }
+  ]
+}

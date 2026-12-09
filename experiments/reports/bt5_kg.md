@@ -109,10 +109,10 @@ Distinct names before and after the BT4 rule (`small`):
 
 ## Caveats
 
-- **Entity quality is unmeasured on our corpus.** SciBERT's 0.633 F1 is on SciERC; the
-  BT2 gold set on 80 `tiny` abstracts is being labelled (local LLM over pooled
-  candidates, checked blind by a person). Until then the entity layer's
-  quality is judged from the query outputs above, not measured.
+- **Entity quality on our corpus is now measured in BT2**, not here: on the 80-abstract
+  gold set, SciBERT with the guideline cleanup scores exact F1 0.570, and most of its
+  wrong output is generic phrases ([`bt2_ner.md`](bt2_ner.md)), the same problem the
+  query outputs above show.
 - **[`docs/kg-schema.md`](../../docs/kg-schema.md) describes KG v1** (old corpus: Method,
   Dataset, Topic; `USES_METHOD`, `USES_DATASET`, `HAS_TOPIC`). It has not been updated for
   this schema (Task, Metric, FieldOfStudy; `USES`, `EVALUATES_ON`, `ADDRESSES`, `REPORTS`,
