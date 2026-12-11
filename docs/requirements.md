@@ -71,9 +71,13 @@ corpus 235,963 abstracts (99.1%) come from Semantic Scholar and 2,110 from arXiv
 papers already fetched for the samples): fetching every abstract from arXiv OAI-PMH would
 take about 35 hours per 18,000 papers at the allowed rate, Semantic Scholar takes minutes
 (BT1, option B). 92.6% of the two sources' abstracts are identical on `small`; most of the
-rest are the published version of the same abstract. Papers whose abstract is missing,
-an empty markup tag or under 30 words (195), or that Semantic Scholar does not resolve
-(1,111), are **dropped and logged**, never loaded without text (`FR-4`).
+rest are the published version of the same abstract, but a few are broken: empty,
+truncated, or another paper's abstract. In the current database, papers whose abstract is
+missing, an empty markup tag or under 30 words (195), or that Semantic Scholar does not
+resolve (1,111), were dropped and logged. A title–abstract check flags a further 1,010
+abstracts (0.42%) that share too few of their title's content words
+([`bt1_collect.md`](../experiments/reports/bt1_collect.md)). Collection now refetches
+every flagged abstract from arXiv instead of trusting or dropping it (`FR-4`).
 
 **S3 — Many important references lie outside the corpus.** The papers the corpus cites
 most (*Attention is All you Need*, 34,291 citing corpus papers; *BERT*, 33,569; *Adam*,
@@ -93,7 +97,7 @@ has 7.9 million `CITES` relationships
 | **FR-1** | Collect metadata and abstracts from the Semantic Scholar API, looked up by arXiv ID: title, abstract, authors with author IDs, year, venue, DOI, citation count, fields of study, references. |
 | **FR-2** | Build the sampling frame from arXiv: every paper listed under `cs.IR`, `cs.CL` or `cs.LG` in the configured months whose **primary** category is one of the three. Take arXiv categories, and for the experiment samples the arXiv title and abstract (OAI-PMH), from arXiv. **No PDFs are downloaded.** |
 | **FR-3** | Expand the graph by one hop of references from the corpus, keeping papers cited by at least 3 corpus papers. These carry the `:External` label, are graph-only, and are excluded from search. |
-| **FR-4** | Check every abstract before loading: a paper whose abstract is missing, an empty markup tag or under 30 words, or that Semantic Scholar does not resolve, is dropped and logged with the reason. *(v1: download full-text PDFs. Withdrawn: the experiment plan forbids full-text parsing.)* |
+| **FR-4** | Check every Semantic Scholar abstract before loading: missing, an empty markup tag, under 30 words, or sharing too few of the title's content words (below 0.3, `min_title_overlap` in `collect_full.yaml`) means it is refetched from arXiv OAI. A paper is dropped, with the reason logged, only if arXiv has no usable abstract either or Semantic Scholar does not resolve it. *(v1: download full-text PDFs. Withdrawn: the experiment plan forbids full-text parsing.)* |
 | **FR-5** | Normalize records from both sources into one common paper schema, recording where each paper's text came from (`source`). |
 | **FR-6** | Match the two sources on arXiv ID (exact: 2,000 / 2,000 on `small`, no DOI conflicts). Merge an `:External` paper into the corpus paper with the same normalized title, so one paper is never two nodes. |
 | **FR-7** | *Withdrawn in v2:* split PDF text into sections. The system has no full text (`S1`). |
