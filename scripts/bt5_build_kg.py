@@ -187,7 +187,7 @@ def link(
 ) -> tuple[dict[str, list[str]], list[Paper]]:
     """Reference S2 ids -> paper_ids, dropping :External papers that are corpus papers.
 
-    S2 can give one paper two ids (preprint and proceedings): 794 :External papers had the
+    S2 can give one paper two ids (preprint and proceedings): 786 :External papers had the
     title of a corpus paper on full (2026-12-08). Their citations go to the corpus paper.
     """
     by_s2 = {p.s2_id: p.paper_id for p in papers if p.s2_id}
