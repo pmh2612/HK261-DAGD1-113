@@ -1,0 +1,100 @@
+{
+  "papers": 2000,
+  "s2_found": 2000,
+  "titles_without_content_words": 0,
+  "overlap_arxiv": {
+    "median": 0.875,
+    "p5": 0.556,
+    "min": 0.0,
+    "zero": 1
+  },
+  "rewritten_for_publication": 49,
+  "known_broken": {
+    "2406.15038": {
+      "expected": "markup only",
+      "got": "markup only"
+    },
+    "2405.04292": {
+      "expected": "off-topic",
+      "got": "off-topic"
+    },
+    "2406.15291": {
+      "expected": "short",
+      "got": "short"
+    }
+  },
+  "sweep": [
+    {
+      "min_overlap": 0.0,
+      "arxiv_flagged (false alarms)": 0,
+      "s2_flagged": 2,
+      "known_broken_caught": 2,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.05,
+      "arxiv_flagged (false alarms)": 1,
+      "s2_flagged": 3,
+      "known_broken_caught": 2,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.1,
+      "arxiv_flagged (false alarms)": 1,
+      "s2_flagged": 3,
+      "known_broken_caught": 2,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.15,
+      "arxiv_flagged (false alarms)": 3,
+      "s2_flagged": 5,
+      "known_broken_caught": 2,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.2,
+      "arxiv_flagged (false alarms)": 3,
+      "s2_flagged": 5,
+      "known_broken_caught": 2,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.25,
+      "arxiv_flagged (false alarms)": 5,
+      "s2_flagged": 7,
+      "known_broken_caught": 2,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.3,
+      "arxiv_flagged (false alarms)": 14,
+      "s2_flagged": 17,
+      "known_broken_caught": 3,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.4,
+      "arxiv_flagged (false alarms)": 23,
+      "s2_flagged": 28,
+      "known_broken_caught": 3,
+      "rewritten_flagged": 0
+    },
+    {
+      "min_overlap": 0.5,
+      "arxiv_flagged (false alarms)": 49,
+      "s2_flagged": 55,
+      "known_broken_caught": 3,
+      "rewritten_flagged": 0
+    }
+  ],
+  "threshold": 0.3,
+  "s2_problems_at_threshold": {
+    "markup only": 1,
+    "off-topic": 15,
+    "short": 1
+  },
+  "arxiv_problems_at_threshold": {
+    "off-topic": 14
+  }
+}

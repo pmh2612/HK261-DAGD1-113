@@ -6,8 +6,10 @@ arXiv record is already cached (the tiny and small samples) keep arXiv's text, m
 with S2's metadata exactly as BT1 does. Every record says where its text came from
 (`source`: "both" = arXiv text, "semantic_scholar" = S2 text).
 
-The BT1 checks for S2 abstracts are applied: an abstract that is missing, an empty
-markup tag, or under 30 words is dropped and logged rather than loaded.
+Every S2 abstract goes through BT1's one check, `abstract_problem`: missing, an empty
+markup tag, under 30 words, or sharing too few of the title's content words (another
+paper's abstract). A flagged paper's abstract is fetched from arXiv OAI instead (cached,
+3 s apart); only if arXiv has no record is the paper dropped, with the reason logged.
 
 Months come from configs/collect_full.yaml (the database), not from the experiments'
 configs/bt1_collect.yaml (whose frame defines tiny and small). Semantic Scholar records
@@ -21,7 +23,6 @@ Run: .venv/bin/python scripts/collect_full.py [--config configs/collect_full.yam
 
 import argparse
 import json
-import re
 import time
 from collections import Counter
 from dataclasses import asdict, replace
@@ -32,20 +33,10 @@ import yaml
 
 from bt1_collect import frame_order  # scripts/ is on sys.path when this file runs
 from paper_search.collection import arxiv_oai, semantic_scholar
+from paper_search.collection.abstract_check import abstract_problem
 from paper_search.config import PROJECT_ROOT, settings
 
 VERSION = "arxiv-full"
-MIN_WORDS = 30
-
-
-def usable(abstract: str | None) -> str | None:
-    """Why an S2 abstract cannot be used, or None when it can."""
-    if not abstract:
-        return "missing"
-    text = re.sub(r"<[^>]+>", " ", abstract)
-    if len(text.split()) < MIN_WORDS:
-        return "too_short_or_markup"
-    return None
 
 
 def main() -> None:
@@ -84,10 +75,11 @@ def main() -> None:
     print(f"Semantic Scholar: {sum(i in s2 for i in order)}/{len(order)} in {s2_seconds:.0f}s")
 
     oai = settings.raw_dir / "arxiv" / "oai"
-    papers, dropped = [], Counter()
+    min_overlap = cfg["min_title_overlap"]
+    papers, dropped, refetched = [], Counter(), Counter()
     for i in order:
         ax = None
-        if (oai / f"{i}.xml").exists():  # cached only: never call arXiv here
+        if (oai / f"{i}.xml").exists():  # cached: arXiv text, as for the samples
             ax = arxiv_oai.to_paper(arxiv_oai.fetch_record(i, oai)[0], VERSION)
         if ax:
             papers.append(arxiv_oai.merge(ax, s2.get(i)))
@@ -96,8 +88,14 @@ def main() -> None:
         if p is None:
             dropped["not_in_s2"] += 1
             continue
-        if reason := usable(p.abstract):
-            dropped[reason] += 1
+        if reason := abstract_problem(p.title, p.abstract, min_overlap):
+            # The S2 abstract is not trusted: take arXiv's text, the only arXiv call here.
+            ax = arxiv_oai.to_paper(arxiv_oai.fetch_record(i, oai)[0], VERSION)
+            if ax and ax.abstract:
+                papers.append(arxiv_oai.merge(ax, p))
+                refetched[reason] += 1
+            else:
+                dropped[reason] += 1
             continue
         papers.append(
             replace(
@@ -121,6 +119,8 @@ def main() -> None:
         "order_sha": sha,
         "written": len(papers),
         "text_from": dict(sources),
+        "min_title_overlap": min_overlap,
+        "refetched_from_arxiv": dict(refetched),
         "dropped": dict(dropped),
         "s2_seconds": round(s2_seconds),
         "coverage": {
