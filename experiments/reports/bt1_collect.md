@@ -199,12 +199,43 @@ The median paper's abstract contains 88% of its title's content words; 5% contai
   Judge* (0.2). At 0.3, the 17 S2 flags are exactly these 14 plus the 3 broken ones.
 - **Rewritten abstracts are never flagged** (0 of 49 at any threshold up to 0.5).
 
-**Proposal: `min_overlap` 0.3 for `medium`.** A flag only means "fetch this one abstract
-from arXiv OAI instead", so a false alarm costs one arXiv call and loses nothing: the
-paper still gets its own abstract. At 0.3 that is 17 calls per 2,000 papers (0.85%), about
-150 for the 18,000 new `medium` papers, roughly 20 minutes at 6.9 s each; in return every
-known broken abstract is replaced. A lower threshold misses the wrong-paper case, a higher
-one only adds false alarms.
+**Threshold: `min_overlap` 0.3.** A flag only means "fetch this one abstract from arXiv
+OAI instead", so a false alarm costs one arXiv call and loses nothing: the paper still
+gets its own abstract. A lower threshold misses the wrong-paper case, a higher one only
+adds false alarms.
+
+### The check on the full database
+
+The full database ([`collect_full.py`](../../scripts/collect_full.py), 238,073 papers)
+takes 235,963 abstracts from S2. Until now it ran a separate, weaker check (missing,
+markup, under 30 words), so a wrong-paper abstract like `2405.04292`'s could be in it.
+`collect_full.py` now calls `abstract_problem` with `min_title_overlap: 0.3`
+([`collect_full.yaml`](../../configs/collect_full.yaml)) and **refetches a flagged
+abstract from arXiv OAI** instead of trusting or dropping it; a paper is dropped only if
+arXiv has no record either. There is one check in the repo, not two.
+
+**Measured on the loaded database** (run `20261211-114243_full_check`, script
+[`count_abstract_flags.py`](../../scripts/count_abstract_flags.py), titles and abstracts
+read from Neo4j):
+
+| | |
+|---|---:|
+| corpus papers checked | 238,073 |
+| flagged at 0.3 | **1,010 (0.42%)**, all off-topic |
+| of which overlap 0 | 139 |
+
+Every flagged paper is listed with its overlap in `flagged.csv`. The rate is half that of
+`small` (0.85%). Most flags read like the false alarms above: short or unusual titles
+(*MoGlow*, *Teaching with IMPACT*, *The Oracle of DLphi*) or titles in another language
+(*Riconoscimento ortografico per apostrofo …*) over the paper's own English abstract. How
+many are genuinely another paper's abstract is not measured; it was 3 of 17 at `small`.
+
+**Cost of rebuilding with the check.** About 1,200 arXiv calls: the 1,010 flagged papers
+plus the 195 the old check dropped (missing, markup or short), which are now refetched
+too instead of being lost. At 6.9 s per uncached paper that is **about 2.3 hours**,
+once; the records are cached afterwards. The count includes the 2,110 papers whose text
+already comes from arXiv, since the database does not record each paper's source; at
+`small` 14 of 2,000 arXiv abstracts were flagged, so about 15 of the 1,010 need no call.
 
 Limit: only three broken abstracts were known, all found at `small`. The check has not
 been tried on a wrong-paper abstract that shares more of the title's words.

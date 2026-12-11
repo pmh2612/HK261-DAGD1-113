@@ -22,3 +22,7 @@ months: ["2019-01", "2019-02", "2019-03", "2019-04", "2019-05", "2019-06",
          "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12",
          "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",
          "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]
+# abstract_problem's "off-topic" threshold: an S2 abstract sharing fewer of the title's
+# content stems than this is refetched from arXiv. 0.3 from the sweep on `small`
+# (bt1_collect.md, "Testing the abstract check on `small`").
+min_title_overlap: 0.3
