@@ -44,6 +44,16 @@ the queries answer what they are meant to.
 `tiny` figures are from the second run (`080606`); the first one (`080514`) is the same
 pipeline before the hyphen fix and is kept as the record of that bug (see error 1).
 
+**These runs predate the current key rule.** They were made on 27/11 with the old
+`normalize_entity`; the BT4 rerun (`20261207-235919_small`) added space removal,
+singular plurals and LaTeX cleanup, which gives 8,150 Method nodes on `small` instead
+of 8,591. The entity counts here and below are therefore slightly high; the findings do
+not change.
+
+**Full database.** The same pipeline, with the current rule, built the system's database
+of 238,073 papers (PR #17). Its counts, load time and query times are in
+[`docs/kg-schema.md`](../../docs/kg-schema.md) §7.
+
 Distinct names before and after the BT4 rule (`small`):
 
 | Type | Surface forms | After `normalize_entity` | After acronym aliases | Reduction |
@@ -82,7 +92,8 @@ Distinct names before and after the BT4 rule (`small`):
   but not paraphrases; see BT4 for why the looser methods are not used.
 - **Speed is not a concern.** Loading 2,000 papers with 6,577 paper nodes and ~114,000
   relationships takes 3.2 s; every query stays under 25 ms. Extraction is the slow step,
-  64 ms per abstract, about 21 minutes for `medium`.
+  64 ms per abstract. The full database (238,073 papers) loads in 7 minutes with
+  queries under 40 ms ([`kg-schema.md`](../../docs/kg-schema.md) §7).
 
 ## Error analysis
 
@@ -113,10 +124,6 @@ Distinct names before and after the BT4 rule (`small`):
   gold set, SciBERT with the guideline cleanup scores exact F1 0.570, and most of its
   wrong output is generic phrases ([`bt2_ner.md`](bt2_ner.md)), the same problem the
   query outputs above show.
-- **[`docs/kg-schema.md`](../../docs/kg-schema.md) describes KG v1** (old corpus: Method,
-  Dataset, Topic; `USES_METHOD`, `USES_DATASET`, `HAS_TOPIC`). It has not been updated for
-  this schema (Task, Metric, FieldOfStudy; `USES`, `EVALUATES_ON`, `ADDRESSES`, `REPORTS`,
-  `HAS_FIELD`).
 - **The single-paper share (84–89%) has no file of its own.** It is in commit `6c7d0e4`
   only; the SciBERT entity cache it came from (`data/processed/kg/entities_small.json`)
   is not on this machine. The next `bt5_build_kg.py` run should write it to
@@ -125,8 +132,8 @@ Distinct names before and after the BT4 rule (`small`):
 
 ## Proposal
 
-- **Keep the load pipeline as it is** for `medium`: constraint-first `MERGE` with
-  `UNWIND` batches is fast enough by two orders of magnitude.
+- **Keep the load pipeline as it is**: constraint-first `MERGE` with `UNWIND` batches
+  is fast enough, and has already loaded the full database.
 - **Filter the entity layer before loading:** drop generic names (extend `GENERIC` with
   the top entries above), drop languages from Dataset, and require an entity to be
   specific (contains a capital letter, digit or acronym, or appears in a curated list)
@@ -135,4 +142,3 @@ Distinct names before and after the BT4 rule (`small`):
   most entity nodes belong to one paper.
 - **Replace the default `USES` with BT3's PROPOSES / USES split** once its
   precision is confirmed on a random sample (see BT3's proposal).
-- Update `docs/kg-schema.md` to this schema.
