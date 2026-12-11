@@ -1,0 +1,82 @@
+{
+  "labels": "data/annotations/spot_check_roles.csv (human column, blind to LLM)",
+  "pairs": 60,
+  "proposes": 33,
+  "methods": {
+    "all_uses": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.45
+    },
+    "patterns": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "accuracy": 0.817
+    },
+    "patterns_or_new_acronym": {
+      "precision": 1.0,
+      "recall": 0.697,
+      "f1": 0.821,
+      "accuracy": 0.833
+    }
+  },
+  "missed_by_patterns": [
+    {
+      "n": "2",
+      "paper_id": "2406.03150",
+      "method": "SMM"
+    },
+    {
+      "n": "3",
+      "paper_id": "2407.07140",
+      "method": "surrogate loss functions"
+    },
+    {
+      "n": "14",
+      "paper_id": "2405.15135",
+      "method": "SentryCam's visualizations"
+    },
+    {
+      "n": "19",
+      "paper_id": "2405.15988",
+      "method": "Transductive Confidence Machine Nearest Neighbours (TCMNN) algorithm"
+    },
+    {
+      "n": "21",
+      "paper_id": "2406.11676",
+      "method": "score-fPINN"
+    },
+    {
+      "n": "22",
+      "paper_id": "2406.01873",
+      "method": "prompt ensembling technique"
+    },
+    {
+      "n": "33",
+      "paper_id": "2404.07172",
+      "method": "first-order method"
+    },
+    {
+      "n": "40",
+      "paper_id": "2407.21314",
+      "method": "SOAD"
+    },
+    {
+      "n": "51",
+      "paper_id": "2406.09643",
+      "method": "adaptive input selection strategy"
+    },
+    {
+      "n": "53",
+      "paper_id": "2407.09434",
+      "method": "GridFM"
+    },
+    {
+      "n": "57",
+      "paper_id": "2402.05835",
+      "method": "distribution-specific estimator"
+    }
+  ]
+}
