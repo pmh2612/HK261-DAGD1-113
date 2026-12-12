@@ -94,7 +94,7 @@ Scholar metadata (title, authors, year, venue) but the corpus filter does not ap
 proceedings version different IDs, so a corpus paper could come back as an `:External`
 paper too. `link` drops an `:External` paper whose title (letters and digits only, over
 15 characters) equals a corpus paper's title, and points its citations at the corpus
-paper: 794 such duplicates on the full corpus. A duplicate whose title also changed is
+paper: 786 such duplicates on the full corpus. A duplicate whose title also changed is
 not caught.
 
 ## 3. Relationships
