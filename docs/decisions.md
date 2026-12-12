@@ -19,7 +19,7 @@ is the part that is useful in six months and in the Phase 1 report.
 | [DECIDE-4](#decide-4--which-llm) | Which LLM, hosted or local | Roadmap 3.1 (November) | ⊘ **superseded by DECIDE-7** |
 | [DECIDE-5](#decide-5--embedding-model) | Embedding model | Roadmap 3.3 (November) | ☑ `bge-small-en-v1.5` |
 | [DECIDE-6](#decide-6--team-conventions) | Team conventions | Any shared code | ☑ adopted |
-| [DECIDE-7](#decide-7--which-open-weights-model-and-runtime) | Which open-weights model and local runtime | Roadmap 3.1 (November) | ☐ **open** |
+| [DECIDE-7](#decide-7--which-open-weights-model-and-runtime) | Which open-weights model and local runtime | Roadmap 3.1 (November) | ☑ Qwen3, in-process, by task (labelling); generation open |
 
 Six were resolved on 2026-09-24 (Tran Ha My, via pull request #1; the reply is kept
 verbatim at the end of [`decisions-vi.md`](decisions-vi.md)). Each section below records
@@ -540,9 +540,47 @@ in the roadmap. Worth confirming before November rather than during it.
 >   unusably slow. Pass the device explicitly (`mps` / `cuda`); the experiment does.
 > - A 7B model in fp16 (~15 GB) is not an option on this laptop at all.
 >
-> **Decision:** GPU VRAM: ______ · model: ______ · constrained-decoding library: ______
-> **One model or two:** ______
-> **Chosen by:** ______ **Date:** ______
+> **Decision, 2026-12-12 — records what Phase 1 actually ran:**
+>
+> **GPU VRAM:** 24 GB (CUDA). A 16 GB laptop CPU is the fallback for the 4B model only.
+>
+> **Runtime:** in-process `transformers`, as recommended. Loading goes through one
+> function, `paper_search.eval.llm_label.chooser(model_id, quantize)`: bf16 on recent CUDA
+> cards, fp16 on Turing cards (which only emulate bf16), fp32 on CPUs without bf16, and
+> `bitsandbytes` 8-bit or 4-bit when a model does not fit in 16 bits.
+>
+> **Model, by task:**
+>
+> | Task | Model | Agreement with human labels (Cohen's kappa) |
+> |---|---|---|
+> | BT2 entity gold (type of each candidate) | `Qwen/Qwen3-4B-Instruct-2507` | 0.60 |
+> | BT3 relation labels | `Qwen/Qwen3-4B-Instruct-2507` | 0.83 |
+> | BT4 same-entity pairs | `Qwen/Qwen3-14B`, 8-bit | 0.75 (the 4B: 0.68) |
+> | BT6–BT8 relevance grades | `Qwen/Qwen3-8B` | 0.56 (the 4B: 0.48) |
+>
+> Each larger model replaced the 4B only where `scripts/judge_compare.py` measured a higher
+> agreement with the human spot checks; `scripts/relabel_gpu.py` then regraded the same
+> pairs. Entity extraction itself (`FR-9`) does not use an LLM: BT2 chose the fine-tuned
+> SciBERT model (F1 0.570 against 0.425 for GLiNER on the BT2 gold set).
+>
+> **Constrained-decoding library:** none. Every LLM task in Phase 1 is a choice among a
+> fixed set of labels, so the model generates nothing: `chooser` reads the next-token
+> probabilities over the single-token choices in one forward pass and takes the highest.
+> The answer is always a valid label, which is what recommendation 4 asked of a library.
+> `outlines` and `lm-format-enforcer` are not dependencies. This changes only if a later
+> task needs free-form structured output.
+>
+> **One model or two:** one model per labelling task, chosen by the agreement measured
+> above (recommendation 3 allowed this once a measurement supported it).
+>
+> **Still open — generation (`FR-19`, Phase 2):** the answer-writing model, its context
+> length, and how `NFR-2` (first token < 3 s) is met. To be decided with the RAG module.
+>
+> **Not yet done:** recommendation 6. The model names are pinned in each script's
+> `--model` default and recorded in the run files under `experiments/runs/`, but `settings.llm_model` in
+> `config.py` is still empty, and `bitsandbytes` is not declared in `pyproject.toml`.
+>
+> **Chosen by:** Tran Ha My, Pham Minh Hieu (recorded from the runs) **Date:** 2026-12-12
 
 ---
 
