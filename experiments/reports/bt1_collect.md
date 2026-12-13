@@ -142,9 +142,9 @@ abstracts already in the cache for the first 2,000.
 
 - Under 3% of S2 abstracts are materially different, and those are the published
   version of the same paper, which is fine for search and extraction.
-- The broken 0.15% can be caught by a check (empty or tag-only text, fewer than 30 words)
-  and fetched from arXiv OAI instead; the wrong-paper case needs a title–abstract
-  vocabulary check, to be tested on these 2,000 before relying on it.
+- The broken 0.15% can be caught by a check (empty or tag-only text, fewer than 30 words,
+  little vocabulary shared with the title) and fetched from arXiv OAI instead. The check
+  is tested on these 2,000 below: at `min_overlap` 0.3 it catches all three.
 - Primary category comes from the `/list` pages, which already show every paper's
   subjects, so no OAI call is needed for categories.
 - Every record says where its abstract came from, so the mix stays traceable.
@@ -152,6 +152,93 @@ abstracts already in the cache for the first 2,000.
 
 `medium` is not needed yet: the plan runs the 2–3 best methods of each task on `small`
 first.
+
+### Testing the abstract check on `small`
+
+Runs `20261204-144638_vocab_check` (report threshold 0.2) and `20261208-151124_vocab_check`
+(0.3, with the flagged list), script [`check_abstracts.py`](../../scripts/check_abstracts.py),
+check [`collection/abstract_check.py`](../../src/paper_search/collection/abstract_check.py),
+tests [`test_abstract_check.py`](../../tests/test_abstract_check.py). The sweep is the same
+in both runs.
+
+**The check** (`abstract_problem`), in order: missing; markup only (nothing left once tags
+are stripped); short (under 30 words); off-topic — the share of the title's content words
+(stemmed, stopwords removed) that also occur in the abstract is below `min_overlap`.
+
+**How it is measured.** Every paper is checked twice, with its arXiv abstract and with its
+S2 abstract:
+
+- an arXiv abstract is the paper's own, so **every arXiv abstract flagged is a false
+  alarm**;
+- the 3 broken S2 abstracts found by hand above must be flagged;
+- the 49 S2 abstracts rewritten for publication are the same paper and should pass.
+
+| `min_overlap` | arXiv flagged (false alarms) | S2 flagged | Broken caught | Rewritten flagged |
+|---:|---:|---:|---:|---:|
+| 0.0 | 0 | 2 | 2 / 3 | 0 |
+| 0.1 | 1 | 3 | 2 / 3 | 0 |
+| 0.2 | 3 | 5 | 2 / 3 | 0 |
+| 0.25 | 5 | 7 | 2 / 3 | 0 |
+| **0.3** | **14** | **17** | **3 / 3** | **0** |
+| 0.4 | 23 | 28 | 3 / 3 | 0 |
+| 0.5 | 49 | 55 | 3 / 3 | 0 |
+
+The median paper's abstract contains 88% of its title's content words; 5% contain under 56%.
+
+**Findings**
+
+- **Markup-only and short are caught at any threshold**; they need no title.
+- **The wrong-paper case is hard to separate by vocabulary.** The clickbait paper
+  (`2405.04292`) carrying another paper's abstract still shares 25% of its title's content
+  words, as many papers' own abstracts do. It is caught only from 0.3, where 14 arXiv abstracts are
+  flagged too.
+- **The false alarms are papers with playful or unusual titles**, whose own abstracts
+  use other words: *How Much is Unseen Depends Chiefly on Information About the Seen*
+  (overlap 0), *LookALike: Human Mimicry based collaborative decision making* (0.14),
+  *[Lions: 1] and [Tigers: 2] and [Bears: 3], Oh My!* (0.27), *PHUDGE: Phi-3 as Scalable
+  Judge* (0.2). At 0.3, the 17 S2 flags are exactly these 14 plus the 3 broken ones.
+- **Rewritten abstracts are never flagged** (0 of 49 at any threshold up to 0.5).
+
+**Threshold: `min_overlap` 0.3.** A flag only means "fetch this one abstract from arXiv
+OAI instead", so a false alarm costs one arXiv call and loses nothing: the paper still
+gets its own abstract. A lower threshold misses the wrong-paper case, a higher one only
+adds false alarms.
+
+### The check on the full database
+
+The full database ([`collect_full.py`](../../scripts/collect_full.py), 238,073 papers)
+takes 235,963 abstracts from S2. Until now it ran a separate, weaker check (missing,
+markup, under 30 words), so a wrong-paper abstract like `2405.04292`'s could be in it.
+`collect_full.py` now calls `abstract_problem` with `min_title_overlap: 0.3`
+([`collect_full.yaml`](../../configs/collect_full.yaml)) and **refetches a flagged
+abstract from arXiv OAI** instead of trusting or dropping it; a paper is dropped only if
+arXiv has no record either. There is one check in the repo, not two.
+
+**Measured on the loaded database** (run `20261211-114243_full_check`, script
+[`count_abstract_flags.py`](../../scripts/count_abstract_flags.py), titles and abstracts
+read from Neo4j):
+
+| | |
+|---|---:|
+| corpus papers checked | 238,073 |
+| flagged at 0.3 | **1,010 (0.42%)**, all off-topic |
+| of which overlap 0 | 139 |
+
+Every flagged paper is listed with its overlap in `flagged.csv`. The rate is half that of
+`small` (0.85%). Most flags read like the false alarms above: short or unusual titles
+(*MoGlow*, *Teaching with IMPACT*, *The Oracle of DLphi*) or titles in another language
+(*Riconoscimento ortografico per apostrofo …*) over the paper's own English abstract. How
+many are genuinely another paper's abstract is not measured; it was 3 of 17 at `small`.
+
+**Cost of rebuilding with the check.** About 1,200 arXiv calls: the 1,010 flagged papers
+plus the 195 the old check dropped (missing, markup or short), which are now refetched
+too instead of being lost. At 6.9 s per uncached paper that is **about 2.3 hours**,
+once; the records are cached afterwards. The count includes the 2,110 papers whose text
+already comes from arXiv, since the database does not record each paper's source; at
+`small` 14 of 2,000 arXiv abstracts were flagged, so about 15 of the 1,010 need no call.
+
+Limit: only three broken abstracts were known, all found at `small`. The check has not
+been tried on a wrong-paper abstract that shares more of the title's words.
 
 ## First run (with cross-lists), for reference
 

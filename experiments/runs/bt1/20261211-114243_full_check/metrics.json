@@ -1,0 +1,9 @@
+{
+  "papers": 238073,
+  "min_title_overlap": 0.3,
+  "flagged": 1010,
+  "flag_rate": 0.0042,
+  "by_problem": {
+    "off-topic": 1010
+  }
+}
