@@ -542,12 +542,18 @@ in the roadmap. Worth confirming before November rather than during it.
 >
 > **Decision, 2026-12-12 — records what Phase 1 actually ran:**
 >
-> **GPU VRAM:** 24 GB (CUDA). A 16 GB laptop CPU is the fallback for the 4B model only.
+> **GPU VRAM:** 24 GB, an NVIDIA Quadro RTX 6000 (Turing). A 16 GB laptop CPU is the
+> fallback for the 4B model only.
 >
-> **Runtime:** in-process `transformers`, as recommended. Loading goes through one
-> function, `paper_search.eval.llm_label.chooser(model_id, quantize)`: bf16 on recent CUDA
-> cards, fp16 on Turing cards (which only emulate bf16), fp32 on CPUs without bf16, and
-> `bitsandbytes` 8-bit or 4-bit when a model does not fit in 16 bits.
+> **Runtime:** in-process `transformers`, as recommended, through two functions in
+> `paper_search.eval.llm_label`:
+>
+> - `chooser(model_id, quantize)`, used for BT3, BT4 and the relevance grades: fp16 on
+>   CUDA cards without native bf16 (Turing, hence fp16 on the RTX 6000), bf16 everywhere
+>   else, and `bitsandbytes` 8-bit or 4-bit when a model does not fit in 16 bits.
+> - `suffix_chooser(model_id)`, used for the BT2 entity gold, which ran on the laptop CPU:
+>   weights stay bf16 in memory but the arithmetic is done in fp32 (`compute_in_fp32`),
+>   because that CPU has no bf16 instructions and was about 500 times slower in bf16.
 >
 > **Model, by task:**
 >
@@ -558,9 +564,26 @@ in the roadmap. Worth confirming before November rather than during it.
 > | BT4 same-entity pairs | `Qwen/Qwen3-14B`, 8-bit | 0.75 (the 4B: 0.68) |
 > | BT6–BT8 relevance grades | `Qwen/Qwen3-8B` | 0.56 (the 4B: 0.48) |
 >
-> Each larger model replaced the 4B only where `scripts/judge_compare.py` measured a higher
-> agreement with the human spot checks; `scripts/relabel_gpu.py` then regraded the same
-> pairs. Entity extraction itself (`FR-9`) does not use an LLM: BT2 chose the fine-tuned
+> How the model was chosen for each task. `scripts/judge_compare.py` scored three models
+> against the same human spot checks (`experiments/runs/judge/compare_*.json`):
+>
+> | Task | Qwen3-4B | Qwen3-8B | Qwen3-14B 8-bit | Used |
+> |---|---|---|---|---|
+> | Relevance | 0.48 | 0.564 | 0.577 | 8B |
+> | Same entity (BT4) | 0.68 | 0.672 | 0.75 | 14B 8-bit |
+> | Method role (BT3) | 0.833 | 0.865 | 0.865 | 4B |
+>
+> The larger models scored higher on all three, so agreement alone did not decide:
+>
+> - **Relevance:** the 8B is within 0.013 of the 14B at 0.28 s per pair against 0.48 s
+>   (loading 43 s against 108 s).
+> - **BT4:** the 14B is the only model clearly above the 4B (0.75 against 0.68); the 8B
+>   is not (0.672).
+> - **BT3:** the labels were already done with the 4B and the gain is 0.03, so they were
+>   kept.
+>
+> `scripts/relabel_gpu.py` then regraded the same pairs with the chosen model. Entity
+> extraction itself (`FR-9`) does not use an LLM: BT2 chose the fine-tuned
 > SciBERT model (F1 0.570 against 0.425 for GLiNER on the BT2 gold set).
 >
 > **Constrained-decoding library:** none. Every LLM task in Phase 1 is a choice among a
@@ -570,8 +593,8 @@ in the roadmap. Worth confirming before November rather than during it.
 > `outlines` and `lm-format-enforcer` are not dependencies. This changes only if a later
 > task needs free-form structured output.
 >
-> **One model or two:** one model per labelling task, chosen by the agreement measured
-> above (recommendation 3 allowed this once a measurement supported it).
+> **One model or two:** one model per labelling task, chosen by the agreement and cost
+> measured above (recommendation 3 allowed this once a measurement supported it).
 >
 > **Still open — generation (`FR-19`, Phase 2):** the answer-writing model, its context
 > length, and how `NFR-2` (first token < 3 s) is met. To be decided with the RAG module.
