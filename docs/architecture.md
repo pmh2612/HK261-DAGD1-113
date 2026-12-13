@@ -161,13 +161,14 @@ class PaperEntities:
     paper_id: str
     methods: list[str]       # one list per type, normalized names
     datasets: list[str]
+    topics: list[str]        # KG v1, empty in v2
     tasks: list[str]
     metrics: list[str]
     extractor: str           # "scibert-scierc": which model asserted them
 ```
 
 `Section` (one canonical section of a PDF) is withdrawn with `FR-7`; the class is still in
-`models.py` but nothing writes it. `PaperEntities.topics` is KG v1's and is empty in v2.
+`models.py` but nothing writes it.
 
 ```python
 @dataclass(frozen=True)
@@ -225,8 +226,9 @@ def load_papers(driver: Driver, papers: Iterable[Paper]) -> None: ...
 def load_citations(driver: Driver, refs: dict[str, list[str]]) -> None: ...
 def load_entities(
     driver: Driver, entities: Iterable[PaperEntities], aliases: dict[str, str],
-    kinds: tuple[tuple[str, str, str], ...],   # (label, relationship, field), e.g. ("Dataset", "EVALUATES_ON", "datasets")
-) -> None: ...
+    kinds: tuple[tuple[str, str, str], ...] = KINDS_V1,   # (label, relationship, field)
+) -> None: ...   # the default is KG v1's Method / Dataset / Topic; bt5_build_kg.py passes the
+                 # v2 kinds, e.g. ("Dataset", "EVALUATES_ON", "datasets"), from its KINDS table
 def store_counts(driver: Driver) -> None: ...   # paper / citation counts on nodes, for ORDER BY
 
 # indexing
