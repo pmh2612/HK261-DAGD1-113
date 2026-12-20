@@ -28,7 +28,7 @@ def test_env_overrides(monkeypatch):
 def test_embedding_model_and_query_prefix_are_pinned():
     # DECIDE-5: changing either of these invalidates every built index, so they are
     # pinned rather than left to a caller.
-    assert settings.embedding_model == "BAAI/bge-small-en-v1.5"
+    assert settings.embedding_model == "BAAI/bge-base-en-v1.5"
     assert settings.embedding_query_prefix.endswith(": ")
 
 

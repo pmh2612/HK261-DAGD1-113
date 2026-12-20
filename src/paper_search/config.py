@@ -52,9 +52,10 @@ class Settings(BaseSettings):
     #: Where the model runs: "auto" lets torch pick, or force "cuda", "mps" or "cpu".
     llm_device: str = "auto"
 
-    #: Pinned by `docs/decisions.md` DECIDE-5. Index-time and query-time embeddings must
-    #: come from the same model, so changing this invalidates every built index.
-    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    #: Pinned by `docs/decisions.md` DECIDE-5 (bge-base since BT7). Index-time and query-time
+    #: embeddings must come from the same model, so changing this invalidates every built
+    #: index; the database records the model and the Searcher refuses a mismatch.
+    embedding_model: str = "BAAI/bge-base-en-v1.5"
 
     #: The bge-* models expect this prefix on the QUERY only, never on the documents.
     #: Leaving it off degrades retrieval silently, which is why it is pinned next to the

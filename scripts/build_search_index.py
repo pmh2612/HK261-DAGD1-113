@@ -27,6 +27,8 @@ def main() -> None:
 
     path = settings.processed_dir / f"papers_{level}.jsonl"
     papers = [json.loads(line) for line in path.open(encoding="utf-8")]
+    # ponytail: the cache name assumes bge-base; name it after MODEL if DECIDE-5 changes.
+    assert MODEL == "BAAI/bge-base-en-v1.5", f"bge-base.npy holds bge-base vectors, not {MODEL}"
     cache = settings.processed_dir / "retrieval" / level / "bge-base.npy"
     start = time.perf_counter()
     if cache.exists() and len(np.load(cache)) == len(papers):
@@ -47,7 +49,7 @@ def main() -> None:
     with GraphDatabase.driver(settings.neo4j_uri, auth=auth) as driver:
         start = time.perf_counter()
         store_embeddings(driver, [p["paper_id"] for p in papers], vecs)
-        ensure_indexes(driver)
+        ensure_indexes(driver, vecs.shape[1])
         index_s = time.perf_counter() - start
         stored = driver.execute_query(
             "MATCH (p:Paper) WHERE p.embedding IS NOT NULL RETURN count(p) AS n"

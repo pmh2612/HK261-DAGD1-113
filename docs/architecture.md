@@ -11,8 +11,8 @@ enough that Phase 1 does not paint them into a corner.
 **title and abstract only** (`requirements.md` v2, `S1`), the corpus is every
 arXiv paper with primary category `cs.IR`, `cs.CL` or `cs.LG` from January 2019 to November
 2026 (238,073 papers), and each sub-task's method was chosen by experiment (BT1–BT8,
-[`SUMMARY.md`](../experiments/reports/SUMMARY.md)). v2 updates the collection, extraction
-and graph parts. The search, RAG and API parts still describe v1; §11 lists what is left.
+[`SUMMARY.md`](../experiments/reports/SUMMARY.md)). v2 updates the collection, extraction,
+graph and search parts. The RAG and API parts are Phase 2; §11 lists what is left.
 
 Loosely follows [arc42](https://arc42.org/overview): §1 goals and constraints, §2 context,
 §3 building blocks, §4 interfaces, §5 provenance (the cross-cutting concern every citation
@@ -36,7 +36,7 @@ The constraints that actually shaped the design, all measured rather than assume
 |---|---|---|---|
 | C1 | **Title and abstract only**, no full text | `requirements.md` `S1` | Every stage works on title + abstract. No PDF download, no sectioning, no OCR. A paper is usable only if it has a trustworthy abstract, so abstracts are checked at collection (§8) |
 | C2 | The **citation layer is dense and clean; the entity layer is noisy** | measured, BT5 ([`bt5_kg.md`](../experiments/reports/bt5_kg.md)) | `CITES` (7.93 million on the full corpus, from Semantic Scholar's structured data) is what links papers reliably. 84–89% of entity nodes belong to a single paper and many are generic phrases, so graph expansion should go through `CITES`, not shared entities |
-| C3 | **One GPU, self-hosted inference** | `NFR-12`, `NFR-8` | LLM size bounded by VRAM (`DECIDE-7`). Embedding stays on CPU so indexing never waits on the GPU; exact FAISS index rather than a trained one |
+| C3 | **One GPU, self-hosted inference** | `NFR-12`, `NFR-8` | LLM size bounded by VRAM (`DECIDE-7`). The corpus is embedded once on the GPU (22 minutes) and cached; at query time only the query is embedded, on the laptop (about 14 ms) |
 | C4 | **No API call of any kind** | `NFR-8` | The model is loaded into the application process. Not a hosted API, not a free tier, and not a local inference server either — `localhost:11434` is still an HTTP call. No elastic capacity, so batch work is scheduled rather than parallelized |
 | C5 | **Citations must be checkable** | `NFR-4`, `NFR-6` | Provenance is a hard invariant, not a logging nicety — see §5 |
 | C6 | Two people, parallel work | `DECIDE-6` | Stage boundaries are contracts (§4), and the shared vocabulary lives in `config.py` |
@@ -58,8 +58,7 @@ flowchart LR
 
     subgraph SYS[Paper Search System - all local]
         direction TB
-        NEO[(Neo4j)]
-        IDX[(FAISS + BM25)]
+        NEO[(Neo4j<br/>graph + search indexes)]
         LLM[Local LLM<br/>open weights, GPU]
     end
 ```
@@ -87,9 +86,9 @@ flowchart TD
     A[collection<br/>Semantic Scholar + arXiv,<br/>abstract check] --> C[extraction<br/>SciBERT + name rule]
     A --> D[graph<br/>Neo4j loaders]
     C --> D
-    A --> E[indexing<br/>chunk, embed, index]
-    E --> F[retrieval<br/>BM25 / vector search]
-    D --> F
+    A --> E[indexing<br/>embed, Neo4j indexes]
+    E --> D
+    D --> F[retrieval<br/>hybrid search in Neo4j]
     F --> G[rag<br/>Phase 2: cited answers]
     G --> H[app<br/>Phase 2: API + UI]
 
@@ -102,9 +101,9 @@ flowchart TD
 | `collection` | List the arXiv papers of the configured months (primary category only); fetch Semantic Scholar metadata and abstracts by arXiv ID; check every abstract and refetch a flagged one from arXiv OAI; merge the two sources; fetch references | months and categories (`configs/collect_full.yaml`) | `Paper` records, reference lists | My |
 | `extraction` | Tag `Method`, `Task`, `Dataset`, `Metric` in each abstract with SciBERT fine-tuned on SciERC (BT2); normalize names with a rule and acronym aliases (BT4) | `Paper` | entity names per paper | My |
 | `graph` | Schema ([`kg-schema.md`](kg-schema.md)), constraints, idempotent batched loaders, `:External` papers | `Paper`, entity names, references | populated Neo4j | My |
-| `indexing` | Chunk with provenance, embed, build FAISS and BM25 | `Paper` + `Section` | chunk table, index files | Hiếu |
-| `retrieval` | Top-k search over each index | query string | `SearchHit` list | Hiếu |
-| `rag` *(Phase 2)* | Prompting, grounded generation, citations, refusal | `SearchHit` list | answer + citations | Hiếu |
+| `indexing` | Embed each corpus paper's title and abstract with bge-base (`DECIDE-5`), store the vector on its `:Paper` node, build the full-text and vector indexes, record the model | `Paper` | indexed `:Paper` nodes | Hiếu |
+| `retrieval` | Hybrid search inside Neo4j: BM25 over title and abstract, cosine over the vectors, min-max per list, 0.7 × dense + 0.3 × BM25 (BT8) | query string | `Hit` list | Hiếu |
+| `rag` *(Phase 2)* | Prompting, grounded generation, citations, refusal | `Hit` list | answer + citations | Hiếu |
 | `app` *(Phase 2)* | REST API and demo UI | HTTP | JSON / HTML | Hiếu |
 
 Each stage reads files written by the previous one and writes its own (§7). No stage calls
@@ -167,31 +166,29 @@ class PaperEntities:
     extractor: str           # "scibert-scierc": which model asserted them
 ```
 
-`Section` (one canonical section of a PDF) is withdrawn with `FR-7`; the class is still in
-`models.py` but nothing writes it.
+`Section` (one canonical section of a PDF) is withdrawn with `FR-7`, and `Chunk` and
+`SearchHit` with `FR-13` v2: a paper is one retrieval unit, its title and abstract. The
+classes are still in `models.py` for the KG v1 FAISS path (`retrieval/search.py`), which the
+database does not use.
+
+Search returns `Hit` ([`neo4j_search.py`](../src/paper_search/retrieval/neo4j_search.py)):
 
 ```python
-@dataclass(frozen=True)
-class Chunk:
-    chunk_id: str            # deterministic: f"{paper_id}:{source}:{index}"
-    paper_id: str
-    source: str              # "Abstract", or a section name from config.SECTION_NAMES
-    index: int               # window index within that source, 0-based
-    char_start: int          # offsets into the source text, for exact quoting
-    char_end: int
-    text: str
-
-
-@dataclass(frozen=True)
-class SearchHit:
-    chunk: Chunk
-    score: float
-    retriever: str           # "bm25" | "vector"
+@dataclass
+class Hit:
+    paper_id: str            # the corpus paper; never an :External one
+    score: float             # fused: alpha * dense + (1 - alpha) * bm25
+    bm25: float              # min-max normalized within this query's BM25 list, 0 if absent
+    dense: float             # min-max normalized within this query's vector list, 0 if absent
+    title: str = ""
+    year: int | None = None
+    venue: str | None = None
+    authors: list[str] = field(default_factory=list)
 ```
 
-`chunk_id` is derived, never generated. Re-running chunking on unchanged input produces the
-same IDs, so indexes can be rebuilt without invalidating anything that refers to a chunk
-(`NFR-10`). A random UUID here would quietly break that.
+A hit carries its paper ID directly: both indexes return `:Paper` nodes, so there is no
+row-to-ID map to lose. `paper_id` is the arXiv ID, unique by constraint and stable across
+rebuilds, so anything that refers to a paper survives a re-index (`NFR-10`).
 
 ### 4.2 Stage functions
 
@@ -231,14 +228,17 @@ def load_entities(
                  # v2 kinds, e.g. ("Dataset", "EVALUATES_ON", "datasets"), from its KINDS table
 def store_counts(driver: Driver) -> None: ...   # paper / citation counts on nodes, for ORDER BY
 
-# indexing
-def chunk_paper(paper: Paper, sections: list[Section]) -> list[Chunk]: ...
-def build_vector_index(chunks: Sequence[Chunk], titles: dict[str, str], out_dir: Path) -> None: ...
-def build_bm25_index(chunks: Sequence[Chunk], titles: dict[str, str], out_dir: Path) -> None: ...
+# indexing (retrieval.neo4j_search, run by scripts/build_search_index.py)
+def store_embeddings(driver: Driver, ids: list[str], vectors, batch: int = 500) -> None: ...
+def ensure_indexes(driver: Driver, dimensions: int) -> None: ...  # full-text paper_text,
+                 # vector paper_embedding (cosine); records the model on a :SearchIndex node
+def index_model(driver: Driver) -> str | None: ...  # the model that built the vector index
 
 # retrieval
-def search_bm25(query: str, k: int = 10) -> list[SearchHit]: ...
-def search_vector(query: str, k: int = 10) -> list[SearchHit]: ...
+class Searcher:
+    def __init__(self, driver: Driver, alpha: float = 0.7, depth: int = 100): ...
+        # loads the model once; refuses an index built by another model
+    def search(self, query: str, k: int = 10) -> list[Hit]: ...
 ```
 
 Three rules that make these contracts hold:
@@ -247,10 +247,10 @@ Three rules that make these contracts hold:
    paper by itself.** A flagged Semantic Scholar abstract is refetched from arXiv OAI; the
    paper is dropped, with the reason logged, only if arXiv has no usable abstract either
    (`FR-4`, §8).
-2. **`chunk_paper` always returns at least one chunk.** For a metadata-only paper that is
-   the abstract, with `source="Abstract"`. A paper with neither full text nor abstract is
-   dropped at collection, never silently reaching indexing with zero chunks.
-3. **Query embedding is not the caller's job.** `search_vector` applies
+2. **Every corpus paper reaches the index with text.** Collection keeps only papers with a
+   usable abstract (C1), and `:External` papers have no abstract and no vector, so search
+   never returns them.
+3. **Query embedding is not the caller's job.** `Searcher.search` applies
    `settings.embedding_query_prefix` internally. The prefix belongs to the query and not to
    the documents, and forgetting it degrades results with no error (`DECIDE-5`) — so there
    is exactly one place it can be forgotten.
@@ -259,46 +259,36 @@ Three rules that make these contracts hold:
 
 ## 5. Provenance
 
-The cross-cutting concern. `FR-20` requires every generated claim to cite a paper and the
-section it came from; `NFR-6` requires 100% coverage. Neither is retrofittable — provenance
-has to be attached when text is split, because that is the last moment the position is
-known.
+The cross-cutting concern. `FR-20` requires every generated claim to cite its source;
+`NFR-6` requires 100% coverage. Provenance has to be attached when text enters an index,
+because that is the last moment its origin is known.
 
 ### 5.1 The chain
 
 ```mermaid
 flowchart LR
-    P["Paper<br/>paper_id"] --> S["Section<br/>name, order"]
-    S --> C["Chunk<br/>source, index<br/>char_start, char_end"]
-    C --> V["Vector<br/>FAISS row n"]
-    C --> B["BM25 doc n"]
-    V --> H["SearchHit"]
+    P["Paper<br/>paper_id, title, abstract"] --> V["vector index<br/>Paper.embedding"]
+    P --> B["full-text index<br/>title, abstract"]
+    V --> H["Hit<br/>paper_id"]
     B --> H
-    H --> AN["Answer<br/>citation"]
+    H --> AN["Answer<br/>citation (Phase 2)"]
 ```
 
-Every arrow must be reversible. The one that breaks by default is `Vector → Chunk`:
-**FAISS returns row numbers, not IDs.** The row-to-`chunk_id` mapping is a separate artifact
-that has to be written next to the index and loaded with it. Lose it and the index is
-scientifically worthless — results cannot be traced to papers.
+Every arrow is reversible because both indexes return the `:Paper` node itself. The text
+behind every hit is the paper's title and abstract, so what a citation points to is the
+paper (`source: abstract`). The FAISS path of the experiments returned row numbers and kept
+a row map next to the index; the database needs none.
 
 ### 5.2 Invariants
 
 Testable, and worth testing, because each one fails silently:
 
-| # | Invariant | Fails as |
-|---|---|---|
-| P1 | Every `Chunk` has a non-empty `paper_id` and a `source` in `SECTION_NAMES` ∪ `{"Abstract"}` | citations point nowhere |
-| P2 | `chunk.text == source_text[chunk.char_start:chunk.char_end]` | quoted text does not match the paper |
-| P3 | `len(faiss_rows) == index.ntotal` and every entry resolves to a known `chunk_id` | results attributed to the wrong paper |
-| P4 | `chunk_id` is unique across the corpus and stable across re-runs | duplicate or dangling citations |
-| P5 | Every paper reachable from search has `is_external == False` | user gets a paper with nothing to read (`DECIDE-1`) |
-
-### 5.3 Citations for metadata-only papers
-
-For the ~36% with no full text, `source` is `"Abstract"`. Answer generation must surface
-that distinction rather than hide it: a claim drawn only from an abstract is weaker evidence
-than one drawn from a Method section, and `UC-6` explicitly requires the system to say so.
+| # | Invariant | Fails as | Enforced by |
+|---|---|---|---|
+| P1 | Every corpus `:Paper` has a non-empty abstract and an `embedding` | a paper that cannot be found | the abstract check at collection (§8); `build_search_index.py` prints how many vectors it stored |
+| P2 | The query is embedded with the model that built the vector index | plausible-looking nonsense, no error | `:SearchIndex.model`, checked by `Searcher` (`DECIDE-5`) |
+| P3 | `paper_id` is unique and stable across rebuilds (arXiv ID) | duplicate or dangling citations | uniqueness constraint |
+| P4 | No `:External` paper is returned | a paper with nothing to read (`DECIDE-1`) | no embedding; filtered from full-text results |
 
 ---
 
@@ -344,13 +334,16 @@ computes only what is missing. On the full corpus the graph loads in about 7 min
 
 ### 6.2 Answering a query
 
-**Phase 1** — `search_bm25(q, k)` and `search_vector(q, k)` run independently and their
-results are reported separately. This is the point: Roadmap 4.1 measures each one alone, and
-those numbers are the baseline Phase 2 has to beat.
+**Phase 1** — `Searcher.search(q, k)`: embed the query (about 14 ms), take the top 100
+from each index inside Neo4j, min-max each list, fuse with 0.7 × dense + 0.3 × BM25 (BT8,
+`FR-16`), then read title, year, venue and authors for the top k. Median 64 ms on the full
+database. BM25 alone and dense alone are the same searcher with alpha 0 and 1, which is how
+`eval_db.py` compares them.
 
-**Phase 2** — fuse the two rankings (`FR-16`), expand through the graph (`FR-17`), then
-generate from the fused context with citations (`FR-19`, `FR-20`). The graph expansion leans
-on `USES_METHOD` / `USES_DATASET` / `HAS_TOPIC` rather than `CITES`, because of C2.
+**Phase 2** — expand through the graph (`FR-17`), then generate from the retrieved context
+with citations (`FR-19`, `FR-20`). The expansion follows `CITES` and the entity
+relationships `USES` / `ADDRESSES` / `EVALUATES_ON` (KG v2), measured against hybrid search
+on the 50 queries.
 
 ---
 
@@ -369,7 +362,7 @@ data/
 │   ├── papers_<level>.jsonl              # tiny / small / full: one Paper per line
 │   ├── kg/entities_<level>.json          # paper_id -> [[SciERC type, surface form], ...]
 │   ├── models/scibert_scierc/            # the fine-tuned extractor (BT2)
-│   └── retrieval/<level>/bge-base.npy    # paper embeddings (search, §11)
+│   └── retrieval/<level>/bge-base.npy    # paper embeddings, cache for build_search_index.py
 ├── annotations/                          # gold labels (committed)
 └── eval/                                 # evaluation sets and labelling guideline (committed)
 ```
@@ -385,9 +378,11 @@ mean re-fetching from the APIs. arXiv OAI takes about 6.9 s per paper; the S2 ca
 lets a new month be added by fetching only that month (`NFR-7`). Raw is written once and
 then read-only.
 
-**`manifest.json` records which embedding model built the index.** Because index-time and
-query-time embeddings must match (`DECIDE-5`), searching an index built by a different model
-returns plausible-looking nonsense with no error. The manifest makes that checkable at load.
+**The database records which embedding model built the vector index** (`:SearchIndex`
+node, `model` property). Because index-time and query-time embeddings must match
+(`DECIDE-5`), searching an index built by a different model returns plausible-looking
+nonsense with no error, so `Searcher` refuses to start on a mismatch. The search indexes
+live in the database itself; nothing is written to disk but the embedding cache.
 
 `raw/` and `processed/` are not committed (`.gitignore`); `annotations/` and `eval/` are,
 because hand-checked labels cannot be regenerated. The built graph is shared as a Neo4j dump
@@ -412,11 +407,11 @@ rather than swallowed, and that one bad paper never stops the run.
 | Graph | Node already exists | Not a failure — `MERGE` plus uniqueness constraints (`FR-12`) |
 | Graph | An :External paper is a corpus paper under a second S2 ID | Matched on title and pointed at the corpus paper (786 on the full corpus, [`kg-schema.md`](kg-schema.md) §2) |
 | Graph | A transaction over the whole graph runs out of memory | Batches of 500 rows; counts written in auto-commit batches |
-| Indexing | A chunk violates P1–P4 | **Abort the build.** A silently wrong index is worse than no index |
+| Indexing | Query model differs from the model that built the index (P2) | **Refuse to search.** A silently wrong index is worse than no index |
 
 The asymmetry is deliberate: collection and extraction degrade gracefully because partial
-data is still useful, while indexing fails loudly because a provenance violation invalidates
-every downstream result.
+data is still useful, while search fails loudly because a wrong index invalidates every
+downstream result.
 
 Every stage writes a run log listing what was skipped and why. Roadmap 2.3 requires the
 failure log; the numbers in it also belong in the Phase 1 report.
@@ -443,25 +438,34 @@ include *English* and *social media*. So `UC-2`-style queries work as Cypher but
 answers are only as good as SciBERT's extraction (exact F1 0.570, BT2), and neighbourhood
 queries (`UC-3`) should follow `CITES`.
 
-### Why hybrid search, and why Phase 1 keeps the halves apart
+### Why hybrid search
 
 BM25 matches exact strings — dataset names, model names, acronyms — which embeddings blur
-together: `bge-small` rates "BERT" and "RoBERTa" as near-identical. Vector search
-matches paraphrase, which BM25 cannot do at all. The failure modes are complementary, which
-is the argument for fusing them in Phase 2.
+together: `bge-small` rates "BERT" and "RoBERTa" as near-identical. Vector search matches
+paraphrase, which BM25 cannot do at all. The failure modes are complementary.
 
-Phase 1 deliberately does **not** fuse them. Measuring each separately (Roadmap 4.1) is what
-turns "hybrid search is better" from an assumption into a result, and gives Phase 2 a
-baseline to beat.
+BT6–BT8 measured each half alone before fusing them, on SciFact and on `small`:
 
-### Why an exact FAISS index
+- Linear fusion of BM25 and bge-base is the only system that beats bge-base on SciFact
+  (+0.021 nDCG@10, p = 0.0015). On `small` it is 0.797 against 0.775 for BM25, not
+  significant, but Recall@100 rises from 0.92 to 0.98.
+- Alpha chosen on our queries by cross-validation is 0.5–0.7; SciFact's 0.9 transfers badly.
+  The database uses 0.7.
+- RRF ties linear fusion on `small` but does no better than bge-base on SciFact, and the
+  cross-encoder rerankers are worse and 100–600 times slower, so neither is used.
 
-At ~20,000 vectors, `IndexFlatIP` is fast enough and loses no recall. `IVF` and `HNSW` trade
-recall for speed at corpus sizes orders of magnitude larger than this. Choosing exact search
-here is a decision, not an omission, and it removes a confound from the evaluation: any
-retrieval miss is the embedding model's fault, not the index's.
+### Why search runs inside Neo4j
 
-Vectors are normalized so inner product equals cosine similarity.
+The experiments used an exact FAISS index (`IndexFlatIP`) and a `rank_bm25` index in
+memory, which is right at 2,000 papers: exact search removes a confound, so any miss is the
+model's fault. At 238,073 papers the database keeps both indexes next to the graph:
+
+- one store to build, back up and ship (`neo4j-admin database load`), not three files that
+  must stay in step with it;
+- hits are `:Paper` nodes, so graph expansion and metadata are one query away and no row
+  map is needed (§5);
+- the vector index is approximate (HNSW). On the 50 queries the database's hybrid search
+  ranks the systems as on `small` (hybrid, then BM25, then dense), at a median of 64 ms.
 
 ### Why the model is loaded in-process rather than behind a local server
 
@@ -541,17 +545,10 @@ the architecture: it is why nothing here has a service boundary or a queue.
 
 ## 11. Still to update before sign-off
 
-v2 rewrote the collection, extraction and graph parts. These parts still describe v1:
+v2 rewrote the collection, extraction, graph and search parts. These parts still describe v1:
 
 | Where | What v1 says | What changed |
 |---|---|---|
-| §3 `indexing` / `retrieval`, §4.2 | Chunk, FAISS `IndexFlatIP` and a BM25 pickle; `chunk_paper`, `search_bm25`, `search_vector` | The database searches inside Neo4j: bge-base vectors on `:Paper` nodes, a full-text and a vector index (`build_search_index.py`, `retrieval/neo4j_search.py`) |
-| §4.1 `Chunk`, `SearchHit`; §4.2 rule 2 | One chunk per section window; "metadata-only paper" | One retrieval unit per paper (`FR-13` v2); every corpus paper has an abstract (C1) |
-| §5 | Provenance chain `Paper → Section → Chunk`, invariants P1–P2 over `SECTION_NAMES`, §5.3 abstract vs Method section | Only title and abstract exist; what a citation points to is the paper |
-| §6.2 | Phase 1 keeps BM25 and vector apart; graph expansion via `USES_METHOD` / `USES_DATASET` / `HAS_TOPIC` "because of C2" | The database already fuses them (0.7 dense + 0.3 BM25); C2 now points to `CITES`; those relationship names are KG v1's |
-| §7 | `faiss.index`, `faiss_rows.json`, `bm25.pkl`, `manifest.json` | Which files the search stage writes and where the embedding model is recorded |
-| §8 `Indexing` row | P1–P4 over chunks | Depends on §5 |
-| §9 hybrid, exact FAISS | Fusion deferred to Phase 2; FAISS at ~20,000 vectors | BT6–BT8 results on `small`; Neo4j vector index at 238,073 papers; `DECIDE-5` (config says bge-small, the database uses bge-base) |
 | §9 in-process model, schema-constrained decoding | The LLM extracts entities (`FR-9`) with schema-constrained decoding | Extraction is SciBERT; the local LLM labels evaluation data (Qwen3-4B, Qwen3-14B, Qwen3-8B) and will generate answers in Phase 2. Model and decoding library are `DECIDE-7`, still open |
 | §9 Parquet | Intermediate data in Parquet | Collection and graph use JSON Lines and JSON (§7); Parquet remains only in the KG v1 scripts and `retrieval/search.py` |
-| missing | — | API design (`app`): endpoints, request and response; RAG and chatbot: prompt, context, when to refuse, conversation memory, query rewriting |
+| missing | — | Phase 2, written when built: API design (`app`): endpoints, request and response; RAG and chatbot: prompt, context, when to refuse, conversation memory, query rewriting |

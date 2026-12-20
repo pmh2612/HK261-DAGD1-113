@@ -51,3 +51,16 @@ def test_lucene_query_escapes_operators():
     assert lucene_query("graph AND") == "title:(graph and)^2 OR abstract:(graph and)"
     assert lucene_query("C++ (NOT)") == r"title:(C\+\+ \(not\))^2 OR abstract:(C\+\+ \(not\))"
     assert "ANDROID" in lucene_query("ANDROID apps")
+
+
+def test_searcher_refuses_an_index_built_by_another_model():
+    import pytest
+
+    from paper_search.retrieval.neo4j_search import Searcher
+
+    class Driver:  # answers the model lookup as if bge-small had built the index
+        def execute_query(self, *args, **kwargs):
+            return type("Result", (), {"records": [{"model": "BAAI/bge-small-en-v1.5"}]})
+
+    with pytest.raises(RuntimeError, match="bge-small"):
+        Searcher(Driver())
