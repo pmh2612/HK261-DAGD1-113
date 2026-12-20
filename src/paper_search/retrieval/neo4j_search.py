@@ -18,9 +18,10 @@ from dataclasses import dataclass, field
 
 from neo4j import Driver
 
-MODEL = "BAAI/bge-base-en-v1.5"
-QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
-DIMENSIONS = 768
+from paper_search.config import settings
+
+MODEL = settings.embedding_model
+QUERY_PREFIX = settings.embedding_query_prefix
 TEXT_INDEX = "paper_text"
 VECTOR_INDEX = "paper_embedding"
 #: Lucene query syntax characters; escaped so a user's words are never read as operators.
@@ -28,18 +29,34 @@ _LUCENE = re.compile(r'([+\-!(){}\[\]^"~*?:\\/]|&&|\|\|)')
 _OPERATOR = re.compile(r"\b(AND|OR|NOT)\b")
 
 
-def ensure_indexes(driver: Driver) -> None:
-    """Create the full-text and vector indexes if missing, and wait until they are online."""
+def ensure_indexes(driver: Driver, dimensions: int) -> None:
+    """Create both indexes if missing, wait until they are online, record the model.
+
+    The vectors and the query must come from the same model, and a wrong model of the same
+    dimension raises no error, so the model is stored on a :SearchIndex node and checked by
+    the Searcher (DECIDE-5).
+    """
     driver.execute_query(
         f"CREATE FULLTEXT INDEX {TEXT_INDEX} IF NOT EXISTS FOR (p:Paper) ON EACH "
         "[p.title, p.abstract] OPTIONS {indexConfig: {`fulltext.analyzer`: 'english'}}"
     )
     driver.execute_query(
         f"CREATE VECTOR INDEX {VECTOR_INDEX} IF NOT EXISTS FOR (p:Paper) ON p.embedding "
-        f"OPTIONS {{indexConfig: {{`vector.dimensions`: {DIMENSIONS}, "
+        f"OPTIONS {{indexConfig: {{`vector.dimensions`: {dimensions}, "
         "`vector.similarity_function`: 'cosine'}}"
     )
     driver.execute_query("CALL db.awaitIndexes(600)")
+    driver.execute_query(
+        "MERGE (i:SearchIndex {name: $name}) SET i.model = $model", name=VECTOR_INDEX, model=MODEL
+    )
+
+
+def index_model(driver: Driver) -> str | None:
+    """The embedding model that built the vector index, or None if not recorded."""
+    records = driver.execute_query(
+        "MATCH (i:SearchIndex {name: $name}) RETURN i.model AS model", name=VECTOR_INDEX
+    ).records
+    return records[0]["model"] if records else None
 
 
 def store_embeddings(driver: Driver, ids: list[str], vectors, batch: int = 500) -> None:
@@ -93,6 +110,12 @@ class Searcher:
         """Load and warm the model; `depth` = how many hits each index contributes."""
         from sentence_transformers import SentenceTransformer
 
+        built = index_model(driver)
+        if built != MODEL:
+            raise RuntimeError(
+                f"vector index built with {built}, settings.embedding_model is {MODEL}; "
+                "rebuild it with scripts/build_search_index.py"
+            )
         self.driver, self.alpha, self.depth = driver, alpha, depth
         self.model = SentenceTransformer(MODEL)
         self.model.encode([QUERY_PREFIX + "warm up"], normalize_embeddings=True)

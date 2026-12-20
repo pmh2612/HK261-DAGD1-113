@@ -182,7 +182,9 @@ are derived data: rerun `store_counts` after any load.
 embedded at query time (bge-base, with its query prefix). The full-text index (title
 weighted ×2) and the vector index each return a ranked list; scores are min-max
 normalised per list and fused as BT8 chose: 0.7 × dense + 0.3 × BM25. `:External` papers
-have no embedding and are filtered out of the text results.
+have no embedding and are filtered out of the text results. `ensure_indexes` also writes
+one `:SearchIndex {name: "paper_embedding", model}` node, the embedding model that built
+the vectors; `Searcher` refuses to start if `settings.embedding_model` differs (`DECIDE-5`).
 
 ## 6. Target queries
 

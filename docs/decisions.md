@@ -17,7 +17,7 @@ is the part that is useful in six months and in the Phase 1 report.
 | [DECIDE-2](#decide-2--chunking-strategy) | Chunking strategy | Roadmap 3.3 (November) | ☑ **C** |
 | [DECIDE-3](#decide-3--faithfulness-review-protocol) | Faithfulness review protocol | Roadmap 5.5 (Phase 2) | ☑ agreed + weighted kappa |
 | [DECIDE-4](#decide-4--which-llm) | Which LLM, hosted or local | Roadmap 3.1 (November) | ⊘ **superseded by DECIDE-7** |
-| [DECIDE-5](#decide-5--embedding-model) | Embedding model | Roadmap 3.3 (November) | ☑ `bge-small-en-v1.5` |
+| [DECIDE-5](#decide-5--embedding-model) | Embedding model | Roadmap 3.3 (November) | ☑ `bge-base-en-v1.5` (BT7; was `bge-small`) |
 | [DECIDE-6](#decide-6--team-conventions) | Team conventions | Any shared code | ☑ adopted |
 | [DECIDE-7](#decide-7--which-open-weights-model-and-runtime) | Which open-weights model and local runtime | Roadmap 3.1 (November) | ☑ Qwen3, in-process, by task (labelling); generation open |
 
@@ -383,6 +383,28 @@ Also note the asymmetry: `bge-*` models expect the *query* to carry a prefix tha
 > `bge-small` against `all-MiniLM-L6-v2`, BM25 and SPECTER2 (768 dim, in place of a generic
 > 768-dim model) on the 200-abstract evaluation set. Waiting for judged queries; see
 > [`evaluation.md`](evaluation.md) §3.
+>
+> **Update 2026-12-20 — changed to `BAAI/bge-base-en-v1.5`** (768 dimensions), as BT7
+> measured ([`bt6_bt7_search.md`](../experiments/reports/bt6_bt7_search.md)). The
+> comparison above was run on SciFact and on our 50 queries over `small`, against
+> `bge-small`, `e5-small-v2`, `all-MiniLM-L6-v2` and SPECTER2:
+>
+> | Model | SciFact nDCG@10 | `small` nDCG@10 | Index time (SciFact, laptop) |
+> |---|---|---|---|
+> | **bge-base-en-v1.5** | **0.742** | **0.751** | 146 s |
+> | bge-small-en-v1.5 | 0.706 | 0.742 | 50 s |
+> | e5-small-v2 | 0.696 | 0.707 | 47 s |
+> | all-MiniLM-L6-v2 | 0.648 | 0.704 | 20 s |
+> | SPECTER2 | 0.646 | 0.654 | — |
+>
+> bge-base is first on both and beats every other system on SciFact (p ≤ 0.003). On
+> `small` it leads bge-small by only 0.009, but the extra cost is paid once: the full
+> corpus embeds in 22 minutes on the GPU server, and a query in about 14 ms on the laptop.
+> The search database was already built with bge-base; `settings.embedding_model` now says
+> so too, and `neo4j_search` reads the model and prefix from it instead of its own
+> constant. The query prefix is the same for both models. The database records which model
+> built the vector index, and `Searcher` refuses a mismatch, so the silent failure this
+> decision warned about now fails loudly.
 
 ---
 

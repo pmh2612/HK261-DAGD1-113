@@ -113,7 +113,7 @@ def main() -> None:
     systems = {
         "BM25": bm25_ranker(docs),
         "MiniLM": dense_ranker(docs, "sentence-transformers/all-MiniLM-L6-v2"),
-        "bge-small": dense_ranker(docs, settings.embedding_model, settings.embedding_query_prefix),
+        "bge-small": dense_ranker(docs, "BAAI/bge-small-en-v1.5", settings.embedding_query_prefix),
         "SPECTER2": specter2_ranker(docs),
     }
     texts = [q["query"] for q in queries]
